@@ -19,7 +19,7 @@ Aplin has two distribution variants:
 | `play` | `com.nagopy.android.aplin` | Google Play, Japan | AdMob and Google's UMP |
 | `foss` | `com.nagopy.android.aplin.foss` | F-Droid, worldwide | No ads, UMP, Google Play Services runtime, or network permissions |
 
-The Play release is available [on Google Play](https://play.google.com/store/apps/details?id=com.nagopy.android.aplin). F-Droid metadata is maintained in the supported root layout under `metadata/<locale>`. Publishing to F-Droid still requires a future immutable release tag/commit and a separate submission to the external `fdroiddata` repository; this repository does not add a recipe for a release that does not exist.
+The Play release is available [on Google Play](https://play.google.com/store/apps/details?id=com.nagopy.android.aplin). F-Droid metadata is maintained in the supported root layout under `metadata/<locale>`. F-Droid releases are signed with the developer's own key and verified by F-Droid as reproducible builds; see the [release procedure (Japanese)](docs/fdroid-release.md).
 
 ## Build
 
@@ -47,7 +47,7 @@ The common launcher artwork and F-Droid metadata icon are documented in [ASSET-L
 
 CI builds `assembleFossRelease` and then runs `scripts/verify-foss-apk.sh`. The small static smoke check uses a validated `aapt2`, checks the FOSS package, version, target SDK, exact two-permission allowlist, ZIP integrity and member names, a non-empty Licensee catalog with no forbidden exact dependency group IDs, DEX strings, and `aapt2` manifest/resource dumps for known Play advertising, UMP, and Google OSS license runtime identifiers. It does not prove signatures, unknown obfuscated code, reproducible builds, device behavior, or F-Droid acceptance.
 
-The future release tag/commit, release signing, external `fdroiddata` submission/review, managed-emulator coverage, and reproducible-build proof remain separate release work.
+`scripts/build-foss-release.sh` builds, checks, and signs the FOSS APK from a tagged commit. The external `fdroiddata` submission/review, F-Droid's own reproducible-build verification, and managed-emulator coverage remain separate release work.
 
 ## License
 
