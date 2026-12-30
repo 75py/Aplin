@@ -16,7 +16,7 @@ keytool -genkeypair -v -keystore aplin-foss.jks -alias aplin-foss \
 ## 2. バージョンとタグ
 
 1. `app/build.gradle.kts`の`versionCode`と`versionName`、`scripts/verify-foss-apk.sh`の期待値をそろえます。
-2. `metadata/en-US/changelogs/<versionCode>.txt`と`metadata/ja-JP/changelogs/<versionCode>.txt`を書きます(500文字まで)。
+2. `metadata/en-US/changelogs/<versionCode>.txt`と`metadata/ja-JP/changelogs/<versionCode>.txt`を書きます(500文字まで)。同じ文をGoogle Playのリリースノートにも使うため、どちらの版の利用者が読んでも正しい内容にします。
 3. mainにマージした後、そのコミットに`versionName`と同じ名前のタグを打ちます。これまでと同じく、先頭に`v`は付けません。
 
 ```sh
