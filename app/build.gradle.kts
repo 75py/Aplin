@@ -70,6 +70,11 @@ android {
         sourceCompatibility = JavaVersion.toVersion(libs.versions.javaVersion.get())
         targetCompatibility = JavaVersion.toVersion(libs.versions.javaVersion.get())
     }
+    dependenciesInfo {
+        // F-Droid rejects APKs carrying Google's encrypted dependency metadata block.
+        // App bundles for Google Play keep it.
+        includeInApk = false
+    }
     buildFeatures {
         compose = true
         buildConfig = true
