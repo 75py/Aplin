@@ -49,8 +49,9 @@ class MainActivity : ComponentActivity() {
         adsViewModel.initialize(this)
     }
 
-    override fun onRestart() {
-        super.onRestart()
+    // Not onRestart(): Android skips that when the device was turned or folded while another app was open.
+    override fun onStart() {
+        super.onStart()
         mainViewModel.updatePackages()
     }
 }
