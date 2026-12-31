@@ -19,7 +19,12 @@ Aplin has two distribution variants:
 | `play` | `com.nagopy.android.aplin` | Google Play, Japan | AdMob and Google's UMP |
 | `foss` | `com.nagopy.android.aplin.foss` | F-Droid, worldwide | No ads, UMP, Google Play Services runtime, or network permissions |
 
-The Play release is available [on Google Play](https://play.google.com/store/apps/details?id=com.nagopy.android.aplin). F-Droid metadata is maintained in the supported root layout under `metadata/<locale>`. F-Droid releases are signed with the developer's own key and verified by F-Droid as reproducible builds; see the [release procedure (Japanese)](docs/fdroid-release.md).
+- **In Japan:** get Aplin [on Google Play](https://play.google.com/store/apps/details?id=com.nagopy.android.aplin), or the ad-free version on F-Droid.
+- **Outside Japan:** the Google Play version is not available. Get the ad-free version [on F-Droid](https://f-droid.org/packages/com.nagopy.android.aplin.foss/).
+
+The two versions are separate apps, so you can install both. Settings are not shared between them.
+
+F-Droid metadata is maintained in the supported root layout under `metadata/<locale>`. F-Droid releases are signed with the developer's own key and verified by F-Droid as reproducible builds; see the [release procedure (Japanese)](docs/fdroid-release.md).
 
 ## Build
 
