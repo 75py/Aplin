@@ -83,7 +83,7 @@ class AcceptanceTest {
 
     private fun AplinDevice.canBeDisabled(name: String): Boolean {
         shell("am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$name -f 0x10008000")
-        find(By.pkg(SETTINGS).text("Force stop"))
+        findOnAppInfo("Force stop")
         return device.findObject(By.pkg(SETTINGS).text("Disable"))?.let { it.isEnabled && it.parent.isEnabled } ?: false
     }
 
@@ -97,7 +97,7 @@ class AcceptanceTest {
             scrollTo(By.pkg(APP).text(YOUTUBE))
             screenshot("listed")
             tap(By.pkg(APP).text(YOUTUBE))
-            find(By.pkg(SETTINGS).text("YouTube"))
+            findOnAppInfo("YouTube")
             screenshot("app-info")
             tap(By.pkg(SETTINGS).text(ignoringCase("Disable")))
             tap(By.pkg(SETTINGS).text(ignoringCase("Disable app")))
@@ -120,7 +120,7 @@ class AcceptanceTest {
             openList(DISABLEABLE_APPS)
             scrollTo(By.pkg(APP).text(YOUTUBE))
             tap(By.pkg(APP).text(YOUTUBE))
-            find(By.pkg(SETTINGS).text("YouTube"))
+            findOnAppInfo("YouTube")
             device.setOrientationLandscape()
             disable(YOUTUBE)
             device.pressBack()
@@ -141,7 +141,7 @@ class AcceptanceTest {
             screenshot("split")
             for ((name, title) in listOf(APP to "Aplin", instrumentation.context.packageName to "Acceptance tests")) {
                 tap(By.pkg(APP).text(name))
-                val settings = find(By.pkg(SETTINGS).text(title)).visibleBounds
+                val settings = findOnAppInfo(title).visibleBounds
                 val list = find(HOME_TITLE).visibleBounds
                 assertTrue("Not in the other half: $settings, $list", settings.bottom <= list.top)
                 assertFalse("The other app is still there", device.hasObject(OTHER_APP))
@@ -159,7 +159,7 @@ class AcceptanceTest {
             openList(DISABLEABLE_APPS)
             scrollTo(By.pkg(APP).text(YOUTUBE))
             tap(By.pkg(APP).text(YOUTUBE))
-            find(By.pkg(SETTINGS).text("YouTube"))
+            findOnAppInfo("YouTube")
             tap(By.pkg(APP).desc("Back"))
             find(HOME_TITLE)
             scrollTo(By.pkg(APP).textStartsWith("$DISABLED_APPS ("))
