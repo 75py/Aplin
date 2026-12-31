@@ -170,7 +170,7 @@ class AcceptanceTest {
             assertAllDisabledAppsAreCounted(YOUTUBE)
             screenshot("after")
             openList(DISABLED_APPS)
-            find(By.pkg(APP).text(YOUTUBE))
+            scrollTo(By.pkg(APP).text(YOUTUBE))
             find(By.pkg(SETTINGS).text("Enable"))
             screenshot("list")
         }
