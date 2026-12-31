@@ -51,4 +51,14 @@ class LicenseCatalogParserTest {
             LicenseCatalogParser().parse(json).single(),
         )
     }
+
+    @Test
+    fun parseAcceptsAnArtifactWithoutOptionalFields() {
+        val json = """[{"groupId":"com.example","artifactId":"plain","version":"1.0"}]"""
+
+        val entry = LicenseCatalogParser().parse(json).single()
+
+        assertEquals(LicenseEntry("com.example", "plain", "1.0", "", emptyList(), ""), entry)
+        assertEquals("com.example:plain:1.0", entry.coordinate)
+    }
 }

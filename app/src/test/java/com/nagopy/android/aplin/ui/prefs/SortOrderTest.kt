@@ -30,17 +30,18 @@ class SortOrderTest {
     fun appName_sortsPackagesByLabelThenPackageName() {
         val packages =
             listOf(
-                createPackageModel("com.example.z", "App B"),
-                createPackageModel("com.example.a", "App A"),
+                // The first package name with the last label
+                createPackageModel("com.example.a", "App B"),
+                createPackageModel("com.example.z", "App A"),
                 // Same label, different package name
                 createPackageModel("com.example.b", "App A"),
             )
 
         val sorted = SortOrder.AppName.sort(packages)
 
-        assertEquals("com.example.a", sorted[0].packageName)
-        assertEquals("com.example.b", sorted[1].packageName)
-        assertEquals("com.example.z", sorted[2].packageName)
+        assertEquals("com.example.b", sorted[0].packageName)
+        assertEquals("com.example.z", sorted[1].packageName)
+        assertEquals("com.example.a", sorted[2].packageName)
     }
 
     @Test
@@ -101,32 +102,32 @@ class SortOrderTest {
     fun firstInstallTimeDesc_withSameTime_sortsSecondaryByLabelThenPackageName() {
         val packages =
             listOf(
-                createPackageModel("com.example.z", "App B", firstInstallTime = 1000L),
-                createPackageModel("com.example.a", "App A", firstInstallTime = 1000L),
+                createPackageModel("com.example.a", "App B", firstInstallTime = 1000L),
+                createPackageModel("com.example.z", "App A", firstInstallTime = 1000L),
                 createPackageModel("com.example.b", "App A", firstInstallTime = 1000L),
             )
 
         val sorted = SortOrder.FirstInstallTimeDesc.sort(packages)
 
-        assertEquals("com.example.a", sorted[0].packageName)
-        assertEquals("com.example.b", sorted[1].packageName)
-        assertEquals("com.example.z", sorted[2].packageName)
+        assertEquals("com.example.b", sorted[0].packageName)
+        assertEquals("com.example.z", sorted[1].packageName)
+        assertEquals("com.example.a", sorted[2].packageName)
     }
 
     @Test
     fun lastUpdateTimeDesc_withSameTime_sortsSecondaryByLabelThenPackageName() {
         val packages =
             listOf(
-                createPackageModel("com.example.z", "App B", lastUpdateTime = 1000L),
-                createPackageModel("com.example.a", "App A", lastUpdateTime = 1000L),
+                createPackageModel("com.example.a", "App B", lastUpdateTime = 1000L),
+                createPackageModel("com.example.z", "App A", lastUpdateTime = 1000L),
                 createPackageModel("com.example.b", "App A", lastUpdateTime = 1000L),
             )
 
         val sorted = SortOrder.LastUpdateTimeDesc.sort(packages)
 
-        assertEquals("com.example.a", sorted[0].packageName)
-        assertEquals("com.example.b", sorted[1].packageName)
-        assertEquals("com.example.z", sorted[2].packageName)
+        assertEquals("com.example.b", sorted[0].packageName)
+        assertEquals("com.example.z", sorted[1].packageName)
+        assertEquals("com.example.a", sorted[2].packageName)
     }
 
     @Test
@@ -150,28 +151,30 @@ class SortOrderTest {
     }
 
     @Test
-    fun sortPackagesModel_appliesSortingToAllLists() {
-        val packages =
+    fun sortPackagesModel_sortsEachListAndKeepsThemApart() {
+        fun createApps(list: String) =
             listOf(
-                createPackageModel("com.example.z", "App B"),
-                createPackageModel("com.example.a", "App A"),
+                createPackageModel("com.example.$list.a", "App B"),
+                createPackageModel("com.example.$list.z", "App A"),
             )
 
         val packagesModel =
             PackagesModel(
-                disableablePackages = packages,
-                disabledPackages = packages,
-                userPackages = packages,
-                allPackages = packages,
+                disableablePackages = createApps("disableable"),
+                disabledPackages = createApps("disabled"),
+                userPackages = createApps("user"),
+                allPackages = createApps("all"),
             )
 
-        val sorted = SortOrder.AppName.sort(packagesModel)
-
-        // All lists should be sorted by app name
-        assertEquals("com.example.a", sorted.disableablePackages[0].packageName)
-        assertEquals("com.example.a", sorted.disabledPackages[0].packageName)
-        assertEquals("com.example.a", sorted.userPackages[0].packageName)
-        assertEquals("com.example.a", sorted.allPackages[0].packageName)
+        assertEquals(
+            PackagesModel(
+                disableablePackages = createApps("disableable").reversed(),
+                disabledPackages = createApps("disabled").reversed(),
+                userPackages = createApps("user").reversed(),
+                allPackages = createApps("all").reversed(),
+            ),
+            SortOrder.AppName.sort(packagesModel),
+        )
     }
 
     @Test

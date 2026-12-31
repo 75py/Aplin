@@ -267,6 +267,7 @@ dependencies {
     add("playImplementation", libs.ump)
 
     testImplementation(libs.mockk)
+    testImplementation(libs.kotlinxCoroutinesTest)
     androidTestImplementation(libs.mockkAndroid)
     androidTestImplementation(libs.mockkAgent)
 
