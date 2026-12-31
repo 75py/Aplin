@@ -14,3 +14,13 @@ enum class DisplayItem(
         const val KEY = "DisplayItem"
     }
 }
+
+internal fun toggleDisplayItem(
+    selectedItems: Set<DisplayItem>,
+    item: DisplayItem,
+): Set<DisplayItem> =
+    if (item in selectedItems) {
+        selectedItems - item
+    } else {
+        selectedItems + item
+    }
