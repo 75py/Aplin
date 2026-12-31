@@ -29,46 +29,47 @@ Google Playで配る「Play版」と、F-Droidで配る「F-Droid版」があり
 | 9 | ウェブ検索のアプリがない端末で、アプリを長押しする | ウェブ検索のアプリがないと表示される | 自動 | `missingWebSearchAppIsExplained` 01 |
 | 10 | 一覧を開き、メニューの「Share」をタップする | 一覧にあるアプリのパッケージ名を、1行に1つずつ共有できる | 自動 | `eachListHoldsItsAppsAndCanBeShared` 02 |
 | 11 | 画面を2つに分けて使い、アプリを続けて2つタップする | もう一方の画面に、タップしたアプリの設定画面が開き、Aplinの一覧は開いたまま残る | 自動 | `appInfoOpensInTheOtherHalfOfASplitScreen` 01 02 03 |
+| 12 | 画面を2つに分けたまま、もう一方の画面でアプリを無効にする | 何もしなくても「Disabled Apps」にそのアプリが加わり、数も増える | 自動 | `listIsUpToDateBesideTheSettingsInASplitScreen` 01 02 03 |
 
 ## 検索
 
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
-| 12 | 検索の欄にアプリ名を入れる | どの一覧も、名前に合うアプリだけになる | 自動 | `searchNarrowsEveryList` 01 02 |
-| 13 | 検索の欄にパッケージ名を入れる | パッケージ名に合うアプリだけになる | 自動 | `searchNarrowsEveryList` 03 |
-| 14 | どのアプリにも合わない言葉を入れる | 一覧が空になる | 自動 | `searchNarrowsEveryList` 04 |
-| 15 | 検索の欄の×を2回タップする | 1回目で文字が消え、2回目で検索の欄が閉じて、すべてのアプリの表示に戻る | 自動 | `searchNarrowsEveryList` 05 |
+| 13 | 検索の欄にアプリ名を入れる | どの一覧も、名前に合うアプリだけになる | 自動 | `searchNarrowsEveryList` 01 02 |
+| 14 | 検索の欄にパッケージ名を入れる | パッケージ名に合うアプリだけになる | 自動 | `searchNarrowsEveryList` 03 |
+| 15 | どのアプリにも合わない言葉を入れる | 一覧が空になる | 自動 | `searchNarrowsEveryList` 04 |
+| 16 | 検索の欄の×を2回タップする | 1回目で文字が消え、2回目で検索の欄が閉じて、すべてのアプリの表示に戻る | 自動 | `searchNarrowsEveryList` 05 |
 
 ## 設定
 
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
-| 16 | 「Display items」で3つの項目を選び、「OK」をタップする | 一覧に、初回インストール日時、最終更新日時、バージョン名が正しい値で表示される | 自動 | `displayItemsAreShownInTheLists` 02 03 |
-| 17 | 「Display items」で項目を選び、「Cancel」をタップする | 設定は変わらない | 自動 | `displayItemsAreShownInTheLists` 01 |
-| 18 | 「Sort order」を変える | 選んだ順(パッケージ名、初回インストール日時の新しい順、最終更新日時の新しい順、アプリ名)に並び変わる | 自動 | `listsAreSortedAsChosen` 01 02 03 04 05 |
-| 19 | 設定を変えたあと、アプリを終了して開き直す | 選んだ表示項目と並び順が残っている | 自動 | `displayItemsAreShownInTheLists` 04, `listsAreSortedAsChosen` |
+| 17 | 「Display items」で3つの項目を選び、「OK」をタップする | 一覧に、初回インストール日時、最終更新日時、バージョン名が正しい値で表示される | 自動 | `displayItemsAreShownInTheLists` 02 03 |
+| 18 | 「Display items」で項目を選び、「Cancel」をタップする | 設定は変わらない | 自動 | `displayItemsAreShownInTheLists` 01 |
+| 19 | 「Sort order」を変える | 選んだ順(パッケージ名、初回インストール日時の新しい順、最終更新日時の新しい順、アプリ名)に並び変わる | 自動 | `listsAreSortedAsChosen` 01 02 03 04 05 |
+| 20 | 設定を変えたあと、アプリを終了して開き直す | 選んだ表示項目と並び順が残っている | 自動 | `displayItemsAreShownInTheLists` 04, `listsAreSortedAsChosen` |
 
 ## ライセンス
 
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
-| 20 | ホーム画面の「Open source licenses」をタップする | 使っている部品とライセンスの一覧が表示される | 自動 | `licensesAreShown` 01 |
-| 21 | 「View full license notices」をタップする | その版のライセンスの全文が表示され、戻ると一覧に戻る | 自動 | `licensesAreShown` 02 |
+| 21 | ホーム画面の「Open source licenses」をタップする | 使っている部品とライセンスの一覧が表示される | 自動 | `licensesAreShown` 01 |
+| 22 | 「View full license notices」をタップする | その版のライセンスの全文が表示され、戻ると一覧に戻る | 自動 | `licensesAreShown` 02 |
 
 ## 広告
 
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
-| 22 | Play版を開く | 画面の一番下に広告が表示され、一覧を開いても表示され続ける(試験ではGoogleのテスト用の広告を使う) | 自動 | `adIsShownBelowTheLists` 01 02 |
-| 23 | 公開したPlay版を開く | テスト用ではない本物の広告が表示される | 実機 | なし |
-| 24 | F-Droid版を開く | 広告は表示されず、ネットワークに接続する権限も持っていない | 自動 | `hasNoAdAndNoNetworkAccess` 01 |
+| 23 | Play版を開く | 画面の一番下に広告が表示され、一覧を開いても表示され続ける(試験ではGoogleのテスト用の広告を使う) | 自動 | `adIsShownBelowTheLists` 01 02 |
+| 24 | 公開したPlay版を開く | テスト用ではない本物の広告が表示される | 実機 | なし |
+| 25 | F-Droid版を開く | 広告は表示されず、ネットワークに接続する権限も持っていない | 自動 | `hasNoAdAndNoNetworkAccess` 01 |
 
 ## 端末の状態が変わったとき
 
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
-| 25 | 日本語の設定でアプリを開く | 日本語で表示される | 自動 | `japaneseIsShown` 01 02 03 04 |
-| 26 | 検索の途中で、端末を開閉したり、画面の向きを変えたりする | 見ていた一覧と検索の言葉は変わらず、広い画面では2列に並ぶ | 自動 | `screenStaysWhenTheDeviceChanges` 01 02 03 |
-| 27 | 検索の途中で、端末の言語を日本語に変える | 見ていた一覧と検索の言葉は変わらない | 自動 | `screenStaysWhenTheDeviceChanges` 04 |
-| 28 | 端末をダークテーマに変える | 暗い背景に変わる | 自動 | `appFollowsTheDarkTheme` 01 02 03 |
-| 29 | 一覧を開いたままほかのアプリを使い、裏でAndroidに終了されたあとに戻る | 見ていた一覧に戻る | 自動 | `screenComesBackAfterAndroidClosedTheApp` 01 02 |
+| 26 | 日本語の設定でアプリを開く | 日本語で表示される | 自動 | `japaneseIsShown` 01 02 03 04 |
+| 27 | 検索の途中で、端末を開閉したり、画面の向きを変えたりする | 見ていた一覧と検索の言葉は変わらず、広い画面では2列に並ぶ | 自動 | `screenStaysWhenTheDeviceChanges` 01 02 03 |
+| 28 | 検索の途中で、端末の言語を日本語に変える | 見ていた一覧と検索の言葉は変わらない | 自動 | `screenStaysWhenTheDeviceChanges` 04 |
+| 29 | 端末をダークテーマに変える | 暗い背景に変わる | 自動 | `appFollowsTheDarkTheme` 01 02 03 |
+| 30 | 一覧を開いたままほかのアプリを使い、裏でAndroidに終了されたあとに戻る | 見ていた一覧に戻る | 自動 | `screenComesBackAfterAndroidClosedTheApp` 01 02 |

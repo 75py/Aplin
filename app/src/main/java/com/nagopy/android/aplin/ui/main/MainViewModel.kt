@@ -17,6 +17,7 @@ import com.nagopy.android.aplin.domain.usecase.LoadPackagesUseCase
 import com.nagopy.android.aplin.ui.licenses.LicensesActivity
 import com.nagopy.android.aplin.ui.prefs.UserDataStore
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.collect
@@ -38,8 +39,17 @@ class MainViewModel(
 
     val launcherLargeIconSize = activityManager.launcherLargeIconSize
 
+    /** Holds one request, so a change during a load leads to another load and is not missed. */
+    private val updateRequests = Channel<Unit>(Channel.CONFLATED)
+
     init {
         updatePackages()
+
+        viewModelScope.launch(ioDispatcher) {
+            for (request in updateRequests) {
+                loadPackages()
+            }
+        }
 
         viewModelScope.launch(ioDispatcher) {
             userDataStore.sortOrder.collect { newOrder ->
@@ -61,21 +71,19 @@ class MainViewModel(
     }
 
     fun updatePackages() {
-        if (_viewModelState.value.isLoading) {
-            return
-        }
+        updateRequests.trySend(Unit)
+    }
+
+    private suspend fun loadPackages() {
         _viewModelState.update {
             it.copy(isLoading = true)
         }
-
-        viewModelScope.launch(ioDispatcher) {
-            val result = loadPackagesUseCase.execute()
-            _viewModelState.update {
-                it.copy(
-                    isLoading = false,
-                    packagesModel = it.sortOrder.sort(result),
-                )
-            }
+        val result = loadPackagesUseCase.execute()
+        _viewModelState.update {
+            it.copy(
+                isLoading = false,
+                packagesModel = it.sortOrder.sort(result),
+            )
         }
     }
 

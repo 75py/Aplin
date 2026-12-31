@@ -148,6 +148,32 @@ class AcceptanceTest {
             }
         }
 
+    /** Aplin stays on the screen all the time, so nothing but the change itself tells it to look again. */
+    @Test
+    fun listIsUpToDateBesideTheSettingsInASplitScreen(): Unit =
+        with(aplin) {
+            enableAfterTest(YOUTUBE)
+            openApp()
+            splitScreen()
+            openList(DISABLEABLE_APPS)
+            scrollTo(By.pkg(APP).text(YOUTUBE))
+            tap(By.pkg(APP).text(YOUTUBE))
+            find(By.pkg(SETTINGS).text("YouTube"))
+            tap(By.pkg(APP).desc("Back"))
+            find(HOME_TITLE)
+            scrollTo(By.pkg(APP).textStartsWith("$DISABLED_APPS ("))
+            screenshot("before")
+            tap(By.pkg(SETTINGS).text("Disable"))
+            tap(By.pkg(SETTINGS).text("Disable app"))
+            find(By.pkg(SETTINGS).text("Enable"))
+            assertAllDisabledAppsAreCounted(YOUTUBE)
+            screenshot("after")
+            openList(DISABLED_APPS)
+            find(By.pkg(APP).text(YOUTUBE))
+            find(By.pkg(SETTINGS).text("Enable"))
+            screenshot("list")
+        }
+
     /** Android can switch off a few more apps itself in the first minutes, so the count before does not help. */
     private fun AplinDevice.assertAllDisabledAppsAreCounted(including: String) {
         val expected = packages("-d")

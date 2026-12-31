@@ -81,22 +81,22 @@
   "edits": [
    [
     "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
-    "        super.onStart()\n        mainViewModel.updatePackages()",
-    "        super.onStart()"
+    "        )\n        mainViewModel.updatePackages()\n    }",
+    "        )\n    }"
    ]
   ]
  },
  {
   "id": "no-refresh-when-turned",
-  "what": "設定を開いている間に端末の向きを変えると、戻っても一覧が古いまま(今回見つけた不具合)",
+  "what": "設定を開いている間に端末の向きを変えると、戻っても一覧が古いまま(5.6.0までの不具合)",
   "expect": [
    "listIsUpToDateWhenTheDeviceWasTurnedInTheSettings"
   ],
   "edits": [
    [
     "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
-    "    override fun onStart() {\n        super.onStart()",
-    "    override fun onRestart() {\n        super.onRestart()"
+    "        )\n        mainViewModel.updatePackages()\n    }",
+    "        )\n    }\n\n    override fun onRestart() {\n        super.onRestart()\n        mainViewModel.updatePackages()\n    }"
    ]
   ]
  },
@@ -407,6 +407,20 @@
     "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
     "if (activity.isInMultiWindowMode) {",
     "if (activity.isInPictureInPictureMode) {"
+   ]
+  ]
+ },
+ {
+  "id": "no-refresh-beside",
+  "what": "画面を2つに分けたまま無効にしても、一覧が更新されない(5.6.0までの動き)",
+  "expect": [
+   "listIsUpToDateBesideTheSettingsInASplitScreen"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
+    ") = mainViewModel.updatePackages()",
+    ") = Unit"
    ]
   ]
  },
