@@ -234,6 +234,39 @@ licensee {
     bundleAndroidAsset = true
 }
 
+// The coverage reports count only the logic that JVM unit tests can check. The code below draws screens, wires
+// dependencies, or passes calls to Android and the ads SDKs. The :acceptance tests check the app on an emulator.
+// This is a list of exclusions, so a new class counts until someone adds it here.
+kover {
+    reports {
+        filters {
+            excludes {
+                classes(
+                    // Compose screens, activities and the theme
+                    "*.ui.main.compose.*",
+                    "*.ui.theme.*",
+                    "*.ComposableSingletons*",
+                    "*.ui.prefs.PreferenceScreenKt*",
+                    "*.ui.main.MainActivity*",
+                    "*.ui.licenses.LicensesActivity*",
+                    "*.ui.licenses.NoticesState*",
+                    // Application class, Koin modules and generated code
+                    "*.AplinApplication",
+                    "*ModuleKt",
+                    "*.CoroutineDispatcherType",
+                    "*.BuildConfig",
+                    // Thin wrappers around PackageManager, DevicePolicyManager and AssetManager
+                    "*.data.repository.*Impl*",
+                    "*.ui.licenses.LicenseCatalogLoader*",
+                    "*.ui.licenses.LicenseNoticesLoader*",
+                    // Google's ads and consent SDKs, and the empty FOSS counterpart
+                    "*.ui.ads.*",
+                )
+            }
+        }
+    }
+}
+
 kotlin {
     compilerOptions {
         jvmTarget.set(JvmTarget.fromTarget(libs.versions.javaVersion.get()))
