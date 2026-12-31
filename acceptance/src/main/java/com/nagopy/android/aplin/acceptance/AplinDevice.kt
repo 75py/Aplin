@@ -58,7 +58,11 @@ class AplinDevice : TestWatcher() {
         // Without a screenshot, the rest still says what went wrong.
         runCatching { screenshot("failed") }
         device.dumpWindowHierarchy(output("screen.xml"))
-        output("log.txt").writeText(shell("logcat -d -s Ads UserMessagingPlatform ActivityTaskManager AndroidRuntime"))
+        output("log.txt").writeText(
+            shell("logcat -d -s Ads UserMessagingPlatform ActivityTaskManager AndroidRuntime") +
+                shell("top -b -n 1 -m 10") +
+                shell("logcat -d -t 80 --pid=${shell("pidof $SETTINGS").trim().ifEmpty { "0" }}"),
+        )
     }
 
     override fun finished(description: Description) {
@@ -346,8 +350,14 @@ class AplinDevice : TestWatcher() {
         action(find(selector))
     }
 
-    fun find(selector: BySelector): UiObject2 {
-        val end = System.currentTimeMillis() + TIMEOUT
+    /** Android's own app info page. In a rare run it stayed empty for more than 30 seconds, while Aplin was as fast as ever. */
+    fun findOnAppInfo(text: String) = find(By.pkg(SETTINGS).text(text), APP_INFO_TIMEOUT)
+
+    fun find(
+        selector: BySelector,
+        timeout: Long = TIMEOUT,
+    ): UiObject2 {
+        val end = System.currentTimeMillis() + timeout
         var found: UiObject2?
         do {
             letTheHomeAppContinue() // Android can ask at any moment.
@@ -433,6 +443,7 @@ class AplinDevice : TestWatcher() {
         const val SETTLE = 1_500L
         const val SHORT = 3_000L
         const val TIMEOUT = 20_000L
+        const val APP_INFO_TIMEOUT = 60_000L
     }
 }
 
