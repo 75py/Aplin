@@ -1,6 +1,7 @@
 package com.nagopy.android.aplin.data.repository
 
 import android.content.pm.PackageManager
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.mockk.mockk
 import org.junit.Assert.assertNotNull
@@ -16,7 +17,7 @@ class PackageRepositoryImplTest {
     @Before
     fun setUp() {
         packageManager = mockk(relaxed = true)
-        packRepositoryImpl = PackageRepositoryImpl(packageManager)
+        packRepositoryImpl = PackageRepositoryImpl(ApplicationProvider.getApplicationContext(), packageManager)
     }
 
     @Test

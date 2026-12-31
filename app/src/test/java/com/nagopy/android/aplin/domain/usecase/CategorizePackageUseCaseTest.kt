@@ -2,6 +2,7 @@ package com.nagopy.android.aplin.domain.usecase
 
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
+import android.content.pm.Signature
 import com.nagopy.android.aplin.data.repository.DevicePolicyRepository
 import com.nagopy.android.aplin.data.repository.PackageRepository
 import io.mockk.every
@@ -18,11 +19,12 @@ class CategorizePackageUseCaseTest {
 
     @Before
     fun setUp() {
-        packageRepository = mockk()
+        // As on a real device, Android itself has a signature that differs from the one of the apps.
+        packageRepository = mockk(relaxed = true)
+        every { packageRepository.systemPackage } returns createPackageInfo("android").signedWith("system")
         devicePolicyRepository = mockk()
-
-        // Mock the system package to return null by default
-        every { packageRepository.systemPackage } returns null
+        every { devicePolicyRepository.packageHasActiveAdmins(any()) } returns false
+        every { devicePolicyRepository.isProfileOrDeviceOwner(any()) } returns false
         categorizePackageUseCase =
             CategorizePackageUseCase(
                 packageRepository,
@@ -169,7 +171,7 @@ class CategorizePackageUseCaseTest {
     }
 
     @Test
-    fun isDisableable_withMultipleHomePackagesButNotDefault_canReturnTrue() {
+    fun isDisableable_withUserHomePackageThatIsNotDefault_returnsFalse() {
         val packageInfo = createPackageInfo("com.example.launcher1")
         packageInfo.applicationInfo!!.flags = 0 // Not bundled
         packageInfo.applicationInfo!!.enabled = true
@@ -186,8 +188,7 @@ class CategorizePackageUseCaseTest {
                 "com.example.launcher2",
             )
 
-        // The exact result depends on handleDisableable logic
-        // Since this is not a home package anymore in the logic flow, it should return false
+        // Apps that did not come with the device can be uninstalled, not disabled.
         assertFalse(result)
     }
 
@@ -201,10 +202,99 @@ class CategorizePackageUseCaseTest {
         assertTrue(result)
     }
 
+    @Test
+    fun isDisableable_withOrdinaryBundledApp_returnsTrue() {
+        assertTrue(isDisableable(createBundledApp()))
+    }
+
+    @Test
+    fun isDisableable_withAppInsideApex_returnsFalse() {
+        assertFalse(isDisableable(createBundledApp("/apex/com.android.example/app/Example/Example.apk")))
+    }
+
+    @Test
+    fun isDisableable_withDisabledAppInsideApex_returnsFalse() {
+        val packageInfo = createBundledApp("/apex/com.android.example/app/Example/Example.apk")
+        packageInfo.applicationInfo!!.enabled = false
+
+        assertFalse(isDisableable(packageInfo))
+    }
+
+    @Test
+    fun isDisableable_withApexOnlyInTheMiddleOfThePath_returnsTrue() {
+        assertTrue(isDisableable(createBundledApp("/product/app/apex/Example.apk")))
+    }
+
+    @Test
+    fun isDisableable_withAppThatSettingsKeepEnabled_returnsFalse() {
+        val packageInfo = createBundledApp()
+
+        assertFalse(isDisableable(packageInfo, setOf(packageInfo.packageName)))
+    }
+
+    @Test
+    fun isDisableable_withKeptAppThatIsAlreadyDisabled_returnsTrue() {
+        val packageInfo = createBundledApp()
+        packageInfo.applicationInfo!!.enabled = false
+
+        // Its button says "Enable" and can be tapped.
+        assertTrue(isDisableable(packageInfo, setOf(packageInfo.packageName)))
+    }
+
+    @Test
+    fun isDisableable_withPlatformSignature_returnsFalse() {
+        assertFalse(isDisableable(createBundledApp().signedWith("system")))
+    }
+
+    @Test
+    fun isDisableable_withPackagesThatAndroidNeeds_returnsFalse() {
+        val packageInfo = createBundledApp()
+        listOf<PackageRepository.() -> String?>(
+            { permissionControllerPackageName },
+            { servicesSystemSharedLibraryPackageName },
+            { sharedSystemSharedLibraryPackageName },
+            { printSpoolerPackageName },
+            { deviceProvisioningPackage },
+        ).forEach { name ->
+            every { packageRepository.name() } returns packageInfo.packageName
+            assertFalse(isDisableable(packageInfo))
+            every { packageRepository.name() } returns "another"
+            assertTrue(isDisableable(packageInfo))
+        }
+    }
+
+    @Test
+    fun isDisableable_withAppOnTheFixedList_returnsFalse() {
+        val packageInfo = createPackageInfo("com.google.android.ims")
+        packageInfo.applicationInfo!!.flags = ApplicationInfo.FLAG_SYSTEM
+
+        assertFalse(isDisableable(packageInfo))
+    }
+
+    private fun isDisableable(
+        packageInfo: PackageInfo,
+        keepEnabledPackageNames: Set<String> = emptySet(),
+    ): Boolean = categorizePackageUseCase.isDisableable(packageInfo, emptySet(), null, keepEnabledPackageNames)
+
+    private fun createBundledApp(path: String = "/product/app/Example/Example.apk"): PackageInfo =
+        createPackageInfo("com.example.systemapp").apply {
+            applicationInfo!!.flags = ApplicationInfo.FLAG_SYSTEM
+            applicationInfo!!.sourceDir = path
+        }
+
+    @Suppress("DEPRECATION")
+    private fun PackageInfo.signedWith(name: String): PackageInfo {
+        val signature = mockk<Signature>()
+        every { signature.toCharsString() } returns name
+        signatures = arrayOf(signature)
+        return this
+    }
+
     private fun createPackageInfo(packageName: String): PackageInfo {
         val packageInfo = PackageInfo()
         packageInfo.packageName = packageName
         packageInfo.applicationInfo = ApplicationInfo()
+        packageInfo.signedWith("app")
         packageInfo.applicationInfo!!.packageName = packageName
         packageInfo.applicationInfo!!.enabled = true
         return packageInfo

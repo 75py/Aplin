@@ -59,6 +59,20 @@
   ]
  },
  {
+  "id": "module-app-disableable",
+  "what": "設定画面に無効化のボタンがない、システムモジュールの中のアプリが、無効にできるアプリとして並ぶ",
+  "expect": [
+   "disableableAppsAreThoseThatAndroidLetsDisable"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/domain/usecase/CategorizePackageUseCase.kt",
+    "if (isPartOfApex(packageInfo)) {",
+    "if (isPartOfApex(packageInfo) && packageInfo.packageName.isEmpty()) {"
+   ]
+  ]
+ },
+ {
   "id": "tap-dead",
   "what": "アプリをタップしても何も起きない",
   "expect": [
@@ -151,8 +165,22 @@
   "edits": [
    [
     "app/src/main/java/com/nagopy/android/aplin/ui/main/AppCategory.kt",
-    "                it.packageName.contains(\n                    searchText,\n                )",
-    "                it.packageName == searchText + \".\""
+    "it.packageName.contains(searchText, ignoreCase = true)",
+    "it.packageName == searchText + \".\""
+   ]
+  ]
+ },
+ {
+  "id": "search-case",
+  "what": "検索が、大文字と小文字を区別する",
+  "expect": [
+   "searchNarrowsEveryList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/AppCategory.kt",
+    "it.label.contains(searchText, ignoreCase = true)",
+    "it.label.contains(searchText)"
    ]
   ]
  },

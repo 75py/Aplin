@@ -79,6 +79,11 @@ class AcceptanceTest {
             assertTrue("Android lets disable only $android", YOUTUBE in android && SETTINGS !in android)
             assertEquals(android, apps.filter { it in listed })
             assertTrue("Did not come with the device: $listed", listed.none { it in packages("-3") })
+
+            // Apps inside Android's own modules have no button at all in the settings.
+            val inModules = installedApps().filter { it.applicationInfo!!.sourceDir.startsWith("/apex/") }.map { it.packageName }
+            assertTrue("No app is inside a module", inModules.isNotEmpty())
+            assertEquals("Inside a module", emptyList<String>(), inModules.filter { it in listed })
         }
 
     private fun AplinDevice.canBeDisabled(name: String): Boolean {
@@ -190,14 +195,14 @@ class AcceptanceTest {
         with(aplin) {
             openApp()
             val all = countOnHome(ALL_APPS)
-            search("YouTube")
+            search("youtube") // Upper and lower case do not matter, as in most searches.
             screenshot("by-name")
             assertEquals(USER_APPS, 0, countOnHome(USER_APPS))
             openList(ALL_APPS)
             find(By.pkg(APP).text(YOUTUBE))
             screenshot("list")
 
-            search("com.google.android.apps.maps")
+            search("com.google.android.Apps.Maps")
             find(By.pkg(APP).text("Maps"))
             assertGone("YouTube is still listed", By.pkg(APP).text(YOUTUBE))
             screenshot("by-package")

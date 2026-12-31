@@ -1,0 +1,103 @@
+package com.nagopy.android.aplin.domain.usecase
+
+import android.app.admin.DevicePolicyManager
+import android.content.Context
+import android.os.Build
+import android.os.SystemClock
+import android.util.Log
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.uiautomator.By
+import androidx.test.uiautomator.StaleObjectException
+import androidx.test.uiautomator.UiDevice
+import androidx.test.uiautomator.Until
+import com.nagopy.android.aplin.data.repository.DevicePolicyRepositoryImpl
+import com.nagopy.android.aplin.data.repository.PackageRepositoryImpl
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import java.util.regex.Pattern
+
+/**
+ * Opens the page of every system app in Android's settings, and compares its button with the list of Aplin.
+ * This takes several minutes, so it only runs when the rules change: see .github/workflows/disable-button.yml.
+ */
+@RunWith(AndroidJUnit4::class)
+class DisableButtonTest {
+    private val device = UiDevice.getInstance(InstrumentationRegistry.getInstrumentation())
+
+    @Test
+    fun listMatchesTheButtonsOfTheSettings() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val repository = PackageRepositoryImpl(context, context.packageManager)
+        val categorize =
+            CategorizePackageUseCase(repository, DevicePolicyRepositoryImpl(context.getSystemService(DevicePolicyManager::class.java)))
+        val packages = runBlocking { LoadPackagesUseCase(repository, categorize).execute() }
+        val listed = packages.disableablePackages.map { it.packageName }.toSet()
+        val userApps = packages.userPackages.map { it.packageName }.toSet()
+        val systemApps =
+            packages.allPackages
+                .map { it.packageName }
+                .filterNot { it in userApps }
+                .sorted()
+
+        val start = SystemClock.elapsedRealtime()
+        val buttons = systemApps.associateWith { name -> button(name).also { Log.i(TAG, "$name: $it, listed: ${name in listed}") } }
+        val differences = systemApps.filter { (it in listed) != (buttons[it] == Button.CAN_BE_TAPPED) }.toSet()
+        val correct = listed.count { buttons[it] == Button.CAN_BE_TAPPED }
+        val summary =
+            "Android ${Build.VERSION.SDK_INT}: ${systemApps.size - differences.size} of ${systemApps.size} system apps match, " +
+                "$correct of the ${listed.size} listed apps have a button that can be tapped, " +
+                "${(SystemClock.elapsedRealtime() - start) / 1000} s"
+        Log.i(TAG, summary)
+
+        assertTrue("Too few buttons were found. $summary", buttons.values.count { it == Button.CAN_BE_TAPPED } > MIN_BUTTONS)
+        val known = KNOWN_DIFFERENCES.filter { Build.VERSION.SDK_INT in it.versions }.map { it.packageName }.toSet()
+        val new = (differences - known).map { "$it: ${buttons[it]}, listed: ${it in listed}" }
+        assertEquals("$summary. Not in KNOWN_DIFFERENCES", "", new.joinToString("\n"))
+        assertEquals("$summary. No longer different, remove from KNOWN_DIFFERENCES", emptySet<String>(), known - differences)
+    }
+
+    private enum class Button { CAN_BE_TAPPED, GRAYED_OUT, MISSING }
+
+    private fun button(packageName: String): Button {
+        repeat(2) {
+            device.executeShellCommand(
+                "am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$packageName -f 0x10008000",
+            )
+            device.wait(Until.hasObject(PAGE), PAGE_TIMEOUT)
+            device.waitForIdle()
+            try {
+                device.findObject(BUTTON)?.let {
+                    return if (it.isEnabled && it.parent.isEnabled) Button.CAN_BE_TAPPED else Button.GRAYED_OUT
+                }
+            } catch (_: StaleObjectException) {
+                // The page was still being drawn. Open it again.
+            }
+        }
+        return Button.MISSING
+    }
+
+    /** An app for which Aplin cannot know what the settings do. The test fails when it is not different any more. */
+    private class KnownDifference(
+        val packageName: String,
+        val versions: IntRange,
+        @Suppress("unused") val reason: String,
+    )
+
+    private companion object {
+        const val TAG = "DisableButtonTest"
+        const val PAGE_TIMEOUT = 5_000L
+        const val MIN_BUTTONS = 10
+        const val SETTINGS = "com.android.settings"
+        val BUTTON = By.pkg(SETTINGS).text(Pattern.compile("(?i)disable|enable"))
+
+        /** Both the page with buttons and the one without them have at least one of these. */
+        val PAGE = By.pkg(SETTINGS).text(Pattern.compile("(?i)force stop|storage.*|notifications|app notifications|permissions"))
+
+        val KNOWN_DIFFERENCES = listOf<KnownDifference>()
+    }
+}

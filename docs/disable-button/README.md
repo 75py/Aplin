@@ -1,0 +1,60 @@
+# 「無効化できるか」の判定
+
+「Maybe Disableable Apps」は、Androidの設定アプリの「アプリ情報」画面で、無効化のボタンを押せるはずのアプリを並べる一覧です。Androidには「このアプリを無効化できるか」を答えるAPIがないため、設定アプリ(AOSP)のソースコードを読み、同じ判定をAplinの中で再現しています。
+
+この文書は、AOSPのどの条件を再現していて、どれを再現していないかの記録です。最後に調べたのは2026-12-31で、対象はAndroid 8.0から16です。それより前のメモは[notes-7.0-to-10.0.md](notes-7.0-to-10.0.md)にあります。
+
+## 読む場所
+
+| 何を見るか | AOSPのファイル |
+| --- | --- |
+| ボタンを出すか、押せるか | Settingsの[AppButtonsPreferenceController.java](https://github.com/aosp-mirror/platform_packages_apps_settings/blob/android-16.0.0_r3/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java) の`getAvailabilityStatus()`、`updateUninstallButton()`、`handleDisableable()` |
+| 有効なままにするアプリ | Settingsの[ApplicationFeatureProviderImpl.java](https://github.com/aosp-mirror/platform_packages_apps_settings/blob/android-16.0.0_r3/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java) の`getKeepEnabledPackages()` |
+| システムモジュールの判定 | SettingsLibの[AppUtils.java](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r3/packages/SettingsLib/src/com/android/settingslib/applications/AppUtils.java) の`isMainlineModule()` |
+| Android本体のアプリの判定 | SettingsLibの[Utils.java](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r3/packages/SettingsLib/src/com/android/settingslib/Utils.java) の`isSystemPackage()`、`isEssentialPackage()` |
+
+Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
+
+古いAndroidでは場所が違います。8.0と8.1は`InstalledAppDetails.java`、9は`AppActionButtonPreferenceController.java`です。
+
+## 条件の一覧
+
+「版」は、その条件がAOSPに入っているAndroidの版です。各版の最初の公開タグ(`android-<版>.0.0_r1`)どうしを見比べました。16だけは`r3`も見ています。
+
+### ボタンが出ない
+
+| 条件 | 版 | Aplin |
+| --- | --- | --- |
+| モジュールの一覧(`getInstalledModules()`)に名前がある | 10から | 再現(どの一覧にも出さない) |
+| システムモジュール(APEX)の中に入っている | 11から | 再現(5.6.2から) |
+
+システムモジュールの中のアプリは、`/apex/`の下に置かれます。端末、メーカー、キャリアで変わる場所ではなく、Android自身が決めている場所です。Android 11から14の設定アプリは、このパスで判定しています。15からは、モジュールの名前を返す公開API(`PackageInfo.getApexPackageName()`)に切り替えられるようになりました。Aplinは、15以降ではAPIとパスの両方を見ます。
+
+### ボタンは出るが、押せない
+
+| 条件 | 版 | Aplin |
+| --- | --- | --- |
+| Android本体と同じ署名 | 全部 | 再現 |
+| 権限の管理、共有ライブラリ、印刷、初期設定のアプリ | 全部 | 再現 |
+| ホームアプリ | 全部 | 再現。ホームが指定する代わりのアプリ(`META_HOME_ALTERNATE`)は未対応 |
+| 端末管理アプリ | 全部 | 再現 |
+| 端末や仕事用プロファイルの所有者 | 全部 | いま使っているユーザーの分だけ再現 |
+| リソースオーバーレイ | 10から | 再現 |
+| 既定のWebViewの控え(fallback) | 8.0から9 | 未対応 |
+| アンインストール待ち、管理者によるアプリ操作の禁止 | 全部 | 未対応。一時的か、管理された端末だけのため |
+
+### 有効な間だけ、押せない
+
+すでに無効になっているアプリは「有効にする」を押せるため、一覧に残ります。
+
+| 条件 | 版 | Aplin |
+| --- | --- | --- |
+| 既定の電話アプリ、既定のSMSアプリ | 9から | 再現(5.6.2から) |
+| 設定の検索(settings intelligence)、パッケージインストーラー | 10から | 再現(5.6.2から、設定アプリのリソースを読む) |
+| 位置情報の追加アプリ(`getExtraLocationControllerPackage()`) | 10から | 読めないため、わかっている名前だけ |
+| eSIMの管理アプリ | 11から | 再現(5.6.2から) |
+| Digital Wellbeingなどの利用時間のアプリ | 12から | 再現(5.6.2から) |
+| 既定のWebView | 15から | 再現(5.6.2から) |
+| 端末メーカーが無効化を禁止したアプリ(`prevent-disable`) | 15から | 読めないため未対応 |
+
+`CategorizePackageUseCase`の`keepEnabledPackages`には、以前に実機とエミュレーターで見つけたアプリの名前が並んでいます。

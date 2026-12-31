@@ -58,11 +58,17 @@ class CategorizePackageUseCase(
         packageInfo: PackageInfo,
         homePackages: Set<String>,
         currentDefaultHomePackageName: String?,
+        keepEnabledPackageNames: Set<String> = emptySet(),
     ): Boolean {
+        // The system settings show no button at all for these.
+        if (isPartOfApex(packageInfo)) {
+            return false
+        }
+
         val isBundled = isBundled(packageInfo)
         var enabled = true
         if (isBundled) {
-            enabled = handleDisableable(packageInfo, homePackages)
+            enabled = handleDisableable(packageInfo, homePackages, keepEnabledPackageNames)
         } else {
             // not system app
             return false
@@ -109,9 +115,21 @@ class CategorizePackageUseCase(
         return enabled
     }
 
+    /**
+     * Whether the app is delivered inside a system module (APEX), like isMainlineModule() of the system settings:
+     * https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r3/packages/SettingsLib/src/com/android/settingslib/applications/AppUtils.java
+     *
+     * The path does not depend on the device: Android itself mounts every module below /apex, and the
+     * settings of Android 11 to 14 look at this path, too. Android 15 added an API for it.
+     */
+    private fun isPartOfApex(packageInfo: PackageInfo): Boolean =
+        (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && packageInfo.apexPackageName != null) ||
+            packageInfo.applicationInfo?.sourceDir?.startsWith("/apex/") == true
+
     private fun handleDisableable(
         packageInfo: PackageInfo,
         homePackages: Set<String>,
+        keepEnabledPackageNames: Set<String>,
     ): Boolean {
         var disableable = false
         if (
@@ -119,7 +137,8 @@ class CategorizePackageUseCase(
         ) {
             // Disable button for core system applications.
         } else if (packageInfo.applicationInfo?.enabled == true && !isDisabledUntilUsed(packageInfo)) {
-            disableable = !keepEnabledPackages.contains(packageInfo.applicationInfo?.packageName)
+            val packageName = packageInfo.applicationInfo?.packageName
+            disableable = !keepEnabledPackages.contains(packageName) && !keepEnabledPackageNames.contains(packageName)
         } else {
             disableable = true
         }
@@ -141,9 +160,7 @@ class CategorizePackageUseCase(
         return enabledSetting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED
     }
 
-    // not implemented: DefaultDialerManager.getDefaultDialerApplication
-    // not implemented: SmsApplication.getDefaultSmsApplication
-    // not implemented: locationManager.getExtraLocationControllerPackage
+    // The conditions that apps can read are in PackageRepository.loadKeepEnabledPackageNames.
     private val keepEnabledPackages =
         setOf(
             // R.string.config_settingsintelligence_package_name

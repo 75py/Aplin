@@ -42,10 +42,8 @@ sealed class AppCategory {
             return this
         }
         return this.filter {
-            it.label.contains(searchText) ||
-                it.packageName.contains(
-                    searchText,
-                )
+            it.label.contains(searchText, ignoreCase = true) ||
+                it.packageName.contains(searchText, ignoreCase = true)
         }
     }
 }
