@@ -9,6 +9,7 @@ import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.ALL_APPS
 import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.DISABLEABLE_APPS
 import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.DISABLED_APPS
 import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.HOME_TITLE
+import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.OTHER_APP
 import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.SEARCH_FIELD
 import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.SETTINGS
 import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.TIMEOUT
@@ -128,6 +129,23 @@ class AcceptanceTest {
             find(HOME_TITLE)
             assertAllDisabledAppsAreCounted(YOUTUBE)
             screenshot("home")
+        }
+
+    /** The list stays open, so a person can go through several apps. */
+    @Test
+    fun appInfoOpensInTheOtherHalfOfASplitScreen(): Unit =
+        with(aplin) {
+            openApp()
+            splitScreen()
+            screenshot("split")
+            for ((name, title) in listOf(APP to "Aplin", instrumentation.context.packageName to "Acceptance tests")) {
+                tap(By.pkg(APP).text(name))
+                val settings = find(By.pkg(SETTINGS).text(title)).visibleBounds
+                val list = find(HOME_TITLE).visibleBounds
+                assertTrue("Not in the other half: $settings, $list", settings.bottom <= list.top)
+                assertFalse("The other app is still there", device.hasObject(OTHER_APP))
+                screenshot("app-info-of-${title.replace(' ', '-')}")
+            }
         }
 
     /** Android can switch off a few more apps itself in the first minutes, so the count before does not help. */

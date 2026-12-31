@@ -28,7 +28,7 @@ Google Playで配る「Play版」と、F-Droidで配る「F-Droid版」があり
 | 8 | アプリを長押しする | そのアプリの名前とパッケージ名が、ウェブ検索のアプリに渡る | 自動 | `appCanBeLookedUpOnTheWeb` 01 02 |
 | 9 | ウェブ検索のアプリがない端末で、アプリを長押しする | ウェブ検索のアプリがないと表示される | 自動 | `missingWebSearchAppIsExplained` 01 |
 | 10 | 一覧を開き、メニューの「Share」をタップする | 一覧にあるアプリのパッケージ名を、1行に1つずつ共有できる | 自動 | `eachListHoldsItsAppsAndCanBeShared` 02 |
-| 11 | 画面を2つに分けて使い、アプリをタップする | もう一方の画面に、そのアプリの設定画面が開く | 実機 | なし |
+| 11 | 画面を2つに分けて使い、アプリを続けて2つタップする | もう一方の画面に、タップしたアプリの設定画面が開き、Aplinの一覧は開いたまま残る | 自動 | `appInfoOpensInTheOtherHalfOfASplitScreen` 01 02 03 |
 
 ## 検索
 

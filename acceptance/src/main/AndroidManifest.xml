@@ -21,5 +21,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+        <!-- The other half of the screen in the test that splits it. -->
+        <activity
+            android:name=".OtherAppActivity"
+            android:exported="false"
+            android:taskAffinity=".other"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
     </application>
 </manifest>

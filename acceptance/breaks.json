@@ -397,6 +397,20 @@
   ]
  },
  {
+  "id": "split-same-half",
+  "what": "画面を2つに分けていても、設定画面がAplinの側に開く",
+  "expect": [
+   "appInfoOpensInTheOtherHalfOfASplitScreen"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
+    "if (activity.isInMultiWindowMode) {",
+    "if (activity.isInPictureInPictureMode) {"
+   ]
+  ]
+ },
+ {
   "id": "icon-missing",
   "what": "見た目だけ: 一覧のアプリのアイコンが見えない",
   "expect": [],

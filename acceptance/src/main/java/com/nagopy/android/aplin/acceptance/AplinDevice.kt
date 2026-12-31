@@ -36,6 +36,7 @@ class AplinDevice : TestWatcher() {
     private val disabled = mutableSetOf<String>()
     private var shots = 0
     private var testName = ""
+    private var splitTask: String? = null
 
     /** A fresh install, on the closed device. */
     override fun starting(description: Description) {
@@ -61,6 +62,7 @@ class AplinDevice : TestWatcher() {
     }
 
     override fun finished(description: Description) {
+        splitTask?.let { shell("$SPLIT_SCREEN exitSplitScreen $it") }
         disabled.forEach { shell("pm enable $it") }
         setSearchAppEnabled(false)
         keepMessages(null)
@@ -112,6 +114,25 @@ class AplinDevice : TestWatcher() {
             // On Android 8, "am kill" leaves the app alone. That emulator lets the tests be root instead.
             shell(if (Build.VERSION.SDK_INT < 28) "su 0 kill -9 ${shell("pidof $APP").trim()}" else "am kill $APP")
         } while (shell("pidof $APP").isNotBlank())
+    }
+
+    /** Puts the open app in the lower half of the screen, and another app in the upper half. */
+    fun splitScreen() {
+        instrumentation.context.startActivity(
+            Intent(instrumentation.context, OtherAppActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+        find(OTHER_APP)
+        openAppAgain()
+        assertGone("The other app is still in front", OTHER_APP)
+        val tasks = shell("dumpsys activity activities")
+        val task = Regex("Task\\{\\S+ #(\\d+) type=standard A=\\d+:${Regex.escape(APP)} ").find(tasks)
+        assertNotNull("Android has no task for $APP", task)
+        splitTask = task!!.groupValues[1]
+        shell("$SPLIT_SCREEN moveToSideStage $splitTask 1")
+        val upper = find(OTHER_APP).visibleBounds
+        val lower = find(HOME_TITLE).visibleBounds
+        assertTrue("The screen is not split: $upper, $lower", upper.bottom <= lower.top)
+        waitForLists()
     }
 
     fun openList(list: String) {
@@ -390,6 +411,8 @@ class AplinDevice : TestWatcher() {
         val HOME_TITLE: BySelector = By.pkg(APP).text("Aplin")
         val SHARED_TEXT: BySelector = By.pkg(SHARE_SHEET).text(Pattern.compile("[a-z][\\w.]*(\n[\\w.]+)*"))
         val SEARCH_FIELD: BySelector = By.pkg(APP).clazz("android.widget.EditText")
+        val OTHER_APP: BySelector = By.pkg("com.nagopy.android.aplin.acceptance").text(OtherAppActivity.TEXT)
+        const val SPLIT_SCREEN = "dumpsys activity service SystemUIService WMShell splitscreen"
         const val LONG_PRESS = 7_000L // Longer than run-on-emulator.sh sets.
         const val MESSAGE_TIME = "secure accessibility_non_interactive_ui_timeout_ms"
         const val POLL = 500L

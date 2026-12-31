@@ -57,7 +57,7 @@ The main tests, marked with `@OldestAndroid`, also run on Android 8.0, for `main
 
 [CHECKLIST.md](acceptance/CHECKLIST.md) (in Japanese) lists what the app should do and which test checks it. The results page shows it with the results, and which screens changed since the last passing run on `main`. A change on a screen does not fail the run. If you change a screen or a feature, change its test and CHECKLIST.md in the same pull request.
 
-Not covered: a real device, real ads, Google's consent form, and split screen.
+Not covered: a real device, real ads, and Google's consent form.
 
 ## License
 
