@@ -113,7 +113,8 @@ class PackageRepositoryImpl(
             pkgs += orNull("wellbeing") { systemString("config_systemWellbeing") }
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-            pkgs += orNull("default webview") { findDefaultWebViewPackageName() }
+            // The default of the device, even when another WebView is chosen.
+            pkgs += orNull("default webview") { findWebViewPackageName("availableByDefault") }
         }
         logcat(LogPriority.VERBOSE) { "loadKeepEnabledPackageNames = $pkgs" }
         return pkgs.filterNotNull().filter { it.isNotEmpty() }.toSet()
@@ -155,22 +156,31 @@ class PackageRepositoryImpl(
             ?.serviceInfo
             ?.packageName
 
-    /** The default of the device, even when another WebView is chosen. The system reads it from the same file. */
+    /** The system reads the WebViews of the device from the same file. */
     @Suppress("DiscouragedApi")
-    private fun findDefaultWebViewPackageName(): String? {
+    private fun findWebViewPackageName(attribute: String): String? {
         val resources = Resources.getSystem()
         resources.getXml(resources.getIdentifier("config_webview_packages", "xml", "android")).use { xml ->
             while (xml.next() != XmlPullParser.END_DOCUMENT) {
                 if (
                     xml.eventType == XmlPullParser.START_TAG &&
                     xml.name == "webviewprovider" &&
-                    xml.getAttributeValue(null, "availableByDefault") == "true"
+                    xml.getAttributeValue(null, attribute) == "true"
                 ) {
                     return xml.getAttributeValue(null, "packageName")
                 }
             }
         }
         return null
+    }
+
+    /** Android 10 has no fallback any more, and its settings do not ask for it. */
+    override val fallbackWebViewPackageName: String? by lazy {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            orNull("fallback webview") { findWebViewPackageName("isFallback") }
+        } else {
+            null
+        }
     }
 
     override fun loadLabel(applicationInfo: ApplicationInfo): String = applicationInfo.loadLabel(packageManager).toString()

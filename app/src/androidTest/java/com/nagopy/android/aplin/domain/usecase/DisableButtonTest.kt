@@ -64,21 +64,23 @@ class DisableButtonTest {
     private enum class Button { CAN_BE_TAPPED, GRAYED_OUT, MISSING }
 
     private fun button(packageName: String): Button {
-        repeat(2) {
-            device.executeShellCommand(
-                "am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$packageName -f 0x10008000",
-            )
-            device.wait(Until.hasObject(PAGE), PAGE_TIMEOUT)
+        device.executeShellCommand(
+            "am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$packageName -f 0x10008000",
+        )
+        device.wait(Until.hasObject(PAGE), PAGE_TIMEOUT)
+        repeat(3) {
             device.waitForIdle()
             try {
-                device.findObject(BUTTON)?.let {
+                // A page without the button gets a moment more, in case it is still being drawn.
+                device.wait(Until.findObject(BUTTON), BUTTON_TIMEOUT)?.let {
                     return if (it.isEnabled && it.parent.isEnabled) Button.CAN_BE_TAPPED else Button.GRAYED_OUT
                 }
+                return Button.MISSING
             } catch (_: StaleObjectException) {
-                // The page was still being drawn. Open it again.
+                // The page was redrawn. Look again.
             }
         }
-        return Button.MISSING
+        error("The page of $packageName does not stop changing")
     }
 
     /** An app for which Aplin cannot know what the settings do. The test fails when it is not different any more. */
@@ -91,6 +93,7 @@ class DisableButtonTest {
     private companion object {
         const val TAG = "DisableButtonTest"
         const val PAGE_TIMEOUT = 5_000L
+        const val BUTTON_TIMEOUT = 1_000L
         const val MIN_BUTTONS = 10
         const val SETTINGS = "com.android.settings"
         val BUTTON = By.pkg(SETTINGS).text(Pattern.compile("(?i)disable|enable"))

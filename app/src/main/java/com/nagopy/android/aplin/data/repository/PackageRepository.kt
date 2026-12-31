@@ -29,4 +29,6 @@ interface PackageRepository {
     val printSpoolerPackageName: String?
 
     val deviceProvisioningPackage: String?
+
+    val fallbackWebViewPackageName: String?
 }

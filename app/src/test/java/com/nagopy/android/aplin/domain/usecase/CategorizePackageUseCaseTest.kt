@@ -255,6 +255,7 @@ class CategorizePackageUseCaseTest {
             { sharedSystemSharedLibraryPackageName },
             { printSpoolerPackageName },
             { deviceProvisioningPackage },
+            { fallbackWebViewPackageName },
         ).forEach { name ->
             every { packageRepository.name() } returns packageInfo.packageName
             assertFalse(isDisableable(packageInfo))
@@ -265,7 +266,7 @@ class CategorizePackageUseCaseTest {
 
     @Test
     fun isDisableable_withAppOnTheFixedList_returnsFalse() {
-        val packageInfo = createPackageInfo("com.google.android.ims")
+        val packageInfo = createPackageInfo("com.sonymobile.android.contacts")
         packageInfo.applicationInfo!!.flags = ApplicationInfo.FLAG_SYSTEM
 
         assertFalse(isDisableable(packageInfo))
