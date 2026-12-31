@@ -2,6 +2,7 @@ package com.nagopy.android.aplin.domain.usecase
 
 import android.app.admin.DevicePolicyManager
 import android.content.Context
+import android.content.pm.PackageManager
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
@@ -56,6 +57,7 @@ class DisableButtonTest {
 
         assertTrue("Too few buttons were found. $summary", buttons.values.count { it == Button.CAN_BE_TAPPED } > MIN_BUTTONS)
         val known = KNOWN_DIFFERENCES.filter { Build.VERSION.SDK_INT in it.versions }.map { it.packageName }.toSet()
+        (differences - known).forEach { logDetails(context, it) }
         val new = (differences - known).map { "$it: ${buttons[it]}, listed: ${it in listed}" }
         assertEquals("$summary. Not in KNOWN_DIFFERENCES", "", new.joinToString("\n"))
         assertEquals("$summary. No longer different, remove from KNOWN_DIFFERENCES", emptySet<String>(), known - differences)
@@ -82,6 +84,32 @@ class DisableButtonTest {
             }
         }
         error("The page of $packageName does not stop changing")
+    }
+
+    /** What is needed to find out why the settings and Aplin disagree about an app. */
+    private fun logDetails(
+        context: Context,
+        packageName: String,
+    ) {
+        val shown = button(packageName)
+        val texts =
+            device
+                .findObjects(By.pkg(SETTINGS).text(Pattern.compile(".+", Pattern.DOTALL)))
+                .mapNotNull {
+                    try {
+                        "${it.text} (${it.isEnabled}, ${it.parent?.isEnabled})"
+                    } catch (_: StaleObjectException) {
+                        null
+                    }
+                }
+        val app = context.packageManager.getPackageInfo(packageName, 0).applicationInfo
+        val setting = context.packageManager.getApplicationEnabledSetting(packageName)
+        val sameSignature = context.packageManager.checkSignatures("android", packageName) == PackageManager.SIGNATURE_MATCH
+        Log.i(
+            TAG,
+            "DETAILS $packageName: $shown, enabled: ${app?.enabled}, flags: ${app?.flags?.toString(16)}, path: ${app?.sourceDir}, " +
+                "signed like Android: $sameSignature, setting: $setting, page: $texts",
+        )
     }
 
     /** An app for which Aplin cannot know what the settings do. The test fails when it is not different any more. */
