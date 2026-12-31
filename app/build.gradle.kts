@@ -34,8 +34,8 @@ android {
             libs.versions.targetSdk
                 .get()
                 .toInt()
-        versionCode = 47
-        versionName = "5.6.0"
+        versionCode = 48
+        versionName = "5.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true

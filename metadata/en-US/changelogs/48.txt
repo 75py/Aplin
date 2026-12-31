@@ -1,0 +1,4 @@
+* Made better use of wide screens such as foldables and tablets in app lists.
+* Moved Share and Preferences into the overflow menu.
+* Added the full text of third-party licenses.
+* Fixed the app lists staying out of date after rotating the device while the system settings were open.
