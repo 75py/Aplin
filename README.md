@@ -47,7 +47,17 @@ The common launcher artwork and F-Droid metadata icon are documented in [ASSET-L
 
 CI builds `assembleFossRelease` and then runs `scripts/verify-foss-apk.sh`. The small static smoke check uses a validated `aapt2`, checks the FOSS package, version, target SDK, exact two-permission allowlist, ZIP integrity and member names, a non-empty Licensee catalog with no forbidden exact dependency group IDs, DEX strings, and `aapt2` manifest/resource dumps for known Play advertising, UMP, and Google OSS license runtime identifiers. It does not prove signatures, unknown obfuscated code, reproducible builds, device behavior, or F-Droid acceptance.
 
-Signing and publishing the FOSS APK are automated outside this repository; see the [release procedure (Japanese)](docs/fdroid-release.md). The external `fdroiddata` submission/review, F-Droid's own reproducible-build verification, and managed-emulator coverage remain separate release work.
+Signing and publishing the FOSS APK are automated outside this repository; see the [release procedure (Japanese)](docs/fdroid-release.md). The external `fdroiddata` submission/review and F-Droid's own reproducible-build verification remain separate release work.
+
+## Acceptance tests
+
+`acceptance/` drives the release builds of both variants on an emulator of a foldable phone with Google Play, the way a person does: the lists and what they contain, disabling an app, search, sharing, web search, preferences, licenses, Japanese, the dark theme, and rotating, folding and unfolding the device. The Play variant also has to show a test ad, and the FOSS variant must have no ad and no network permission. [GitHub Actions](.github/workflows/acceptance.yml) runs all of them for every pull request and for `main`. The latest results, with a screenshot of each step, are in the [acceptance-results](https://github.com/75py/Aplin/tree/acceptance-results) branch.
+
+The main tests, marked with `@OldestAndroid`, also run on Android 8.0, for `main` and when the tests change ([workflow](.github/workflows/acceptance-oldest.yml), [results](https://github.com/75py/Aplin/tree/acceptance-results-oldest)).
+
+[CHECKLIST.md](acceptance/CHECKLIST.md) (in Japanese) lists what the app should do and which test checks it. The results page shows it with the results, and which screens changed since the last passing run on `main`. A change on a screen does not fail the run. If you change a screen or a feature, change its test and CHECKLIST.md in the same pull request.
+
+Not covered: a real device, real ads, and Google's consent form.
 
 ## License
 

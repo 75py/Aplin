@@ -1,0 +1,162 @@
+# Drives the release build of both versions, for Google Play and for F-Droid, on an emulator with Google Play. Green means every step in
+# acceptance/ worked. The results, with a screenshot of each step, are in the acceptance-results
+# branch (latest run only) and in the "acceptance-results" artifact of each run.
+# Only GitHub's own actions are used here.
+name: Acceptance tests
+
+on:
+  pull_request:
+  # Always runs on main, even for documents: the release workflow looks at the checks of the
+  # newest commit, so a skipped run there would hide a failure of the commit before it.
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # A pull request that only changes documents skips the tests. A skipped job still counts as a
+  # success for a required check, unlike a workflow that never starts because of a path filter.
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    outputs:
+      docs_only: ${{ steps.files.outputs.docs_only }}
+    steps:
+      - id: files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/${{ github.event.pull_request.number }}/files" -q '.[].filename')
+          # The tests check acceptance/CHECKLIST.md too, so it is not only a document.
+          if grep -qvE '\.md$|^docs/' <<< "$files" || grep -q '^acceptance/' <<< "$files"; then docs_only=false; else docs_only=true; fi
+          echo "docs_only=$docs_only" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: changes
+    # Runs unless the job above is sure that nothing but documents changed.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [play, foss]
+    env:
+      FLAVOR: ${{ matrix.flavor }}
+      ACCEPTANCE_FLAVOR: ${{ matrix.flavor }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      # Maven Central often refuses the build machines (429). Google's official copy has the same files.
+      - name: Get libraries from Google's copy of Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-copy.gradle <<'EOF'
+          def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories { google(); maven { url = copy }; gradlePluginPortal() }
+            settings.dependencyResolutionManagement.repositories { google(); maven { url = copy } }
+          }
+          allprojects { buildscript.repositories { google(); maven { url = copy } } }
+          EOF
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build the app and the tests
+        run: |
+          name=${FLAVOR^}Acceptance
+          ./gradlew ":app:assemble$name" ":acceptance:assemble$name" --console=plain
+      # The build above has the same content as the release build.
+      - name: Check that the FOSS app cannot use the network
+        if: matrix.flavor == 'foss'
+        run: sh scripts/verify-foss-apk.sh app/build/outputs/apk/foss/acceptance/app-foss-acceptance.apk
+      - name: Run the acceptance tests
+        run: scripts/run-on-emulator.sh ./gradlew ":acceptance:connected${FLAVOR^}AcceptanceAndroidTest" --console=plain
+      - name: Get the screenshots of main's last passing run
+        if: always()
+        run: |
+          python3 -c 'import PIL' || sudo apt-get install -y -qq python3-pil || true
+          git clone -q --depth 1 -b acceptance-baseline "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" baseline || mkdir baseline
+      - name: Write the report and check that every test ran
+        if: always()
+        run: python3 scripts/acceptance-report.py acceptance acceptance-results "baseline/$FLAVOR"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: acceptance-results-${{ matrix.flavor }}
+          path: acceptance-results
+          if-no-files-found: error
+          retention-days: 90
+
+  # The one check to look at: both versions passed.
+  acceptance:
+    needs: test
+    if: ${{ always() && needs.test.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    permissions: {}
+    steps:
+      - run: '[ "${{ needs.test.result }}" = success ]'
+
+  # Puts the latest results in the acceptance-results branch, where GitHub shows them as a page.
+  # A separate job, because only this one may write to the repository.
+  publish:
+    needs: test
+    if: >-
+      !cancelled() && needs.test.result != 'skipped' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: acceptance-results
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: acceptance-results-*
+          path: results
+      - name: Replace the branch with these results
+        working-directory: results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.test.result }}
+        run: |
+          # Device logs, screen contents and other files stay in the artifact of the run.
+          find . -type f ! -name README.md ! -name '*.png' -delete
+          mv acceptance-results-play play
+          mv acceptance-results-foss foss
+          {
+            echo "# 受け入れ試験の結果"
+            for flavor in play foss; do
+              printf '\n## [%s](%s/README.md)\n\n' "$(head -1 $flavor/README.md | sed 's/.*: //')" $flavor
+              sed -n '3,/^$/p' $flavor/README.md
+            done
+          } > README.md
+          publish() {
+            git add -A
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -qm "Acceptance test results of run $GITHUB_RUN_ID"
+            git push -qf "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" "HEAD:refs/heads/$1"
+          }
+          git init -q -b results
+          publish acceptance-results
+          # The next runs compare their screenshots with the last ones of main that passed.
+          if [ "$GITHUB_REF" = refs/heads/main ] && [ "$RESULT" = success ]; then
+            find . -path ./.git -prune -o '(' -name README.md -o -name 'before-*.png' -o -name 'diff-*.png' ')' -exec rm {} +
+            publish acceptance-baseline
+          fi

@@ -1,5 +1,9 @@
 package com.nagopy.android.aplin.ui.main
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -14,6 +18,15 @@ class MainActivity : ComponentActivity() {
     private val mainViewModel: MainViewModel by viewModel()
 
     private val adsViewModel: AdsViewModel by viewModel()
+
+    /** For changes while Aplin stays on the screen, such as in the other half of a split screen. */
+    private val packageChanges =
+        object : BroadcastReceiver() {
+            override fun onReceive(
+                context: Context,
+                intent: Intent,
+            ) = mainViewModel.updatePackages()
+        }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,8 +62,23 @@ class MainActivity : ComponentActivity() {
         adsViewModel.initialize(this)
     }
 
-    override fun onRestart() {
-        super.onRestart()
+    // Not onRestart(): Android skips that when the device was turned or folded while another app was open.
+    override fun onStart() {
+        super.onStart()
+        registerReceiver(
+            packageChanges,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addAction(Intent.ACTION_PACKAGE_CHANGED)
+                addDataScheme("package")
+            },
+        )
         mainViewModel.updatePackages()
+    }
+
+    override fun onStop() {
+        unregisterReceiver(packageChanges)
+        super.onStop()
     }
 }

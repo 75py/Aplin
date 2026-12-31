@@ -34,8 +34,8 @@ android {
             libs.versions.targetSdk
                 .get()
                 .toInt()
-        versionCode = 47
-        versionName = "5.6.0"
+        versionCode = 48
+        versionName = "5.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -64,6 +64,12 @@ android {
         }
         getByName("debug") {
             applicationIdSuffix = ".debug"
+        }
+        // The release build with Google's test ads, installable without the release key. Used by :acceptance only.
+        create("acceptance") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += "release"
         }
     }
     compileOptions {
@@ -274,7 +280,7 @@ fun configurePlayAds(variant: ApplicationVariant) {
     }
 
     val (appId, unitId) =
-        if (variant.buildType.name == "debug") {
+        if (variant.buildType.name in setOf("debug", "acceptance")) {
             "ca-app-pub-3940256099942544~3347511713" to "ca-app-pub-3940256099942544/6300978111"
         } else {
             val adsPropertiesFile = project.rootProject.file("ads.properties")

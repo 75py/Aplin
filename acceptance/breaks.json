@@ -1,0 +1,439 @@
+[
+ {
+  "id": "user-list-has-system",
+  "what": "「Non-system Apps」に、最初から入っているアプリも混ざる",
+  "expect": [
+   "homeCountsTheAppsOfEachKind",
+   "eachListHoldsItsAppsAndCanBeShared"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/domain/usecase/LoadPackagesUseCase.kt",
+    ".filter { !categorizePackageUseCase.isBundled(it) }",
+    ".filter { it.packageName.isNotEmpty() }"
+   ]
+  ]
+ },
+ {
+  "id": "disabled-missing",
+  "what": "無効にしたアプリが、一覧のどこにも出ない",
+  "expect": [
+   "homeCountsTheAppsOfEachKind",
+   "eachListHoldsItsAppsAndCanBeShared"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/data/repository/PackageRepositoryImpl.kt",
+    ".filterNot { hiddenModules.contains(it.packageName) }",
+    ".filterNot { hiddenModules.contains(it.packageName) || !it.enabled }"
+   ]
+  ]
+ },
+ {
+  "id": "list-mixed-up",
+  "what": "「Disabled Apps」を開くと、すべてのアプリが並ぶ",
+  "expect": [
+   "eachListHoldsItsAppsAndCanBeShared",
+   "appCanBeDisabledFromTheList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/AppCategory.kt",
+    ") = packagesModel.disabledPackages.filter(searchText)",
+    ") = packagesModel.allPackages.filter(searchText)"
+   ]
+  ]
+ },
+ {
+  "id": "system-app-disableable",
+  "what": "無効にできないAndroid本体のアプリが、無効にできるアプリとして並ぶ",
+  "expect": [
+   "disableableAppsAreThoseThatAndroidLetsDisable"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/domain/usecase/CategorizePackageUseCase.kt",
+    "homePackages.contains(packageInfo.packageName) || isSystemPackage(packageInfo)",
+    "homePackages.contains(packageInfo.packageName)"
+   ]
+  ]
+ },
+ {
+  "id": "tap-dead",
+  "what": "アプリをタップしても何も起きない",
+  "expect": [
+   "appCanBeDisabledFromTheList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
+    "            activity.startActivity(intent)\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "no-refresh",
+  "what": "設定から戻っても、一覧が古いまま",
+  "expect": [
+   "appCanBeDisabledFromTheList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
+    "        )\n        mainViewModel.updatePackages()\n    }",
+    "        )\n    }"
+   ]
+  ]
+ },
+ {
+  "id": "no-refresh-when-turned",
+  "what": "設定を開いている間に端末の向きを変えると、戻っても一覧が古いまま(5.6.0までの不具合)",
+  "expect": [
+   "listIsUpToDateWhenTheDeviceWasTurnedInTheSettings"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
+    "        )\n        mainViewModel.updatePackages()\n    }",
+    "        )\n    }\n\n    override fun onRestart() {\n        super.onRestart()\n        mainViewModel.updatePackages()\n    }"
+   ]
+  ]
+ },
+ {
+  "id": "websearch-name-only",
+  "what": "ウェブ検索に、パッケージ名が渡らない",
+  "expect": [
+   "appCanBeLookedUpOnTheWeb"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
+    "\"${packageModel.label} ${packageModel.packageName}\"",
+    "packageModel.label"
+   ]
+  ]
+ },
+ {
+  "id": "websearch-silent",
+  "what": "ウェブ検索のアプリがないとき、何も知らせない",
+  "expect": [
+   "missingWebSearchAppIsExplained"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
+    "        Toast.makeText(activity, R.string.web_search_unavailable, Toast.LENGTH_SHORT).show()\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "share-labels",
+  "what": "共有すると、パッケージ名ではなくアプリ名が渡る",
+  "expect": [
+   "eachListHoldsItsAppsAndCanBeShared"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
+    "joinToString(separator = LINE_SEPARATOR) { it.packageName }",
+    "joinToString(separator = LINE_SEPARATOR) { it.label }"
+   ]
+  ]
+ },
+ {
+  "id": "search-label-only",
+  "what": "パッケージ名で検索しても見つからない",
+  "expect": [
+   "searchNarrowsEveryList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/AppCategory.kt",
+    "                it.packageName.contains(\n                    searchText,\n                )",
+    "                it.packageName == searchText + \".\""
+   ]
+  ]
+ },
+ {
+  "id": "search-home-ignored",
+  "what": "検索しても、ホーム画面の一覧が絞り込まれない",
+  "expect": [
+   "searchNarrowsEveryList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/compose/MainScreen.kt",
+    "            state.searchText,\n",
+    "            \"\",\n"
+   ]
+  ]
+ },
+ {
+  "id": "search-clear",
+  "what": "検索の欄を閉じても、絞り込まれたまま",
+  "expect": [
+   "searchNarrowsEveryList"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/compose/RootScreen.kt",
+    "                        mainViewModel.updateSearchTextState(\"\")\n",
+    ""
+   ],
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/compose/MainAppBar.kt",
+    "                            onTextChanged(\"\")\n",
+    "                            onCloseClicked()\n"
+   ]
+  ]
+ },
+ {
+  "id": "items-not-saved",
+  "what": "選んだ表示項目が保存されない",
+  "expect": [
+   "displayItemsAreShownInTheLists"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/UserDataStore.kt",
+    "displayItems.mapTo(mutableSetOf()) { it.name }",
+    "emptySet()"
+   ]
+  ]
+ },
+ {
+  "id": "cancel-saves",
+  "what": "表示項目の「Cancel」で、変更が保存されてしまう",
+  "expect": [
+   "displayItemsAreShownInTheLists"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/PreferenceScreen.kt",
+    "            onDismiss = { pendingDisplayItems = null },",
+    "            onDismiss = {\n                onDisplayItemsChanged(selectedItems)\n                pendingDisplayItems = null\n            },"
+   ]
+  ]
+ },
+ {
+  "id": "times-swapped",
+  "what": "初回インストール日時に、最終更新日時が表示される",
+  "expect": [
+   "displayItemsAreShownInTheLists"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/compose/VerticalAppList.kt",
+    "DateFormat.format(\"yyyy/MM/dd kk:mm\", pkg.firstInstallTime)",
+    "DateFormat.format(\"yyyy/MM/dd kk:mm\", pkg.lastUpdateTime + 86400000L)"
+   ]
+  ]
+ },
+ {
+  "id": "sort-ascending",
+  "what": "「初回インストール日時の降順」が、古い順になる",
+  "expect": [
+   "listsAreSortedAsChosen"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/SortOrder.kt",
+    "it.firstInstallTime * -1",
+    "it.firstInstallTime"
+   ]
+  ]
+ },
+ {
+  "id": "sort-not-restored",
+  "what": "アプリを開き直すと、並び順がアプリ名の順に戻る",
+  "expect": [
+   "listsAreSortedAsChosen"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/UserDataStore.kt",
+    "firstOrNull { item -> item.name == it } ?: SortOrder.DEFAULT",
+    "firstOrNull { item -> item.name == it && dataStoreWritten } ?: SortOrder.DEFAULT"
+   ],
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/UserDataStore.kt",
+    "    suspend fun setSortOrder(sortOrder: SortOrder) {\n",
+    "    suspend fun setSortOrder(sortOrder: SortOrder) {\n        dataStoreWritten = true\n"
+   ],
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/UserDataStore.kt",
+    "val Context.dataStore:",
+    "private var dataStoreWritten = false\n\nval Context.dataStore:"
+   ]
+  ]
+ },
+ {
+  "id": "licenses-empty",
+  "what": "ライセンスの一覧が読み込めない",
+  "expect": [
+   "licensesAreShown"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/licenses/LicenseCatalogLoader.kt",
+    "\"app/cash/licensee/artifacts.json\"",
+    "\"app/cash/licensee/artifact.json\""
+   ]
+  ]
+ },
+ {
+  "id": "notices-empty",
+  "what": "ライセンスの全文が読み込めない",
+  "expect": [
+   "licensesAreShown"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/licenses/LicenseCatalogLoader.kt",
+    "\"licenses/third-party-notices.txt\"",
+    "\"licenses/third-party-notice.txt\""
+   ]
+  ]
+ },
+ {
+  "id": "one-column",
+  "what": "広い画面でも、一覧が1列のまま",
+  "expect": [
+   "screenStaysWhenTheDeviceChanges"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/compose/VerticalAppList.kt",
+    "(maxWidth / MIN_COLUMN_WIDTH).toInt().coerceAtLeast(1)",
+    "(maxWidth / MIN_COLUMN_WIDTH).toInt().coerceIn(1, 1)"
+   ]
+  ]
+ },
+ {
+  "id": "search-lost",
+  "what": "端末を開いたり閉じたりすると、検索の言葉が消える",
+  "expect": [
+   "screenStaysWhenTheDeviceChanges"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
+    "        enableEdgeToEdge()\n",
+    "        enableEdgeToEdge()\n        mainViewModel.updateSearchTextState(\"\")\n"
+   ]
+  ]
+ },
+ {
+  "id": "no-dark",
+  "what": "端末をダークテーマにしても、明るいまま",
+  "expect": [
+   "appFollowsTheDarkTheme"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/theme/Theme.kt",
+    "darkTheme: Boolean = isSystemInDarkTheme()",
+    "darkTheme: Boolean = false"
+   ]
+  ]
+ },
+ {
+  "id": "japanese-missing",
+  "what": "日本語のときに、「検索」の案内が英語のまま",
+  "expect": [
+   "japaneseIsShown"
+  ],
+  "edits": [
+   [
+    "app/src/main/res/values-ja/strings.xml",
+    "    <string name=\"search_hint\">アプリ名・パッケージ名で検索する</string>\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "screen-lost",
+  "what": "裏で終了されたあとに戻ると、ホーム画面に戻ってしまう",
+  "expect": [
+   "screenComesBackAfterAndroidClosedTheApp"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
+    "super.onCreate(savedInstanceState)",
+    "super.onCreate(null)"
+   ]
+  ]
+ },
+ {
+  "id": "ad-missing",
+  "what": "Play版に広告が出ない",
+  "expect": [
+   "adIsShownBelowTheLists"
+  ],
+  "flavor": "play",
+  "edits": [
+   [
+    "app/src/play/java/com/nagopy/android/aplin/ui/ads/compose/AdBanner.kt",
+    "                loadAd(AdRequest.Builder().build())\n",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "foss-network",
+  "what": "F-Droid版に、ネットワークに接続する権限が付く",
+  "expect": [
+   "hasNoAdAndNoNetworkAccess"
+  ],
+  "edits": [
+   [
+    "app/src/foss/AndroidManifest.xml",
+    "        android:name=\"android.permission.INTERNET\"\n        tools:node=\"remove\" />",
+    "        android:name=\"android.permission.INTERNET\" />"
+   ]
+  ]
+ },
+ {
+  "id": "split-same-half",
+  "what": "画面を2つに分けていても、設定画面がAplinの側に開く",
+  "expect": [
+   "appInfoOpensInTheOtherHalfOfASplitScreen"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainViewModel.kt",
+    "if (activity.isInMultiWindowMode) {",
+    "if (activity.isInPictureInPictureMode) {"
+   ]
+  ]
+ },
+ {
+  "id": "no-refresh-beside",
+  "what": "画面を2つに分けたまま無効にしても、一覧が更新されない(5.6.0までの動き)",
+  "expect": [
+   "listIsUpToDateBesideTheSettingsInASplitScreen"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/MainActivity.kt",
+    ") = mainViewModel.updatePackages()",
+    ") = Unit"
+   ]
+  ]
+ },
+ {
+  "id": "icon-missing",
+  "what": "見た目だけ: 一覧のアプリのアイコンが見えない",
+  "expect": [],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/main/compose/VerticalAppList.kt",
+    "modifier = Modifier.size(iconSize),",
+    "modifier = Modifier.size(iconSize).alpha(0f),"
+   ]
+  ]
+ }
+]

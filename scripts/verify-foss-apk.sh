@@ -3,8 +3,8 @@
 set -eu
 
 EXPECTED_PACKAGE='com.nagopy.android.aplin.foss'
-EXPECTED_VERSION_CODE='47'
-EXPECTED_VERSION_NAME='5.6.0'
+EXPECTED_VERSION_CODE='48'
+EXPECTED_VERSION_NAME='5.6.1'
 EXPECTED_TARGET_SDK='36'
 DEFAULT_APK='app/build/outputs/apk/foss/release/app-foss-release-unsigned.apk'
 FORBIDDEN='com\.google\.android\.gms\.ads|com/google/android/gms/ads|com\.google\.android\.ump|com/google/android/ump|com\.google\.android\.gms\.oss\.licenses|com/google/android/gms/oss/licenses|com\.google\.android\.gms\.ads\.APPLICATION_ID|ad_app_id|google_mobile_ads|user-messaging-platform|oss_licenses|oss-licenses|Lcom/google/android/gms/|Lcom/google/android/ump/'

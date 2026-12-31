@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- To reach the console of the emulator, which folds the device.
+         Only this test app has the permission. The FOSS app itself must not have it. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To know which apps the app under test should list. -->
+    <uses-permission
+        android:name="android.permission.QUERY_ALL_PACKAGES"
+        tools:ignore="QueryAllPackagesPermission" />
+
+    <application android:label="Acceptance tests">
+        <!-- The app for web searches. Only on while a test needs it. -->
+        <activity
+            android:name=".ReceivedTextActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.WEB_SEARCH" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- The other half of the screen in the test that splits it. -->
+        <activity
+            android:name=".OtherAppActivity"
+            android:exported="false"
+            android:taskAffinity=".other"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+    </application>
+</manifest>

@@ -1,0 +1,21 @@
+# What changes by itself between two runs. The comparison with the screenshots of main ignores it.
+# <screenshot> <left> <top> <right> <bottom>, in points of the picture. "*" stands for any text, and
+# a negative number counts from the right or bottom edge.
+#
+# Icons of the status bar, and the line at the bottom that belongs to Android.
+* -130 24 9999 48
+* 0 -18 9999 9999
+# The times at which the two apps were installed.
+displayItemsAreShownInTheLists-0[34] 210 204 505 246
+displayItemsAreShownInTheLists-0[34] 210 336 505 378
+japaneseIsShown-04 210 204 505 231
+japaneseIsShown-04 210 320 505 346
+# The ad.
+adIsShownBelowTheLists 0 -125 9999 -18
+# The order of these lists comes from the times of the system's own updates. The test checks it.
+listsAreSortedAsChosen-0[34] 0 150 9999 9999
+# The keyboard: its suggestions and buttons.
+searchNarrowsEveryList-0[1234] 0 800 9999 9999
+japaneseIsShown-04 0 750 9999 9999
+screenStaysWhenTheDeviceChanges-0[12] 0 650 9999 9999
+screenStaysWhenTheDeviceChanges-0[34] 0 800 9999 9999
