@@ -172,9 +172,10 @@ class CategorizePackageUseCase(
             // LocationManager.getExtraLocationControllerPackage, which apps cannot call
             add("com.google.android.gms.location.history")
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                // Pixel 3a, Android 12
+                // Pixel 3a and the emulator, Android 12
                 add("com.google.android.ims")
                 add("com.google.android.inputmethod.latin")
+                add("com.google.android.packageinstaller")
             }
             // SO-02K, Android 8.0
             // 発信者名表示プロバイダー

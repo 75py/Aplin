@@ -14,6 +14,20 @@ class AppCategoryTest {
     private val categories = listOf(AppCategory.User, AppCategory.Disableable, AppCategory.Disabled, AppCategory.All)
 
     @Test
+    fun getAppList_returnsTheListOfTheCategory() {
+        val lists = categories.associateWith { listOf(createPackageModel(it.javaClass.name, "")) }
+        val model =
+            PackagesModel(
+                userPackages = lists.getValue(AppCategory.User),
+                disableablePackages = lists.getValue(AppCategory.Disableable),
+                disabledPackages = lists.getValue(AppCategory.Disabled),
+                allPackages = lists.getValue(AppCategory.All),
+            )
+
+        categories.forEach { assertEquals(lists[it], it.getAppList(model, "")) }
+    }
+
+    @Test
     fun getAppList_ignoresTheCaseOfTheLabel() {
         listOf("messages", "MESSAGES", "Messages").forEach { assertFound(it, messages) }
     }

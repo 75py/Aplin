@@ -40,7 +40,7 @@ Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
 | 端末管理アプリ | 全部 | 再現 |
 | 端末や仕事用プロファイルの所有者 | 全部 | いま使っているユーザーの分だけ再現 |
 | リソースオーバーレイ | 10から | 再現 |
-| 既定のWebViewの控え(fallback) | 8.0から9 | 未対応 |
+| WebViewの控え(fallback) | 8.0から9 | 再現(5.6.2から) |
 | アンインストール待ち、管理者によるアプリ操作の禁止 | 全部 | 未対応。一時的か、管理された端末だけのため |
 
 ### 有効な間だけ、押せない
@@ -57,4 +57,21 @@ Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
 | 既定のWebView | 15から | 再現(5.6.2から) |
 | 端末メーカーが無効化を禁止したアプリ(`prevent-disable`) | 15から | 読めないため未対応 |
 
-`CategorizePackageUseCase`の`keepEnabledPackages`には、以前に実機とエミュレーターで見つけたアプリの名前が並んでいます。
+## アプリ名の決め打ち
+
+5.6.1までは、設定アプリで無効化できなかったアプリの名前を、見つけるたびに`CategorizePackageUseCase`の`keepEnabledPackages`へ足していました。調べ直すと、その多くはシステムモジュールの中のアプリでした。また、同じ名前でも、Androidの版によっては無効化できるものがありました(Android 8のメッセージアプリなど)。
+
+5.6.2で、AOSPの条件で判定できるものは一覧から消しました。残したのは、AOSPの条件では説明できないものだけです。Google PlayのあるAndroidの設定アプリはGoogleが、メーカーの端末はメーカーが手を加えていて、そのソースコードは公開されていません。
+
+名前を足す前に、上の条件で説明できないかを先に確かめてください。
+
+## 全件の突き合わせ
+
+`DisableButtonTest`は、エミュレーターの設定アプリですべてのシステムアプリの画面を開き、ボタンを押せるかどうかとAplinの一覧を見比べます。次のときに[GitHub Actions](../../.github/workflows/disable-button.yml)で動きます。
+
+- 判定に関わるコードを変えたPR
+- 手動(新しいAndroidが出たときなど)
+
+一致しないアプリが1つでもあれば失敗します。Aplinからは知りようのない違いは、理由を付けて`KNOWN_DIFFERENCES`に書きます。書いた違いがなくなったときも失敗するので、古い例外は残りません。
+
+

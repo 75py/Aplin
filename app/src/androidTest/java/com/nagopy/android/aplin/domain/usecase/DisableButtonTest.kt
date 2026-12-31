@@ -69,7 +69,8 @@ class DisableButtonTest {
         )
         device.wait(Until.hasObject(PAGE), PAGE_TIMEOUT)
         repeat(3) {
-            device.waitForIdle()
+            // Not waitForIdle(): some pages never become idle, and it then takes 10 seconds for each app.
+            Thread.sleep(SETTLE)
             try {
                 // A page without the button gets a moment more, in case it is still being drawn.
                 device.wait(Until.findObject(BUTTON), BUTTON_TIMEOUT)?.let {
@@ -93,6 +94,7 @@ class DisableButtonTest {
     private companion object {
         const val TAG = "DisableButtonTest"
         const val PAGE_TIMEOUT = 5_000L
+        const val SETTLE = 300L
         const val BUTTON_TIMEOUT = 1_000L
         const val MIN_BUTTONS = 10
         const val SETTINGS = "com.android.settings"
