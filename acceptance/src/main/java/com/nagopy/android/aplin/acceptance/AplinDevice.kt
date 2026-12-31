@@ -318,7 +318,11 @@ class AplinDevice : TestWatcher() {
         var tries = 5 // A long list sometimes stops halfway.
         while (!device.wait(Until.hasObject(selector), SHORT) && tries-- > 0) {
             // Nothing scrolls when everything fits on the screen. The first one is the whole screen, not a row of apps.
-            device.findObject(By.pkg(APP).scrollable(true))?.scrollUntil(direction, Until.hasObject(selector))
+            try {
+                device.findObject(By.pkg(APP).scrollable(true))?.scrollUntil(direction, Until.hasObject(selector))
+            } catch (_: StaleObjectException) {
+                device.waitForIdle() // The screen before was still there, and is gone now.
+            }
         }
         return find(selector)
     }

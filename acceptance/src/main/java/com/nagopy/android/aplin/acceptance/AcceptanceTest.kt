@@ -17,6 +17,7 @@ import com.nagopy.android.aplin.acceptance.AplinDevice.Companion.USER_APPS
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assert.fail
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -179,10 +180,8 @@ class AcceptanceTest {
         val expected = packages("-d")
         assertTrue("Android did not disable $including", including in expected)
         scrollTo(By.pkg(APP).textStartsWith("$DISABLED_APPS ("))
-        assertTrue(
-            "$DISABLED_APPS shows ${countOnHome(DISABLED_APPS)} apps, not ${expected.size}",
-            device.wait(Until.hasObject(By.pkg(APP).text("$DISABLED_APPS (${expected.size})")), TIMEOUT),
-        )
+        if (device.wait(Until.hasObject(By.pkg(APP).text("$DISABLED_APPS (${expected.size})")), TIMEOUT)) return
+        fail("$DISABLED_APPS shows ${countOnHome(DISABLED_APPS)} apps, not ${expected.size}")
     }
 
     @OldestAndroid
