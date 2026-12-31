@@ -47,7 +47,7 @@ The common launcher artwork and F-Droid metadata icon are documented in [ASSET-L
 
 CI builds `assembleFossRelease` and then runs `scripts/verify-foss-apk.sh`. The small static smoke check uses a validated `aapt2`, checks the FOSS package, version, target SDK, exact two-permission allowlist, ZIP integrity and member names, a non-empty Licensee catalog with no forbidden exact dependency group IDs, DEX strings, and `aapt2` manifest/resource dumps for known Play advertising, UMP, and Google OSS license runtime identifiers. It does not prove signatures, unknown obfuscated code, reproducible builds, device behavior, or F-Droid acceptance.
 
-`scripts/build-foss-release.sh` builds, checks, and signs the FOSS APK from a tagged commit. The external `fdroiddata` submission/review, F-Droid's own reproducible-build verification, and managed-emulator coverage remain separate release work.
+Signing and publishing the FOSS APK are automated outside this repository; see the [release procedure (Japanese)](docs/fdroid-release.md). The external `fdroiddata` submission/review, F-Droid's own reproducible-build verification, and managed-emulator coverage remain separate release work.
 
 ## License
 
