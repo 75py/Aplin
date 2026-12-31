@@ -25,6 +25,7 @@ androidxTestExtJunit = "1.3.0"
 androidxTestRunner = "1.7.0"
 androidxTestUiautomator = "2.4.0"
 koinAndroid = "4.2.2"
+kotlinxCoroutinesTest = "1.10.2"
 kotlinReflect = "2.3.21"
 logcat = "0.4"
 navigationCompose = "2.9.8"
@@ -63,6 +64,7 @@ kotlinTest = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref
 androidxComposeUiTooling = { group = "androidx.compose.ui", name = "ui-tooling", version.ref = "composeUi" }
 koinAndroid = { group = "io.insert-koin", name = "koin-android", version.ref = "koinAndroid" }
 kotlinReflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", version.ref = "kotlinReflect" }
+kotlinxCoroutinesTest = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlinxCoroutinesTest" }
 logcat = { group = "com.squareup.logcat", name = "logcat", version.ref = "logcat" }
 navigationCompose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }

@@ -38,6 +38,20 @@ class LicenseNoticeChunkerTest {
     }
 
     @Test
+    fun prefersParagraphBoundaryOverALaterLineBoundary() {
+        val notice = "A".repeat(5_000) + "\n\n" + "B".repeat(1_000) + "\n" + "C".repeat(8_000)
+
+        assertEquals(5_002, LicenseNoticeChunker.chunk(notice).first().length)
+    }
+
+    @Test
+    fun ignoresBoundariesThatWouldMakeASmallChunk() {
+        val notice = "A".repeat(100) + "\n\n" + "B".repeat(100) + "\n" + "C".repeat(9_000)
+
+        assertEquals(8_000, LicenseNoticeChunker.chunk(notice).first().length)
+    }
+
+    @Test
     fun doesNotSplitSurrogatePairAtFallbackBoundary() {
         val notice = "A".repeat(7_999) + "😀" + "B".repeat(20)
 
