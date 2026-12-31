@@ -65,6 +65,7 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 ### Unit Testing
 - **JUnit** (4.13.2) - Standard Java testing framework for unit tests
 - **Kotlin Test** (2.3.21) - Kotlin-specific testing utilities
+- **kotlinx-coroutines-test** (1.10.2) - Controls coroutines in unit tests; keep it at the version of `kotlinx-coroutines` that the app resolves to
 
 ### Android Testing
 - **AndroidX Test JUnit** (1.3.0) - JUnit integration for Android instrumented tests
@@ -72,7 +73,6 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 - **AndroidX Test UI Automator** (2.4.0) - UI testing framework for cross-app interactions
 
 ### Mocking
-- **kotlinx-coroutines-test** (1.10.2) - Controls coroutines in unit tests; keep it at the version of `kotlinx-coroutines` that the app resolves to
 - **MockK** (1.14.11) - Mocking library for Kotlin unit tests
 - **MockK Android** (1.14.11) - Android-specific MockK extensions
 - **MockK Agent** (1.14.11) - JVM agent for MockK advanced features
