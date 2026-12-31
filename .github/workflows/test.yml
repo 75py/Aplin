@@ -56,7 +56,7 @@ jobs:
       run: sh scripts/verify-foss-apk.sh app/build/outputs/apk/foss/release/app-foss-release-unsigned.apk
     - name: Add Play coverage report to PR
       id: kover_play
-      uses: mi-kas/kover-report@v1
+      uses: mi-kas/kover-report@5f58465b6f395c8fa3adc2665e27250bad87de50 # v1.9
       with:
         path: ${{ github.workspace }}/app/build/reports/kover/reportPlayDebug.xml
         title: Play Code Coverage
@@ -64,7 +64,7 @@ jobs:
         coverage-counter-type: LINE
     - name: Add FOSS coverage report to PR
       id: kover_foss
-      uses: mi-kas/kover-report@v1
+      uses: mi-kas/kover-report@5f58465b6f395c8fa3adc2665e27250bad87de50 # v1.9
       with:
         path: ${{ github.workspace }}/app/build/reports/kover/reportFossDebug.xml
         title: FOSS Code Coverage
