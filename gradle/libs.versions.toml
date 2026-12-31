@@ -39,6 +39,7 @@ datastorePreferences = "1.2.1"
 kotlinxSerializationJson = "1.9.0"
 
 [plugins]
+androidTest = { id = "com.android.test", version.ref = "androidGradlePlugin" }
 androidApp = { id = "com.android.application", version.ref = "androidGradlePlugin" }
 kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlinAndroidPlugin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
