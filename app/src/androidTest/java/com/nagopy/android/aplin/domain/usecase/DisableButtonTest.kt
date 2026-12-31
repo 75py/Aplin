@@ -131,6 +131,14 @@ class DisableButtonTest {
         /** Both the page with buttons and the one without them have at least one of these. */
         val PAGE = By.pkg(SETTINGS).text(Pattern.compile("(?i)force stop|storage.*|notifications|app notifications|permissions"))
 
-        val KNOWN_DIFFERENCES = listOf<KnownDifference>()
+        val KNOWN_DIFFERENCES =
+            listOf(
+                KnownDifference(
+                    "com.android.nfc",
+                    34..34,
+                    "Already disabled on the emulator, and signed like Android. The public source grays the button out, " +
+                        "but Google's settings let you tap \"Enable\".",
+                ),
+            )
     }
 }
