@@ -13,7 +13,6 @@ An Android app that lists the installed apps, for example those that can be disa
 - **Texts that users read are short and plain**, in Japanese and English: name the feature, then stop. No slogans, and no explanation of what the screen already shows.
 - **Releases are made outside this repository.** Do not create tags or GitHub Releases, and do not add signing keys or publishing steps. [docs/fdroid-release.md](docs/fdroid-release.md) has the order.
 - **GitHub Actions are pinned to a commit hash**, with the version in a comment. Keep that for new ones.
-- **This repository is public.** Call the maintainer 75py. Leave out other personal names, email addresses, and the names and contents of private repositories, also in commits and pull requests.
 
 ## Good to know
 
@@ -37,9 +36,8 @@ Run what fits the change. A change to documents alone needs no Gradle run. The a
 
 ## Commits and pull requests
 
-- Commit subjects are short English imperatives. Titles and bodies of pull requests are in Japanese, and so are replies to 75py.
+- Commit subjects are short English imperatives. Titles and bodies of pull requests are in Japanese.
 - In the body, say what changes for users, what you checked and how, and what nobody has checked yet, such as a real device. For a changed screen, add pictures from before and after.
-- Finish the work up to a pull request that is ready to read, without asking about steps that can be undone. Merging, releasing and replying to other people's issues are up to 75py.
 
 ## Code Review Rules
 
