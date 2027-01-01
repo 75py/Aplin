@@ -27,7 +27,7 @@ jobs:
       fail-fast: false
       matrix:
         # Android 8, and the versions whose settings changed the rules (docs/disable-button/README.md).
-        api: [26, 28, 29, 30, 31, 34, 35, 36]
+        api: [26, 28, 29, 30, 31, 34, 35, 36, '37.0', '37.2']
     env:
       ANDROID_API: ${{ matrix.api }}
     runs-on: ubuntu-24.04

@@ -34,7 +34,7 @@ android {
             libs.versions.targetSdk
                 .get()
                 .toInt()
-        versionCode = 49
+        versionCode = 50
         versionName = "5.6.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

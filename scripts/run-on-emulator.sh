@@ -4,9 +4,10 @@
 # Usage: run-on-emulator.sh <command...>   (needs ANDROID_HOME and KVM)
 set -euo pipefail
 
-# The display service of the 36.1 and 37 images crashes over and over with a software GPU.
 api="${ANDROID_API:-36}"
-if [ "$api" -ge 28 ]; then flavor=google_apis_playstore; else flavor=google_apis; fi
+# Since 36.1, the names of the images have a minor version, like 37.0.
+level="${api%.*}"
+if [ "$level" -ge 28 ]; then flavor=google_apis_playstore; else flavor=google_apis; fi
 image="system-images;android-$api;$flavor;x86_64"
 tools="$ANDROID_HOME/cmdline-tools/latest/bin"
 adb="$ANDROID_HOME/platform-tools/adb"
@@ -16,6 +17,11 @@ mkdir -p "$ANDROID_AVD_HOME"
 
 yes | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null || true
 echo no | "$tools/avdmanager" create avd --force --name acceptance --package "$image" --device pixel_7
+# The avdmanager of the build machine does not know minor versions, and writes "target=android-0". The
+# emulator then takes the image for a very old Android and leaves out graphics features that the image
+# needs. Without them, the display service (surfaceflinger) crashes over and over.
+# https://github.com/actions/runner-images/issues/14484
+sed -i "s/^target=android-0\$/target=android-$api/" "$ANDROID_AVD_HOME/acceptance.ini"
 # Displays and hinge of a Pixel 9 Pro Fold. The avdmanager of the build machine does not know it.
 config="$ANDROID_AVD_HOME/acceptance.avd/config.ini"
 # The emulator adds the cover display only for this device name.
@@ -91,7 +97,7 @@ done
 # On a slow machine a tap can take long enough to count as a long press.
 patiently shell settings put secure long_press_timeout 5000
 # The emulator's GPS can block Android 16 for good, and Android then restarts in the middle of a test.
-[ "$api" -lt 30 ] || patiently shell cmd location set-location-enabled false
+[ "$level" -lt 30 ] || patiently shell cmd location set-location-enabled false
 # Lets the tests show the same status bar in every screenshot.
 patiently shell settings put global sysui_demo_allowed 1
 patiently shell settings put secure notification_badging 0

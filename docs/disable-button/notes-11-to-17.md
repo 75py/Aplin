@@ -10,7 +10,7 @@
 
 ### 結論
 
-実際の動きは、ほぼ16と同じ。違いは、メーカーなどのAPEXが、中のアプリのボタンを出すように指定できるようになったこと。
+違いは、APEXが、中のアプリのボタンを出すように指定できるようになったこと。Google Play開発者サービスのAPEXがこれを使っていて、無効化のボタンを押せる。
 
 電話アプリの新しい条件もコードに入っているが、フラグがオフなので、まだ動いていない。
 
@@ -38,9 +38,22 @@ https://android.googlesource.com/platform/build/release/+/refs/tags/android-17.0
 
 ### Aplinでの対応
 
-変更なし。電話アプリの条件は、フラグがオンになったら再現する。APEXの記述は読んでいないので、その場合は「無効にできる可能性があるアプリ」に出ない。
+APEXの記述を読み、`false`と書かれていれば、中のアプリもほかのアプリと同じように判定する(`PackageRepositoryImpl.isInModuleWithFullAppInfo()`)。使うのは公開APIだけで、17以降でだけ動く。電話アプリの条件は、フラグがオンになったら再現する。
 
-全件の突き合わせは、17ではできていない。GitHub Actionsのエミュレーター(37.0と37.2)は、画面の表示を担当するsurfaceflingerが落ち続ける。描画の方式を変えたり、ナビゲーションを3ボタンにしたりしても、直らなかった。
+最初は「メーカーなどのAPEXだけの話」と考えて対応を見送ったが、全件の突き合わせで、次のアプリが漏れていた。
+
+* `com.google.android.gms`(Google Play開発者サービス。37.0と37.2)。Play ストアから更新されて`/data/app/`に移っても、`getApexPackageName()`は元のAPEXの名前を返す
+* `com.android.virtualization.terminal`、`com.android.virtualmachine.res`、`com.android.microdroid.empty_payload`(仮想マシンのAPEX`com.android.virt`の中のアプリ。37.2だけ。37.0ではボタンが出ない)
+
+### エミュレーターを動かすには
+
+GitHub Actionsのマシンに入っているavdmanagerは古く、`37.0`のような小数点付きの版を読めない。設定ファイル(`<AVDの名前>.ini`)に`target=android-0`と書いてしまい、エミュレーターが必要な描画の機能を使わない。その結果、画面の表示を担当するsurfaceflingerが、次のエラーで落ち続ける。
+
+```
+Assertion failed: !rcEnc->featureInfo()->hasReadColorBufferDma
+```
+
+`run-on-emulator.sh`で`target`を正しい版に直すと、落ちなくなる。`-feature GLDirectMem`を付けるだけでは直らなかった。avdmanagerの問題は https://github.com/actions/runner-images/issues/14484 にある。
 
 ## Android 16
 
