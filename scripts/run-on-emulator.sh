@@ -18,8 +18,8 @@ mkdir -p "$ANDROID_AVD_HOME"
 yes | "$tools/sdkmanager" --install "$image" emulator platform-tools > /dev/null || true
 echo no | "$tools/avdmanager" create avd --force --name acceptance --package "$image" --device pixel_7
 # The avdmanager of the build machine does not know minor versions, and writes "target=android-0". The
-# emulator then takes the image for a very old Android and leaves out a graphics feature (GLDirectMem)
-# that the image needs. Without it, the display service (surfaceflinger) crashes over and over.
+# emulator then takes the image for a very old Android and leaves out graphics features that the image
+# needs. Without them, the display service (surfaceflinger) crashes over and over.
 # https://github.com/actions/runner-images/issues/14484
 sed -i "s/^target=android-0\$/target=android-$api/" "$ANDROID_AVD_HOME/acceptance.ini"
 # Displays and hinge of a Pixel 9 Pro Fold. The avdmanager of the build machine does not know it.
