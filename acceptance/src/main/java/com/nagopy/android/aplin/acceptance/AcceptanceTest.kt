@@ -24,6 +24,7 @@ import org.junit.runner.RunWith
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.regex.Pattern
 
 /** One test per thing a person can do with the app. Every step leaves a screenshot. */
 @RunWith(AndroidJUnit4::class)
@@ -74,22 +75,41 @@ class AcceptanceTest {
             openList(DISABLEABLE_APPS)
             screenshot("list")
             val listed = sharedPackages()
-            val apps = listOf(YOUTUBE, MAPS, "com.android.chrome", "com.android.vending", SETTINGS, "com.android.systemui", LAUNCHER)
+            val apps =
+                listOf(
+                    YOUTUBE,
+                    MAPS,
+                    "com.android.chrome",
+                    "com.android.vending",
+                    "com.google.android.gms", // Inside a module since Android 17, but with a button.
+                    SETTINGS,
+                    "com.android.systemui",
+                    LAUNCHER,
+                )
             val android = apps.filter { canBeDisabled(it) }
             assertTrue("Android lets disable only $android", YOUTUBE in android && SETTINGS !in android)
             assertEquals(android, apps.filter { it in listed })
             assertTrue("Did not come with the device: $listed", listed.none { it in packages("-3") })
 
-            // Apps inside Android's own modules have no button at all in the settings.
+            // Most apps inside modules have no button at all in the settings. Since Android 17, a module can ask for it.
             val inModules = installedApps().filter { it.applicationInfo!!.sourceDir.startsWith("/apex/") }.map { it.packageName }
             assertTrue("No app is inside a module", inModules.isNotEmpty())
-            assertEquals("Inside a module", emptyList<String>(), inModules.filter { it in listed })
+            val (listedInModules, others) = inModules.partition { it in listed }
+            assertTrue("Every app inside a module is listed", others.isNotEmpty())
+            // Some of them are already disabled, and Android offers to enable them.
+            assertEquals("Inside a module", emptyList<String>(), listedInModules.filterNot { hasButton(it, "Disable|Enable") })
         }
 
-    private fun AplinDevice.canBeDisabled(name: String): Boolean {
+    private fun AplinDevice.canBeDisabled(name: String): Boolean = hasButton(name, "Disable")
+
+    /** Whether Android's page about the app has the button, and it can be tapped. */
+    private fun AplinDevice.hasButton(
+        name: String,
+        text: String,
+    ): Boolean {
         shell("am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$name -f 0x10008000")
         findOnAppInfo("Force stop")
-        return device.findObject(By.pkg(SETTINGS).text("Disable"))?.let { it.isEnabled && it.parent.isEnabled } ?: false
+        return device.findObject(By.pkg(SETTINGS).text(Pattern.compile(text)))?.let { it.isEnabled && it.parent.isEnabled } ?: false
     }
 
     @OldestAndroid

@@ -4,7 +4,8 @@
 # Usage: run-on-emulator.sh <command...>   (needs ANDROID_HOME and KVM)
 set -euo pipefail
 
-api="${ANDROID_API:-36}"
+# In the image of 37.2, the NFC service stops and starts again every few seconds, which slows down the tests.
+api="${ANDROID_API:-37.0}"
 # Since 36.1, the names of the images have a minor version, like 37.0.
 level="${api%.*}"
 if [ "$level" -ge 28 ]; then flavor=google_apis_playstore; else flavor=google_apis; fi
@@ -43,7 +44,7 @@ hw.sensor.hinge.areas=1038-0-0-2152
 hw.sensor.hinge.fold_to_displayRegion.0.1_at_posture=1
 hw.sensor.hinge_angles_posture_definitions=0-30, 30-150, 150-180
 hw.sensor.posture_list=1, 2, 3'
-if [ "$api" = 36 ]; then
+if [ "$level" -ge 36 ]; then
   grep -vFf <(sed 's/=.*/=/' <<< "$foldable") "$config" > "$config.new" || true
   echo "$foldable" >> "$config.new"
   mv "$config.new" "$config"

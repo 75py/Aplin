@@ -1,5 +1,5 @@
 # Runs the main acceptance tests on the oldest Android that the emulator can start. The results are
-# in the acceptance-results-oldest branch. The full tests on Android 16 are in acceptance.yml.
+# in the acceptance-results-oldest branch. The full tests on Android 17 are in acceptance.yml.
 name: Acceptance tests on the oldest Android
 
 on:
