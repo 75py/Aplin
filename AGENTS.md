@@ -36,7 +36,7 @@ Run what fits the change. A change to documents alone needs no Gradle run. The a
 
 ## Commits and pull requests
 
-- Commit subjects are short English imperatives. Titles and bodies of pull requests are in Japanese.
+- Commit subjects are short English imperatives. Titles and bodies of pull requests are in English.
 - In the body, say what changes for users, what you checked and how, and what nobody has checked yet, such as a real device. For a changed screen, add pictures from before and after.
 
 ## Code Review Rules
