@@ -1,5 +1,6 @@
 package com.nagopy.android.aplin.data.repository
 
+import android.content.Context
 import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
@@ -8,12 +9,16 @@ import android.content.res.Resources
 import android.graphics.drawable.Drawable
 import android.os.Build
 import android.print.PrintManager
+import android.provider.Telephony
+import android.telecom.TelecomManager
 import logcat.LogPriority
 import logcat.logcat
+import org.xmlpull.v1.XmlPullParser
 import kotlin.reflect.full.declaredMemberFunctions
 import kotlin.reflect.full.staticProperties
 
 class PackageRepositoryImpl(
+    private val context: Context,
     private val packageManager: PackageManager,
 ) : PackageRepository {
     companion object {
@@ -24,6 +29,11 @@ class PackageRepositoryImpl(
                 @Suppress("DEPRECATION")
                 PackageManager.GET_SIGNATURES
             }
+
+        private const val SETTINGS_PACKAGE = "com.android.settings"
+        private const val EUICC_SERVICE = "android.service.euicc.EuiccService"
+        private const val BIND_EUICC_SERVICE = "android.permission.BIND_EUICC_SERVICE"
+        private const val WRITE_EMBEDDED_SUBSCRIPTIONS = "android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS"
     }
 
     override suspend fun loadAll(): List<PackageInfo> {
@@ -77,6 +87,100 @@ class PackageRepositoryImpl(
             )
         logcat(LogPriority.VERBOSE) { "loadCurrentDefaultHome = ${res?.activityInfo?.applicationInfo?.packageName}" }
         return res?.activityInfo?.applicationInfo?.packageName
+    }
+
+    /**
+     * Follows getKeepEnabledPackages() of the system settings, in the Android versions that have each condition:
+     * https://github.com/aosp-mirror/platform_packages_apps_settings/blob/android-16.0.0_r3/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java
+     *
+     * Not implemented, because apps cannot read them: LocationManager.getExtraLocationControllerPackage and
+     * SystemConfigManager.getPreventUserDisablePackages.
+     */
+    override suspend fun loadKeepEnabledPackageNames(): Set<String> {
+        val pkgs = mutableSetOf<String?>()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            pkgs += orNull("default dialer") { context.getSystemService(TelecomManager::class.java)?.defaultDialerPackage }
+            pkgs += orNull("default sms") { Telephony.Sms.getDefaultSmsPackage(context) }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            pkgs += orNull("settings intelligence") { settingsString("config_settingsintelligence_package_name") }
+            pkgs += orNull("package installer") { settingsString("config_package_installer_package_name") }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            pkgs += orNull("euicc") { findEuiccPackageName() }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            pkgs += orNull("wellbeing") { systemString("config_systemWellbeing") }
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+            // The default of the device, even when another WebView is chosen.
+            pkgs += orNull("default webview") { findWebViewPackageName("availableByDefault") }
+        }
+        logcat(LogPriority.VERBOSE) { "loadKeepEnabledPackageNames = $pkgs" }
+        return pkgs.filterNotNull().filter { it.isNotEmpty() }.toSet()
+    }
+
+    private fun orNull(
+        name: String,
+        load: () -> String?,
+    ): String? =
+        try {
+            load()
+        } catch (t: Throwable) {
+            logcat(LogPriority.VERBOSE) { "$name: $t" }
+            null
+        }
+
+    @Suppress("DiscouragedApi")
+    private fun settingsString(name: String): String {
+        val resources = packageManager.getResourcesForApplication(SETTINGS_PACKAGE)
+        return resources.getString(resources.getIdentifier(name, "string", SETTINGS_PACKAGE))
+    }
+
+    @Suppress("DiscouragedApi")
+    private fun systemString(name: String): String {
+        val resources = Resources.getSystem()
+        return resources.getString(resources.getIdentifier(name, "string", "android"))
+    }
+
+    /** The app that manages eSIMs. */
+    private fun findEuiccPackageName(): String? =
+        packageManager
+            .queryIntentServices(Intent(EUICC_SERVICE), PackageManager.MATCH_SYSTEM_ONLY)
+            .filter {
+                it.serviceInfo.permission == BIND_EUICC_SERVICE &&
+                    it.priority != 0 &&
+                    packageManager.checkPermission(WRITE_EMBEDDED_SUBSCRIPTIONS, it.serviceInfo.packageName) ==
+                    PackageManager.PERMISSION_GRANTED
+            }.maxByOrNull { it.priority }
+            ?.serviceInfo
+            ?.packageName
+
+    /** The system reads the WebViews of the device from the same file. */
+    @Suppress("DiscouragedApi")
+    private fun findWebViewPackageName(attribute: String): String? {
+        val resources = Resources.getSystem()
+        resources.getXml(resources.getIdentifier("config_webview_packages", "xml", "android")).use { xml ->
+            while (xml.next() != XmlPullParser.END_DOCUMENT) {
+                if (
+                    xml.eventType == XmlPullParser.START_TAG &&
+                    xml.name == "webviewprovider" &&
+                    xml.getAttributeValue(null, attribute) == "true"
+                ) {
+                    return xml.getAttributeValue(null, "packageName")
+                }
+            }
+        }
+        return null
+    }
+
+    /** Android 10 has no fallback any more, and its settings do not ask for it. */
+    override val fallbackWebViewPackageName: String? by lazy {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            orNull("fallback webview") { findWebViewPackageName("isFallback") }
+        } else {
+            null
+        }
     }
 
     override fun loadLabel(applicationInfo: ApplicationInfo): String = applicationInfo.loadLabel(packageManager).toString()

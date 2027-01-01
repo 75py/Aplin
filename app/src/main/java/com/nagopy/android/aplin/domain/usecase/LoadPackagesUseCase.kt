@@ -19,10 +19,13 @@ class LoadPackagesUseCase(
                 val loadHomePackageNamesAsync = async { packageRepository.loadHomePackageNames() }
                 val loadCurrentDefaultHomePackageNameAsync =
                     async { packageRepository.loadCurrentDefaultHomePackageName() }
+                val loadKeepEnabledPackageNamesAsync =
+                    async { packageRepository.loadKeepEnabledPackageNames() }
 
                 val src = loadAllAsync.await()
                 val homePackages = loadHomePackageNamesAsync.await()
                 val currentDefaultHomePackageName = loadCurrentDefaultHomePackageNameAsync.await()
+                val keepEnabledPackageNames = loadKeepEnabledPackageNamesAsync.await()
                 val disableable =
                     src
                         .filter {
@@ -30,6 +33,7 @@ class LoadPackagesUseCase(
                                 it,
                                 homePackages,
                                 currentDefaultHomePackageName,
+                                keepEnabledPackageNames,
                             )
                         }.mapNotNull { it.toPackageModel() }
                         .sortedWith(compareBy({ it.label }, { it.packageName }))

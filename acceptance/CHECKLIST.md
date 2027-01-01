@@ -15,7 +15,7 @@ Google Playで配る「Play版」と、F-Droidで配る「F-Droid版」があり
 | --- | --- | --- | --- | --- |
 | 1 | アプリを開く | 「Non-system Apps」「Maybe Disableable Apps」「Disabled Apps」「All Apps」に分かれて表示され、アプリの数が端末の実際の数と合う | 自動 | `homeCountsTheAppsOfEachKind` 01 02 |
 | 2 | 「Non-system Apps」「Disabled Apps」「All Apps」の見出しをそれぞれタップする | 当てはまるアプリが、過不足なく並ぶ | 自動 | `eachListHoldsItsAppsAndCanBeShared` 01 03 04 |
-| 3 | 「Maybe Disableable Apps」を開く | 端末の設定で無効にできるアプリが並び、無効にできないアプリは並ばない(代表的な7つのアプリで確かめる) | 自動 | `disableableAppsAreThoseThatAndroidLetsDisable` 01 |
+| 3 | 「Maybe Disableable Apps」を開く | 端末の設定で無効にできるアプリが並び、無効にできないアプリは並ばない(代表的な7つのアプリと、無効化のボタンがないシステムモジュールの中のアプリで確かめる) | 自動 | `disableableAppsAreThoseThatAndroidLetsDisable` 01 |
 | 4 | アプリの並びを初めて見る | アプリ名の順に並んでいる | 自動 | `listsAreSortedAsChosen`, `eachListHoldsItsAppsAndCanBeShared` 04 |
 
 ## アプリを選んでできること
@@ -35,8 +35,8 @@ Google Playで配る「Play版」と、F-Droidで配る「F-Droid版」があり
 
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
-| 13 | 検索の欄にアプリ名を入れる | どの一覧も、名前に合うアプリだけになる | 自動 | `searchNarrowsEveryList` 01 02 |
-| 14 | 検索の欄にパッケージ名を入れる | パッケージ名に合うアプリだけになる | 自動 | `searchNarrowsEveryList` 03 |
+| 13 | 検索の欄にアプリ名を入れる | どの一覧も、名前に合うアプリだけになる(大文字と小文字は区別しない) | 自動 | `searchNarrowsEveryList` 01 02 |
+| 14 | 検索の欄にパッケージ名を入れる | パッケージ名に合うアプリだけになる(大文字と小文字は区別しない) | 自動 | `searchNarrowsEveryList` 03 |
 | 15 | どのアプリにも合わない言葉を入れる | 一覧が空になる | 自動 | `searchNarrowsEveryList` 04 |
 | 16 | 検索の欄の×を2回タップする | 1回目で文字が消え、2回目で検索の欄が閉じて、すべてのアプリの表示に戻る | 自動 | `searchNarrowsEveryList` 05 |
 

@@ -1,0 +1,64 @@
+# Compares the list "Maybe Disableable Apps" with the button that Android's own settings show, for every
+# system app of an emulator. It takes long, and the result only changes with the rules or with Android.
+# So it runs for pull requests that change the rules, and by hand, for example for a new Android.
+# It is not a required check: a workflow that does not start would block other pull requests.
+name: Disable button of every system app
+
+on:
+  pull_request:
+    paths:
+      - app/src/main/java/com/nagopy/android/aplin/data/repository/**
+      - app/src/main/java/com/nagopy/android/aplin/domain/usecase/**
+      - app/src/androidTest/java/com/nagopy/android/aplin/domain/usecase/DisableButtonTest.kt
+      - scripts/run-on-emulator.sh
+      - .github/workflows/disable-button.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: disable-button-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 8, and the versions whose settings changed the rules (docs/disable-button/README.md).
+        api: [26, 28, 29, 30, 31, 34, 35, 36]
+    env:
+      ANDROID_API: ${{ matrix.api }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      # Maven Central often refuses the build machines (429). Google's official copy has the same files.
+      - name: Get libraries from Google's copy of Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-copy.gradle <<'EOF'
+          def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories { google(); maven { url = copy }; gradlePluginPortal() }
+            settings.dependencyResolutionManagement.repositories { google(); maven { url = copy } }
+          }
+          allprojects { buildscript.repositories { google(); maven { url = copy } } }
+          EOF
+      - name: Allow the emulator to use KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build the app and the test
+        run: ./gradlew :app:assembleFossDebug :app:assembleFossDebugAndroidTest --console=plain
+      - name: Compare
+        run: scripts/run-on-emulator.sh scripts/compare-disable-buttons.sh

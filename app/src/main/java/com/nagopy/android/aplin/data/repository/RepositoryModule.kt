@@ -5,7 +5,7 @@ import org.koin.dsl.module
 val repositoryModule =
     module {
 
-        single<PackageRepository> { PackageRepositoryImpl(get()) }
+        single<PackageRepository> { PackageRepositoryImpl(get(), get()) }
 
         single<DevicePolicyRepository> { DevicePolicyRepositoryImpl(get()) }
     }

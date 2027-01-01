@@ -57,6 +57,8 @@ The main tests, marked with `@OldestAndroid`, also run on Android 8.0, for `main
 
 [CHECKLIST.md](acceptance/CHECKLIST.md) (in Japanese) lists what the app should do and which test checks it. The results page shows it with the results, and which screens changed since the last passing run on `main`. A change on a screen does not fail the run. If you change a screen or a feature, change its test and CHECKLIST.md in the same pull request.
 
+Pull requests that change the rules for "Maybe Disableable Apps" also run [a comparison](.github/workflows/disable-button.yml) of the list with the button in Android's own settings, for every system app of several Android versions. Where the rules come from, and what Aplin cannot know, is in [docs/disable-button](docs/disable-button/README.md) (in Japanese).
+
 Not covered: a real device, real ads, and Google's consent form.
 
 ## License

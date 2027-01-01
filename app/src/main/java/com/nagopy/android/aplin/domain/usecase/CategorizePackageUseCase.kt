@@ -58,11 +58,17 @@ class CategorizePackageUseCase(
         packageInfo: PackageInfo,
         homePackages: Set<String>,
         currentDefaultHomePackageName: String?,
+        keepEnabledPackageNames: Set<String> = emptySet(),
     ): Boolean {
+        // The system settings show no button at all for these.
+        if (isPartOfApex(packageInfo)) {
+            return false
+        }
+
         val isBundled = isBundled(packageInfo)
         var enabled = true
         if (isBundled) {
-            enabled = handleDisableable(packageInfo, homePackages)
+            enabled = handleDisableable(packageInfo, homePackages, keepEnabledPackageNames)
         } else {
             // not system app
             return false
@@ -77,7 +83,10 @@ class CategorizePackageUseCase(
             enabled = false
         }
 
-        // not implemented: R.string.config_deviceProvisioningPackage
+        // Android itself switches this one on when no other WebView is available.
+        if (packageInfo.packageName == packageRepository.fallbackWebViewPackageName) {
+            enabled = false
+        }
 
         if (enabled && homePackages.contains(packageInfo.packageName)) {
             if (isBundled) {
@@ -109,9 +118,21 @@ class CategorizePackageUseCase(
         return enabled
     }
 
+    /**
+     * Whether the app is delivered inside a system module (APEX), like isMainlineModule() of the system settings:
+     * https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r3/packages/SettingsLib/src/com/android/settingslib/applications/AppUtils.java
+     *
+     * The path does not depend on the device: Android itself mounts every module below /apex, and the
+     * settings of Android 11 to 14 look at this path, too. Android 15 added an API for it.
+     */
+    private fun isPartOfApex(packageInfo: PackageInfo): Boolean =
+        (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM && packageInfo.apexPackageName != null) ||
+            packageInfo.applicationInfo?.sourceDir?.startsWith("/apex/") == true
+
     private fun handleDisableable(
         packageInfo: PackageInfo,
         homePackages: Set<String>,
+        keepEnabledPackageNames: Set<String>,
     ): Boolean {
         var disableable = false
         if (
@@ -119,7 +140,8 @@ class CategorizePackageUseCase(
         ) {
             // Disable button for core system applications.
         } else if (packageInfo.applicationInfo?.enabled == true && !isDisabledUntilUsed(packageInfo)) {
-            disableable = !keepEnabledPackages.contains(packageInfo.applicationInfo?.packageName)
+            val packageName = packageInfo.applicationInfo?.packageName
+            disableable = !keepEnabledPackages.contains(packageName) && !keepEnabledPackageNames.contains(packageName)
         } else {
             disableable = true
         }
@@ -141,56 +163,28 @@ class CategorizePackageUseCase(
         return enabledSetting == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED
     }
 
-    // not implemented: DefaultDialerManager.getDefaultDialerApplication
-    // not implemented: SmsApplication.getDefaultSmsApplication
-    // not implemented: locationManager.getExtraLocationControllerPackage
+    /**
+     * Apps that the settings of some devices keep enabled, although no rule that Aplin can read says so.
+     * Prefer a rule in PackageRepository.loadKeepEnabledPackageNames: names differ between devices and versions.
+     */
     private val keepEnabledPackages =
-        setOf(
-            // R.string.config_settingsintelligence_package_name
-            "com.android.settings.intelligence",
-            // R.string.config_package_installer_package_name
-            "com.android.packageinstaller",
-            // Pixel 3a, Android 12
-            "com.google.android.ims",
-            "com.google.android.cellbroadcastservice",
-            "com.google.android.apps.wellbeing",
-            "com.google.android.inputmethod.latin",
-            "com.google.android.gms.location.history",
-            "com.google.android.hotspot2.osulogin",
-            "com.google.android.euicc",
-            "com.google.android.networkstack.tethering",
-            "com.android.cts.ctsshim",
-            "com.android.cts.priv.ctsshim",
-            "com.google.android.wifi.resources",
-            "com.google.android.connectivity.resources",
-            "com.google.android.packageinstaller",
-            "com.google.android.apps.messaging",
-            "com.google.android.providers.media.module",
-            "com.google.android.cellbroadcastreceiver",
-            "com.google.android.settings.intelligence",
-            "com.google.android.dialer",
-            // Emulator, Android 11
-            "com.android.dialer",
-            // Emulator, Android 13 Preview
-            "com.android.uwb.resources",
-            "com.android.supplemental.process",
-            "com.google.android.auxiliary.service",
-            "com.google.android.nearby.halfsheet",
-            "com.google.android.ondevicepersonalization.services",
-            "com.google.android.wifi.dialog",
-            // Emulator, Android Tiramisu Privacy Sandbox
-            "com.google.android.adservices.api",
-            "com.google.android.bluetooth.services",
-            "com.google.android.safetycenter.resources",
-            "com.google.android.sdksandbox",
+        buildSet {
+            // LocationManager.getExtraLocationControllerPackage, which apps cannot call
+            add("com.google.android.gms.location.history")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                // Pixel 3a and the emulator, Android 12
+                add("com.google.android.ims")
+                add("com.google.android.inputmethod.latin")
+                add("com.google.android.packageinstaller")
+            }
             // SO-02K, Android 8.0
             // 発信者名表示プロバイダー
-            "com.sonyericsson.providers.cnap",
+            add("com.sonyericsson.providers.cnap")
             // 連絡先
-            "com.sonymobile.android.contacts",
+            add("com.sonymobile.android.contacts")
             // 遠隔初期化
-            "com.nttdocomo.android.wipe",
+            add("com.nttdocomo.android.wipe")
             // 電話
-            "com.sonymobile.android.dialer",
-        )
+            add("com.sonymobile.android.dialer")
+        }
 }
