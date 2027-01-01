@@ -319,16 +319,32 @@ class AplinDevice : TestWatcher() {
         selector: BySelector,
         direction: Direction,
     ): UiObject2 {
-        var tries = 5 // A long list sometimes stops halfway.
-        while (!device.wait(Until.hasObject(selector), SHORT) && tries-- > 0) {
+        var tries = 0
+        while (!device.wait(Until.hasObject(selector), SHORT) && tries++ < 6) {
             // Nothing scrolls when everything fits on the screen. The first one is the whole screen, not a row of apps.
             try {
-                device.findObject(By.pkg(APP).scrollable(true))?.scrollUntil(direction, Until.hasObject(selector))
+                val list = device.findObject(By.pkg(APP).scrollable(true)) ?: continue
+                when {
+                    // A long list sometimes stops halfway.
+                    tries <= 2 -> list.scrollUntil(direction, Until.hasObject(selector))
+                    // In half a screen, one step can jump over a row. Look again in small steps, back and forth.
+                    tries % 2 == 1 -> list.scrollInSmallSteps(Direction.reverse(direction), selector)
+                    else -> list.scrollInSmallSteps(direction, selector)
+                }
             } catch (_: StaleObjectException) {
                 device.waitForIdle() // The screen before was still there, and is gone now.
             }
         }
         return find(selector)
+    }
+
+    private fun UiObject2.scrollInSmallSteps(
+        direction: Direction,
+        selector: BySelector,
+    ) {
+        while (!device.hasObject(selector) && scroll(direction, 0.3f)) {
+            device.waitForIdle()
+        }
     }
 
     fun tap(selector: BySelector) = touch(selector) { it.click() }

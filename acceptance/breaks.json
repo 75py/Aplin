@@ -73,6 +73,20 @@
   ]
  },
  {
+  "id": "module-app-with-button-missing",
+  "what": "Android 17で無効にできるGoogle Play開発者サービスが、無効にできるアプリの一覧に出ない",
+  "expect": [
+   "disableableAppsAreThoseThatAndroidLetsDisable"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/domain/usecase/CategorizePackageUseCase.kt",
+    "if (isPartOfApex(packageInfo) && !packageRepository.isInModuleWithFullAppInfo(packageInfo)) {",
+    "if (isPartOfApex(packageInfo)) {"
+   ]
+  ]
+ },
+ {
   "id": "tap-dead",
   "what": "アプリをタップしても何も起きない",
   "expect": [

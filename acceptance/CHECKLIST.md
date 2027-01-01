@@ -15,7 +15,7 @@ Google Playで配る「Play版」と、F-Droidで配る「F-Droid版」があり
 | --- | --- | --- | --- | --- |
 | 1 | アプリを開く | 「Non-system Apps」「Maybe Disableable Apps」「Disabled Apps」「All Apps」に分かれて表示され、アプリの数が端末の実際の数と合う | 自動 | `homeCountsTheAppsOfEachKind` 01 02 |
 | 2 | 「Non-system Apps」「Disabled Apps」「All Apps」の見出しをそれぞれタップする | 当てはまるアプリが、過不足なく並ぶ | 自動 | `eachListHoldsItsAppsAndCanBeShared` 01 03 04 |
-| 3 | 「Maybe Disableable Apps」を開く | 端末の設定で無効にできるアプリが並び、無効にできないアプリは並ばない(代表的な7つのアプリと、無効化のボタンがないシステムモジュールの中のアプリで確かめる) | 自動 | `disableableAppsAreThoseThatAndroidLetsDisable` 01 |
+| 3 | 「Maybe Disableable Apps」を開く | 端末の設定で無効にできるアプリが並び、無効にできないアプリは並ばない(代表的な8つのアプリと、システムモジュールの中のアプリで確かめる。モジュールの中のアプリは、Androidがボタンを出すものだけが並ぶ) | 自動 | `disableableAppsAreThoseThatAndroidLetsDisable` 01 |
 | 4 | アプリの並びを初めて見る | アプリ名の順に並んでいる | 自動 | `listsAreSortedAsChosen`, `eachListHoldsItsAppsAndCanBeShared` 04 |
 
 ## アプリを選んでできること
