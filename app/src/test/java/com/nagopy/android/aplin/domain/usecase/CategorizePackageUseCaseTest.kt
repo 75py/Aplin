@@ -221,6 +221,16 @@ class CategorizePackageUseCaseTest {
     }
 
     @Test
+    fun isDisableable_withAppInsideApexThatAsksForFullAppInfo_returnsTrue() {
+        val packageInfo = createBundledApp("/apex/com.android.example/app/Example/Example.apk")
+        every { packageRepository.isInModuleWithFullAppInfo(packageInfo) } returns true
+
+        assertTrue(isDisableable(packageInfo))
+        // The other rules still count.
+        assertFalse(isDisableable(packageInfo, setOf(packageInfo.packageName)))
+    }
+
+    @Test
     fun isDisableable_withApexOnlyInTheMiddleOfThePath_returnsTrue() {
         assertTrue(isDisableable(createBundledApp("/product/app/apex/Example.apk")))
     }

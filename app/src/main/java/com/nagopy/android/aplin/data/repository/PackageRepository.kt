@@ -14,6 +14,9 @@ interface PackageRepository {
     /** The apps that the system settings keep enabled for now, such as the current phone app. */
     suspend fun loadKeepEnabledPackageNames(): Set<String>
 
+    /** Whether the app is inside a system module (APEX) that asks the settings to show its apps like any other app. */
+    fun isInModuleWithFullAppInfo(packageInfo: PackageInfo): Boolean
+
     fun loadLabel(applicationInfo: ApplicationInfo): String
 
     fun loadIcon(applicationInfo: ApplicationInfo): Drawable

@@ -31,6 +31,8 @@ class PackageRepositoryImpl(
             }
 
         private const val SETTINGS_PACKAGE = "com.android.settings"
+        private const val LIMITED_APP_INFO = "com.android.settings.limited_app_info"
+        private const val ANDROID_17 = 37
         private const val EUICC_SERVICE = "android.service.euicc.EuiccService"
         private const val BIND_EUICC_SERVICE = "android.permission.BIND_EUICC_SERVICE"
         private const val WRITE_EMBEDDED_SUBSCRIPTIONS = "android.permission.WRITE_EMBEDDED_SUBSCRIPTIONS"
@@ -118,6 +120,30 @@ class PackageRepositoryImpl(
         }
         logcat(LogPriority.VERBOSE) { "loadKeepEnabledPackageNames = $pkgs" }
         return pkgs.filterNotNull().filter { it.isNotEmpty() }.toSet()
+    }
+
+    /**
+     * Follows isLimitedAppInfoPackage() of the system settings:
+     * https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r2/packages/SettingsLib/src/com/android/settingslib/applications/AppUtils.java
+     *
+     * Google Play services is in such a module. loadAll() already leaves out the modules of Android itself.
+     */
+    override fun isInModuleWithFullAppInfo(packageInfo: PackageInfo): Boolean {
+        if (Build.VERSION.SDK_INT < ANDROID_17) {
+            return false
+        }
+        val apexPackageName = packageInfo.apexPackageName ?: return false
+        return try {
+            val apex =
+                packageManager.getPackageInfo(
+                    apexPackageName,
+                    PackageManager.MATCH_APEX or PackageManager.GET_META_DATA,
+                )
+            apex.applicationInfo?.metaData?.getBoolean(LIMITED_APP_INFO, true) == false
+        } catch (e: PackageManager.NameNotFoundException) {
+            logcat(LogPriority.VERBOSE) { "isInModuleWithFullAppInfo: $e" }
+            false
+        }
     }
 
     private fun orNull(

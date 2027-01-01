@@ -67,7 +67,7 @@
   "edits": [
    [
     "app/src/main/java/com/nagopy/android/aplin/domain/usecase/CategorizePackageUseCase.kt",
-    "if (isPartOfApex(packageInfo)) {",
+    "if (isPartOfApex(packageInfo) && !packageRepository.isInModuleWithFullAppInfo(packageInfo)) {",
     "if (isPartOfApex(packageInfo) && packageInfo.packageName.isEmpty()) {"
    ]
   ]

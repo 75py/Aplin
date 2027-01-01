@@ -61,7 +61,7 @@ class CategorizePackageUseCase(
         keepEnabledPackageNames: Set<String> = emptySet(),
     ): Boolean {
         // The system settings show no button at all for these.
-        if (isPartOfApex(packageInfo)) {
+        if (isPartOfApex(packageInfo) && !packageRepository.isInModuleWithFullAppInfo(packageInfo)) {
             return false
         }
 
