@@ -8,3 +8,16 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+  # Libraries and build plugins. Once a month, one pull request updates all of them.
+  # Major versions often need code changes, so they get a second pull request and don't block the rest.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      libraries:
+        patterns: ["*"]
+        update-types: [minor, patch]
+      libraries-major:
+        patterns: ["*"]
+        update-types: [major]
