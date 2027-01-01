@@ -1,0 +1,58 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- One screenshot for Google Play, 1080 x 1920. render.py opens it once per picture. -->
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  width: 1080px; height: 1920px; overflow: hidden; position: relative;
+  font-family: "Noto Sans CJK JP", "Noto Sans JP", "Hiragino Sans", sans-serif;
+  color: #4A2C00; background: linear-gradient(180deg, #FFF6E3 0%, #FFE0A3 45%, #FFB01F 100%);
+}
+body::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, .45) 0 4px, transparent 4px 154px),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .45) 0 4px, transparent 4px 154px);
+}
+header { position: absolute; left: 72px; right: 60px; top: 120px; }
+h1 { font-weight: 700; font-size: 88px; line-height: 1.2; }
+:lang(en) h1 { font-size: 84px; line-height: 1.12; }
+main { position: absolute; left: 60px; right: 60px; top: 520px; }
+.card { background: #E0E1F9; top: 160px; position: relative; border-radius: 48px; overflow: hidden; margin-bottom: 48px; box-shadow: 0 24px 60px rgba(74, 44, 0, .28); }
+.card img { display: block; width: 100%; }
+.phone {
+  position: absolute; left: 50%; transform: translateX(-50%); top: 0; width: 800px; height: 1560px;
+  border: 16px solid #1B1B21; border-radius: 76px; overflow: hidden; background: #1B1B21;
+  box-shadow: 0 30px 80px rgba(74, 44, 0, .38);
+}
+.phone img { display: block; width: 100%; }
+.ring { position: absolute; border: 10px solid #FF5A1F; border-radius: 60px; }
+</style>
+<body>
+<header><h1></h1></header>
+<main></main>
+<script>
+window.show = async ({ lang, title, kind, source, ring }) => {
+  document.documentElement.lang = lang;
+  document.querySelector("h1").innerText = title;
+  const part = document.createElement("div");
+  part.className = kind;
+  const image = new Image();
+  image.src = source;
+  await image.decode();
+  part.append(image);
+  document.querySelector("main").append(part);
+  if (ring) {
+    // The ring is given in pixels of the capture.
+    const scale = image.clientWidth / image.naturalWidth;
+    const [left, top, width, height] = ring.map((value) => value * scale);
+    const mark = document.createElement("div");
+    mark.className = "ring";
+    Object.assign(mark.style, {
+      left: `${left - 14}px`, top: `${top - 14}px`, width: `${width + 28}px`, height: `${height + 28}px`,
+    });
+    part.append(mark);
+  }
+  await document.fonts.ready;
+};
+</script>
