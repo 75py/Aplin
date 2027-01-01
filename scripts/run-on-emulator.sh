@@ -4,7 +4,8 @@
 # Usage: run-on-emulator.sh <command...>   (needs ANDROID_HOME and KVM)
 set -euo pipefail
 
-api="${ANDROID_API:-37.2}"
+# In the image of 37.2, the NFC service stops and starts again every few seconds, which slows down the tests.
+api="${ANDROID_API:-37.0}"
 # Since 36.1, the names of the images have a minor version, like 37.0.
 level="${api%.*}"
 if [ "$level" -ge 28 ]; then flavor=google_apis_playstore; else flavor=google_apis; fi
