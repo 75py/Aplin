@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.CircularProgressIndicator
-import androidx.compose.material.ContentAlpha
 import androidx.compose.material.DropdownMenu
 import androidx.compose.material.DropdownMenuItem
 import androidx.compose.material.Icon
@@ -32,7 +31,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -191,11 +189,7 @@ fun SearchAppBar(
             value = text,
             onValueChange = onTextChanged,
             placeholder = {
-                Text(
-                    modifier = Modifier.alpha(ContentAlpha.medium),
-                    text = stringResource(id = R.string.search_hint),
-                    color = Color.White,
-                )
+                Text(text = stringResource(id = R.string.search_hint))
             },
             textStyle =
                 TextStyle(
@@ -244,10 +238,12 @@ fun SearchAppBar(
                         // onSearchClicked(text)
                     },
                 ),
+            // The bar is bright in the light theme. White letters on it are hard to read.
             colors =
                 TextFieldDefaults.textFieldColors(
+                    textColor = MaterialTheme.colors.onSurface,
                     backgroundColor = Color.Transparent,
-                    cursorColor = Color.White.copy(alpha = ContentAlpha.medium),
+                    cursorColor = MaterialTheme.colors.onSurface,
                     disabledTextColor = Color.Transparent,
                     focusedIndicatorColor = Color.Transparent,
                     unfocusedIndicatorColor = Color.Transparent,
