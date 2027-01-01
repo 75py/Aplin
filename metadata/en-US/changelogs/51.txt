@@ -1,0 +1,1 @@
+* Fixed the text in the search field, which was hard to read in the light theme.
