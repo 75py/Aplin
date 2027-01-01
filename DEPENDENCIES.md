@@ -4,8 +4,8 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 
 ## SDK Configuration
 
-- **Gradle Wrapper**: 8.14.5 - Build automation tool version
-- **Compile SDK**: 36 - Target SDK version for compilation
+- **Gradle Wrapper**: 9.8.1 - Build automation tool version
+- **Compile SDK**: 37 - Target SDK version for compilation
 - **Min SDK**: 26 - Minimum Android API level supported (Android 8.0)
 - **Target SDK**: 36 - Target Android API level (Android 16)
 - **Java Version**: 17 - Java language version used for compilation
@@ -13,8 +13,8 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 ## Build Plugins
 
 ### Core Android Plugins
-- **Android Gradle Plugin** (8.13.2) - Essential plugin for Android app development, handles Android-specific build tasks
-- **Kotlin Android Plugin** (2.3.21) - Enables Kotlin language support in Android projects
+- **Android Gradle Plugin** (9.4.1) - Essential plugin for Android app development, handles Android-specific build tasks
+- **Kotlin Gradle Plugin** (2.3.21) - Sets the version of Kotlin that the Android Gradle Plugin compiles with
 - **Kotlin Compose Plugin** (2.3.21) - Provides Kotlin compiler support for Jetpack Compose
 
 ### Code Quality & Analysis
@@ -93,6 +93,11 @@ Aplin is an Android application manager that helps users view and manage install
 This dependency structure supports a modern Android app with Material Design UI, proper testing coverage, and compliance with Play Store requirements.
 
 ## Historical Migration Notes
+
+### Android Gradle Plugin 9.4.1, Gradle 9.8.1 and compile SDK 37 Update
+- Newer AndroidX Core, Compose and Navigation need compile SDK 37 and Android Gradle Plugin 9.1 or later
+- The Android Gradle Plugin now compiles Kotlin by itself, so the Kotlin Android plugin is gone
+- The libraries in the app and the target SDK (36) did not change
 
 ### Gradle 8.14.5 Update
 - Updated the Gradle Wrapper from 8.14.2 to 8.14.5 as a patch update for bug fixes
