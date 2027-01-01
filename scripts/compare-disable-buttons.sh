@@ -3,7 +3,7 @@
 set -uo pipefail
 
 adb="$ANDROID_HOME/platform-tools/adb"
-# run-on-emulator.sh lets apps use all of Android's hidden functions. Real devices do not.
+# The android-acceptance action lets apps use all of Android's hidden functions. Real devices do not.
 "$adb" shell settings delete global hidden_api_policy
 "$adb" shell logcat -G 16M
 ./gradlew :app:connectedFossDebugAndroidTest --console=plain \

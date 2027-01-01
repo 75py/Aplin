@@ -457,7 +457,7 @@ class AplinDevice : TestWatcher() {
         val SEARCH_FIELD: BySelector = By.pkg(APP).clazz("android.widget.EditText")
         val OTHER_APP: BySelector = By.pkg("com.nagopy.android.aplin.acceptance").text(OtherAppActivity.TEXT)
         const val SPLIT_SCREEN = "dumpsys activity service SystemUIService WMShell splitscreen"
-        const val LONG_PRESS = 7_000L // Longer than run-on-emulator.sh sets.
+        const val LONG_PRESS = 7_000L // Longer than acceptance.yml sets.
         const val MESSAGE_TIME = "secure accessibility_non_interactive_ui_timeout_ms"
         const val POLL = 500L
         const val INNER_WIDTH_DP = 600
