@@ -275,11 +275,20 @@ class CategorizePackageUseCaseTest {
     }
 
     @Test
-    fun isDisableable_withAppOnTheFixedList_returnsFalse() {
-        val packageInfo = createPackageInfo("com.sonymobile.android.contacts")
-        packageInfo.applicationInfo!!.flags = ApplicationInfo.FLAG_SYSTEM
+    fun isDisableable_withAppsOnTheFixedList_returnsFalse() {
+        // No emulator has the apps of Sony and docomo, so only this test notices when one of them is missing.
+        listOf(
+            "com.google.android.gms.location.history",
+            "com.sonyericsson.providers.cnap",
+            "com.sonymobile.android.contacts",
+            "com.nttdocomo.android.wipe",
+            "com.sonymobile.android.dialer",
+        ).forEach { name ->
+            val packageInfo = createPackageInfo(name)
+            packageInfo.applicationInfo!!.flags = ApplicationInfo.FLAG_SYSTEM
 
-        assertFalse(isDisableable(packageInfo))
+            assertFalse(name, isDisableable(packageInfo))
+        }
     }
 
     private fun isDisableable(

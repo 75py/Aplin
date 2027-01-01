@@ -56,7 +56,6 @@ class MainViewModel(
                 logcat { "sortOrder: $newOrder" }
                 _viewModelState.update {
                     it.copy(
-                        isLoading = false,
                         packagesModel =
                             it.packagesModel?.let { packagesModel ->
                                 newOrder.sort(
