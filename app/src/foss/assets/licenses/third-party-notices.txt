@@ -6,25 +6,25 @@ Release dependency versions:
 androidx.activity:activity:1.13.0
 androidx.activity:activity-compose:1.13.0
 androidx.activity:activity-ktx:1.13.0
-androidx.annotation:annotation:1.9.1
+androidx.annotation:annotation:1.10.0
 androidx.annotation:annotation-experimental:1.4.1
-androidx.annotation:annotation-jvm:1.9.1
-androidx.appcompat:appcompat:1.7.1
-androidx.appcompat:appcompat-resources:1.7.1
+androidx.annotation:annotation-jvm:1.10.0
+androidx.appcompat:appcompat:1.8.0
+androidx.appcompat:appcompat-resources:1.8.0
 androidx.arch.core:core-common:2.2.0
 androidx.arch.core:core-runtime:2.2.0
 androidx.autofill:autofill:1.0.0
 androidx.collection:collection:1.5.0
 androidx.collection:collection-jvm:1.5.0
 androidx.collection:collection-ktx:1.5.0
-androidx.compose.animation:animation:1.8.2
-androidx.compose.animation:animation-android:1.8.2
-androidx.compose.animation:animation-core:1.8.2
-androidx.compose.animation:animation-core-android:1.8.2
-androidx.compose.foundation:foundation:1.8.2
-androidx.compose.foundation:foundation-android:1.8.2
-androidx.compose.foundation:foundation-layout:1.8.2
-androidx.compose.foundation:foundation-layout-android:1.8.2
+androidx.compose.animation:animation:1.10.5
+androidx.compose.animation:animation-android:1.10.5
+androidx.compose.animation:animation-core:1.10.5
+androidx.compose.animation:animation-core-android:1.10.5
+androidx.compose.foundation:foundation:1.10.5
+androidx.compose.foundation:foundation-android:1.10.5
+androidx.compose.foundation:foundation-layout:1.10.5
+androidx.compose.foundation:foundation-layout-android:1.10.5
 androidx.compose.material:material:1.11.4
 androidx.compose.material:material-android:1.11.4
 androidx.compose.material:material-icons-core:1.7.8
@@ -54,8 +54,8 @@ androidx.compose.ui:ui-unit-android:1.11.4
 androidx.compose.ui:ui-util:1.11.4
 androidx.compose.ui:ui-util-android:1.11.4
 androidx.concurrent:concurrent-futures:1.1.0
-androidx.core:core:1.18.0
-androidx.core:core-ktx:1.18.0
+androidx.core:core:1.20.0
+androidx.core:core-ktx:1.20.0
 androidx.core:core-viewtree:1.0.0
 androidx.cursoradapter:cursoradapter:1.0.0
 androidx.customview:customview:1.0.0
@@ -82,45 +82,45 @@ androidx.fragment:fragment-ktx:1.8.9
 androidx.graphics:graphics-path:1.0.1
 androidx.interpolator:interpolator:1.0.0
 androidx.legacy:legacy-support-core-utils:1.0.0
-androidx.lifecycle:lifecycle-common:2.10.0
-androidx.lifecycle:lifecycle-common-jvm:2.10.0
-androidx.lifecycle:lifecycle-livedata:2.10.0
-androidx.lifecycle:lifecycle-livedata-core:2.10.0
-androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0
-androidx.lifecycle:lifecycle-process:2.10.0
-androidx.lifecycle:lifecycle-runtime:2.10.0
-androidx.lifecycle:lifecycle-runtime-android:2.10.0
-androidx.lifecycle:lifecycle-runtime-compose:2.10.0
-androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0
-androidx.lifecycle:lifecycle-runtime-ktx:2.10.0
-androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0
-androidx.lifecycle:lifecycle-viewmodel:2.10.0
-androidx.lifecycle:lifecycle-viewmodel-android:2.10.0
-androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0
-androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0
-androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0
-androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0
-androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0
+androidx.lifecycle:lifecycle-common:2.11.0
+androidx.lifecycle:lifecycle-common-jvm:2.11.0
+androidx.lifecycle:lifecycle-livedata:2.11.0
+androidx.lifecycle:lifecycle-livedata-core:2.11.0
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0
+androidx.lifecycle:lifecycle-process:2.11.0
+androidx.lifecycle:lifecycle-runtime:2.11.0
+androidx.lifecycle:lifecycle-runtime-android:2.11.0
+androidx.lifecycle:lifecycle-runtime-compose:2.11.0
+androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0
+androidx.lifecycle:lifecycle-runtime-ktx:2.11.0
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0
+androidx.lifecycle:lifecycle-viewmodel:2.11.0
+androidx.lifecycle:lifecycle-viewmodel-android:2.11.0
+androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0
+androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0
 androidx.loader:loader:1.0.0
 androidx.localbroadcastmanager:localbroadcastmanager:1.0.0
-androidx.navigation:navigation-common:2.9.8
-androidx.navigation:navigation-common-android:2.9.8
-androidx.navigation:navigation-compose:2.9.8
-androidx.navigation:navigation-compose-android:2.9.8
-androidx.navigation:navigation-runtime:2.9.8
-androidx.navigation:navigation-runtime-android:2.9.8
-androidx.navigationevent:navigationevent:1.0.0
-androidx.navigationevent:navigationevent-android:1.0.0
-androidx.navigationevent:navigationevent-compose:1.0.0
-androidx.navigationevent:navigationevent-compose-android:1.0.0
+androidx.navigation:navigation-common:2.10.2
+androidx.navigation:navigation-common-android:2.10.2
+androidx.navigation:navigation-compose:2.10.2
+androidx.navigation:navigation-compose-android:2.10.2
+androidx.navigation:navigation-runtime:2.10.2
+androidx.navigation:navigation-runtime-android:2.10.2
+androidx.navigationevent:navigationevent:1.1.2
+androidx.navigationevent:navigationevent-android:1.1.2
+androidx.navigationevent:navigationevent-compose:1.1.2
+androidx.navigationevent:navigationevent-compose-android:1.1.2
 androidx.print:print:1.0.0
 androidx.profileinstaller:profileinstaller:1.4.0
 androidx.resourceinspection:resourceinspection-annotation:1.0.1
-androidx.savedstate:savedstate:1.4.0
-androidx.savedstate:savedstate-android:1.4.0
-androidx.savedstate:savedstate-compose:1.4.0
-androidx.savedstate:savedstate-compose-android:1.4.0
-androidx.savedstate:savedstate-ktx:1.4.0
+androidx.savedstate:savedstate:1.5.0
+androidx.savedstate:savedstate-android:1.5.0
+androidx.savedstate:savedstate-compose:1.5.0
+androidx.savedstate:savedstate-compose-android:1.5.0
+androidx.savedstate:savedstate-ktx:1.5.0
 androidx.startup:startup-runtime:1.1.1
 androidx.tracing:tracing:1.2.0
 androidx.transition:transition:1.6.0
@@ -370,16 +370,18 @@ Document SHA-256: 809fa1ed21450f59827d1e9aec720bbc4b687434fa22283c6cb5dd82a47ab9
 androidx.activity:activity-compose:1.13.0 — activity-compose-1.13.0.aar!/META-INF/androidx/activity/activity-compose/LICENSE.txt
 androidx.activity:activity-ktx:1.13.0 — activity-ktx-1.13.0.aar!/META-INF/androidx/activity/activity-ktx/LICENSE.txt
 androidx.activity:activity:1.13.0 — activity-1.13.0.aar!/META-INF/androidx/activity/activity/LICENSE.txt
-androidx.annotation:annotation-jvm:1.9.1 — annotation-jvm-1.9.1.jar!/META-INF/androidx/annotation/annotation/LICENSE.txt
+androidx.annotation:annotation-jvm:1.10.0 — annotation-jvm-1.10.0.jar!/META-INF/androidx/annotation/annotation/LICENSE.txt
+androidx.appcompat:appcompat-resources:1.8.0 — appcompat-resources-1.8.0.aar!/META-INF/androidx/appcompat/appcompat-resources/LICENSE.txt
+androidx.appcompat:appcompat:1.8.0 — appcompat-1.8.0.aar!/META-INF/androidx/appcompat/appcompat/LICENSE.txt
 androidx.collection:collection-jvm:1.5.0 — collection-jvm-1.5.0.jar!/META-INF/androidx/collection/collection/LICENSE.txt
 androidx.collection:collection-ktx:1.5.0 — collection-ktx-1.5.0.jar!/META-INF/androidx/collection/collection-ktx/LICENSE.txt
-androidx.compose.animation:animation-android:1.8.2 — animation-release.aar!/META-INF/androidx/compose/animation/animation/LICENSE.txt
-androidx.compose.animation:animation-android:1.8.2 — animation-release.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-lint/LICENSE.txt
-androidx.compose.animation:animation-core-android:1.8.2 — animation-core-release.aar!/META-INF/androidx/compose/animation/animation-core/LICENSE.txt
-androidx.compose.animation:animation-core-android:1.8.2 — animation-core-release.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-core-lint/LICENSE.txt
-androidx.compose.foundation:foundation-android:1.8.2 — foundation-release.aar!/META-INF/androidx/compose/foundation/foundation/LICENSE.txt
-androidx.compose.foundation:foundation-android:1.8.2 — foundation-release.aar!/lint.jar!/META-INF/androidx/compose/foundation/foundation-lint/LICENSE.txt
-androidx.compose.foundation:foundation-layout-android:1.8.2 — foundation-layout-release.aar!/META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt
+androidx.compose.animation:animation-android:1.10.5 — animation.aar!/META-INF/androidx/compose/animation/animation/LICENSE.txt
+androidx.compose.animation:animation-android:1.10.5 — animation.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-lint/LICENSE.txt
+androidx.compose.animation:animation-core-android:1.10.5 — animation-core.aar!/META-INF/androidx/compose/animation/animation-core/LICENSE.txt
+androidx.compose.animation:animation-core-android:1.10.5 — animation-core.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-core-lint/LICENSE.txt
+androidx.compose.foundation:foundation-android:1.10.5 — foundation.aar!/META-INF/androidx/compose/foundation/foundation/LICENSE.txt
+androidx.compose.foundation:foundation-android:1.10.5 — foundation.aar!/lint.jar!/META-INF/androidx/compose/foundation/foundation-lint/LICENSE.txt
+androidx.compose.foundation:foundation-layout-android:1.10.5 — foundation-layout.aar!/META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt
 androidx.compose.material:material-android:1.11.4 — material.aar!/META-INF/androidx/compose/material/material/LICENSE.txt
 androidx.compose.material:material-android:1.11.4 — material.aar!/lint.jar!/META-INF/androidx/compose/material/material-lint/LICENSE.txt
 androidx.compose.material:material-ripple-android:1.8.2 — material-ripple-release.aar!/META-INF/androidx/compose/material/material-ripple/LICENSE.txt
@@ -400,37 +402,37 @@ androidx.compose.ui:ui-text-android:1.11.4 — ui-text.aar!/lint.jar!/META-INF/a
 androidx.compose.ui:ui-tooling-preview-android:1.11.4 — ui-tooling-preview.aar!/META-INF/androidx/compose/ui/ui-tooling-preview/LICENSE.txt
 androidx.compose.ui:ui-unit-android:1.11.4 — ui-unit.aar!/META-INF/androidx/compose/ui/ui-unit/LICENSE.txt
 androidx.compose.ui:ui-util-android:1.11.4 — ui-util.aar!/META-INF/androidx/compose/ui/ui-util/LICENSE.txt
-androidx.core:core-ktx:1.18.0 — core-ktx-1.18.0.aar!/META-INF/androidx/core/core-ktx/LICENSE.txt
+androidx.core:core-ktx:1.20.0 — core-ktx-1.20.0.aar!/META-INF/androidx/core/core-ktx/LICENSE.txt
 androidx.core:core-viewtree:1.0.0 — core-viewtree-1.0.0.aar!/META-INF/androidx/core/core-viewtree/LICENSE.txt
-androidx.core:core:1.18.0 — core-1.18.0.aar!/META-INF/androidx/core/core/LICENSE.txt
+androidx.core:core:1.20.0 — core-1.20.0.aar!/META-INF/androidx/core/core/LICENSE.txt
 androidx.datastore:datastore-android:1.2.1 — datastore.aar!/META-INF/androidx/datastore/datastore/LICENSE.txt
 androidx.datastore:datastore-core-android:1.2.1 — datastore-core.aar!/META-INF/androidx/datastore/datastore-core/LICENSE.txt
 androidx.datastore:datastore-core-okio-jvm:1.2.1 — datastore-core-okio-jvm-1.2.1.jar!/META-INF/androidx/datastore/datastore-core-okio/LICENSE.txt
 androidx.datastore:datastore-preferences-android:1.2.1 — datastore-preferences.aar!/META-INF/androidx/datastore/datastore-preferences/LICENSE.txt
 androidx.datastore:datastore-preferences-core-android:1.2.1 — datastore-preferences-core.aar!/META-INF/androidx/datastore/datastore-preferences-core/LICENSE.txt
 androidx.datastore:datastore-preferences-proto:1.2.1 — datastore-preferences-proto-1.2.1.jar!/META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt
-androidx.lifecycle:lifecycle-common-jvm:2.10.0 — lifecycle-common-jvm-2.10.0.jar!/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
-androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0 — lifecycle-livedata-core-ktx-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt
-androidx.lifecycle:lifecycle-livedata-core:2.10.0 — lifecycle-livedata-core-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt
-androidx.lifecycle:lifecycle-livedata:2.10.0 — lifecycle-livedata-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt
-androidx.lifecycle:lifecycle-process:2.10.0 — lifecycle-process-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt
-androidx.lifecycle:lifecycle-runtime-android:2.10.0 — lifecycle-runtime.aar!/META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt
-androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0 — lifecycle-runtime-compose.aar!/META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt
-androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0 — lifecycle-runtime-ktx.aar!/META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt
-androidx.lifecycle:lifecycle-viewmodel-android:2.10.0 — lifecycle-viewmodel.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt
-androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0 — lifecycle-viewmodel-compose.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt
-androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 — lifecycle-viewmodel-ktx-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt
-androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0 — lifecycle-viewmodel-savedstate.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt
-androidx.lifecycle:lifecycle-viewmodel:2.10.0 — lifecycle-viewmodel-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt
-androidx.navigation:navigation-common-android:2.9.8 — navigation-common-release.aar!/META-INF/androidx/navigation/navigation-common/LICENSE.txt
-androidx.navigation:navigation-compose-android:2.9.8 — navigation-compose-release.aar!/META-INF/androidx/navigation/navigation-compose/LICENSE.txt
-androidx.navigation:navigation-runtime-android:2.9.8 — navigation-runtime-release.aar!/META-INF/androidx/navigation/navigation-runtime/LICENSE.txt
-androidx.navigationevent:navigationevent-android:1.0.0 — navigationevent.aar!/META-INF/androidx/navigationevent/navigationevent/LICENSE.txt
-androidx.navigationevent:navigationevent-compose-android:1.0.0 — navigationevent-compose.aar!/META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt
+androidx.lifecycle:lifecycle-common-jvm:2.11.0 — lifecycle-common-jvm-2.11.0.jar!/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0 — lifecycle-livedata-core-ktx-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt
+androidx.lifecycle:lifecycle-livedata-core:2.11.0 — lifecycle-livedata-core-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt
+androidx.lifecycle:lifecycle-livedata:2.11.0 — lifecycle-livedata-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt
+androidx.lifecycle:lifecycle-process:2.11.0 — lifecycle-process-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt
+androidx.lifecycle:lifecycle-runtime-android:2.11.0 — lifecycle-runtime.aar!/META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt
+androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0 — lifecycle-runtime-compose.aar!/META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0 — lifecycle-runtime-ktx.aar!/META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt
+androidx.lifecycle:lifecycle-viewmodel-android:2.11.0 — lifecycle-viewmodel.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt
+androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0 — lifecycle-viewmodel-compose.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0 — lifecycle-viewmodel-ktx-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0 — lifecycle-viewmodel-savedstate.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt
+androidx.lifecycle:lifecycle-viewmodel:2.11.0 — lifecycle-viewmodel-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt
+androidx.navigation:navigation-common-android:2.10.2 — navigation-common.aar!/META-INF/androidx/navigation/navigation-common/LICENSE.txt
+androidx.navigation:navigation-compose-android:2.10.2 — navigation-compose.aar!/META-INF/androidx/navigation/navigation-compose/LICENSE.txt
+androidx.navigation:navigation-runtime-android:2.10.2 — navigation-runtime.aar!/META-INF/androidx/navigation/navigation-runtime/LICENSE.txt
+androidx.navigationevent:navigationevent-android:1.1.2 — navigationevent.aar!/META-INF/androidx/navigationevent/navigationevent/LICENSE.txt
+androidx.navigationevent:navigationevent-compose-android:1.1.2 — navigationevent-compose.aar!/META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt
 androidx.profileinstaller:profileinstaller:1.4.0 — profileinstaller-1.4.0.aar!/META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt
-androidx.savedstate:savedstate-android:1.4.0 — savedstate.aar!/META-INF/androidx/savedstate/savedstate/LICENSE.txt
-androidx.savedstate:savedstate-compose-android:1.4.0 — savedstate-compose.aar!/META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt
-androidx.savedstate:savedstate-ktx:1.4.0 — savedstate-ktx-1.4.0.aar!/META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt
+androidx.savedstate:savedstate-android:1.5.0 — savedstate.aar!/META-INF/androidx/savedstate/savedstate/LICENSE.txt
+androidx.savedstate:savedstate-compose-android:1.5.0 — savedstate-compose.aar!/META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt
+androidx.savedstate:savedstate-ktx:1.5.0 — savedstate-ktx-1.5.0.aar!/META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt
 androidx.transition:transition:1.6.0 — transition-1.6.0.aar!/META-INF/androidx/transition/transition/LICENSE.txt
 androidx.window:window-core-android:1.5.0 — window-core.aar!/META-INF/androidx/window/window-core/LICENSE.txt
 androidx.window:window:1.5.0 — window-1.5.0.aar!/META-INF/androidx/window/window/LICENSE.txt
@@ -1785,24 +1787,24 @@ androidx.activity:activity-compose:1.13.0 — https://www.apache.org/licenses/LI
 androidx.activity:activity-ktx:1.13.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.activity:activity:1.13.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.annotation:annotation-experimental:1.4.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.annotation:annotation-jvm:1.9.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.annotation:annotation:1.9.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.appcompat:appcompat-resources:1.7.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.appcompat:appcompat:1.7.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.annotation:annotation-jvm:1.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.annotation:annotation:1.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.appcompat:appcompat-resources:1.8.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.appcompat:appcompat:1.8.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.arch.core:core-common:2.2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.arch.core:core-runtime:2.2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.autofill:autofill:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.collection:collection-jvm:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.collection:collection-ktx:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.collection:collection:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.animation:animation-android:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.animation:animation-core-android:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.animation:animation-core:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.animation:animation:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.foundation:foundation-android:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.foundation:foundation-layout-android:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.foundation:foundation-layout:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.compose.foundation:foundation:1.8.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.animation:animation-android:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.animation:animation-core-android:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.animation:animation-core:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.animation:animation:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.foundation:foundation-android:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.foundation:foundation-layout-android:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.foundation:foundation-layout:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.compose.foundation:foundation:1.10.5 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.compose.material:material-android:1.11.4 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.compose.material:material-icons-core-android:1.7.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.compose.material:material-icons-core:1.7.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
@@ -1832,9 +1834,9 @@ androidx.compose.ui:ui-util-android:1.11.4 — https://www.apache.org/licenses/L
 androidx.compose.ui:ui-util:1.11.4 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.compose.ui:ui:1.11.4 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.concurrent:concurrent-futures:1.1.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.core:core-ktx:1.18.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.core:core-ktx:1.20.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.core:core-viewtree:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.core:core:1.18.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.core:core:1.20.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.cursoradapter:cursoradapter:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.customview:customview-poolingcontainer:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.customview:customview:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
@@ -1859,45 +1861,45 @@ androidx.fragment:fragment:1.8.9 — https://www.apache.org/licenses/LICENSE-2.0
 androidx.graphics:graphics-path:1.0.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.interpolator:interpolator:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.legacy:legacy-support-core-utils:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-common-jvm:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-common:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-livedata-core:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-livedata:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-process:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-runtime-android:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-runtime-compose:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-runtime-ktx:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-runtime:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel-android:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.lifecycle:lifecycle-viewmodel:2.10.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-common-jvm:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-common:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-livedata-core:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-livedata:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-process:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-runtime-android:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-runtime-compose:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-runtime-ktx:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-runtime:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel-android:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.lifecycle:lifecycle-viewmodel:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.loader:loader:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.localbroadcastmanager:localbroadcastmanager:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigation:navigation-common-android:2.9.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigation:navigation-common:2.9.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigation:navigation-compose-android:2.9.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigation:navigation-compose:2.9.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigation:navigation-runtime-android:2.9.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigation:navigation-runtime:2.9.8 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigationevent:navigationevent-android:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigationevent:navigationevent-compose-android:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigationevent:navigationevent-compose:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.navigationevent:navigationevent:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigation:navigation-common-android:2.10.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigation:navigation-common:2.10.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigation:navigation-compose-android:2.10.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigation:navigation-compose:2.10.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigation:navigation-runtime-android:2.10.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigation:navigation-runtime:2.10.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigationevent:navigationevent-android:1.1.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigationevent:navigationevent-compose-android:1.1.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigationevent:navigationevent-compose:1.1.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.navigationevent:navigationevent:1.1.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.print:print:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.profileinstaller:profileinstaller:1.4.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.resourceinspection:resourceinspection-annotation:1.0.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.savedstate:savedstate-android:1.4.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.savedstate:savedstate-compose-android:1.4.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.savedstate:savedstate-compose:1.4.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.savedstate:savedstate-ktx:1.4.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-androidx.savedstate:savedstate:1.4.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.savedstate:savedstate-android:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.savedstate:savedstate-compose-android:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.savedstate:savedstate-compose:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.savedstate:savedstate-ktx:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+androidx.savedstate:savedstate:1.5.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.startup:startup-runtime:1.1.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.tracing:tracing:1.2.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 androidx.transition:transition:1.6.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
