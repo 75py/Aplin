@@ -1,0 +1,9 @@
+Aplin is an application manager for your Android smartphone.
+
+Applications will categorize as follows:
+* Users
+* Disablable
+* All
+
+Source code
+https://github.com/75py/Aplin

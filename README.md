@@ -41,7 +41,7 @@ Both variants use `QUERY_ALL_PACKAGES` only to enumerate and classify packages a
 
 The Play build adds AdMob and Google's UMP consent flow, plus its Play-only network permissions and advertising runtime. The FOSS build has none of those dependencies or advertising metadata. Its dependency license catalog is generated at build time and displayed offline from `assets/app/cash/licensee/artifacts.json`; Licensee is not an application runtime dependency.
 
-The common launcher artwork and F-Droid metadata icon are documented in [ASSET-LICENSES.md](ASSET-LICENSES.md). The F-Droid listing metadata is kept separate from Play Fastlane metadata under `metadata/<locale>`.
+The common launcher artwork and F-Droid metadata icon are documented in [ASSET-LICENSES.md](ASSET-LICENSES.md). The F-Droid listing metadata is kept under `metadata/<locale>`, separate from the texts and images of the Google Play page under `metadata-play/<locale>`. The release notes in `metadata/<locale>/changelogs` are used for both.
 
 ## FOSS APK verification
 
