@@ -2,7 +2,7 @@
 
 「無効にできる可能性があるアプリ」(英語では「Maybe Disableable Apps」)は、Androidの設定アプリの「アプリ情報」画面で、無効化のボタンを押せるはずのアプリを並べる一覧です。Androidには「このアプリを無効化できるか」を答えるAPIがないため、設定アプリ(AOSP)のソースコードを読み、同じ判定をAplinの中で再現しています。
 
-この文書は、AOSPのどの条件を再現していて、どれを再現していないかの記録です。最後に調べたのは2026-12-31で、対象はAndroid 8.0から16です。版ごとの調査メモは[Android 11〜16](notes-11-to-16.md)と[Android 7.0〜10.0](notes-7.0-to-10.0.md)にあります。
+この文書は、AOSPのどの条件を再現していて、どれを再現していないかの記録です。最後に調べたのは2027-01-01で、対象はAndroid 8.0から17です。版ごとの調査メモは[Android 11〜17](notes-11-to-17.md)と[Android 7.0〜10.0](notes-7.0-to-10.0.md)にあります。
 
 ## 読む場所
 
@@ -13,13 +13,15 @@
 | システムモジュールの判定 | SettingsLibの[AppUtils.java](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r3/packages/SettingsLib/src/com/android/settingslib/applications/AppUtils.java) の`isMainlineModule()` |
 | Android本体のアプリの判定 | SettingsLibの[Utils.java](https://github.com/aosp-mirror/platform_frameworks_base/blob/android-16.0.0_r3/packages/SettingsLib/src/com/android/settingslib/Utils.java) の`isSystemPackage()`、`isEssentialPackage()` |
 
+リンク先のミラーは16で止まっています。17からは、公式の[Settings](https://android.googlesource.com/platform/packages/apps/Settings/)と[frameworks/base](https://android.googlesource.com/platform/frameworks/base/)を読んでください。新しい版が出ているかは、ミラーのタグでは判断できません。
+
 Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
 
 古いAndroidでは場所が違います。8.0と8.1は`InstalledAppDetails.java`、9は`AppActionButtonPreferenceController.java`です。
 
 ## 条件の一覧
 
-「版」は、その条件がAOSPに入っているAndroidの版です。各版の最初の公開タグ(`android-<版>.0.0_r1`)どうしを見比べました。16だけは`r3`も見ています。
+「版」は、その条件がAOSPに入っているAndroidの版です。各版の最初の公開タグ(`android-<版>.0.0_r1`)どうしを見比べました。16は`r3`、17は`r2`も見ています。
 
 ### ボタンが出ない
 
@@ -28,7 +30,7 @@ Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
 | モジュールの一覧(`getInstalledModules()`)に名前がある | 10から | 再現(どの一覧にも出さない) |
 | システムモジュール(APEX)の中に入っている | 11から | 再現(5.6.2から) |
 
-システムモジュールの中のアプリは、`/apex/`の下に置かれます。端末、メーカー、キャリアで変わる場所ではなく、Android自身が決めている場所です。Android 11から14の設定アプリは、このパスで判定しています。15からは、モジュールの名前を返す公開API(`PackageInfo.getApexPackageName()`)に切り替えられるようになりました。Aplinは、15以降ではAPIとパスの両方を見ます。
+システムモジュールの中のアプリは、`/apex/`の下に置かれます。端末、メーカー、キャリアで変わる場所ではなく、Android自身が決めている場所です。Android 11から14の設定アプリは、このパスで判定しています。15からは、モジュールの名前を返す公開API(`PackageInfo.getApexPackageName()`)に切り替えられるようになりました。Aplinは、15以降ではAPIとパスの両方を見ます。17からは、メーカーなどのモジュールが、中のアプリのボタンを出すように指定できます。Aplinは未対応で、その場合は一覧に出ません。
 
 ### ボタンは出るが、押せない
 
@@ -50,6 +52,7 @@ Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
 | 条件 | 版 | Aplin |
 | --- | --- | --- |
 | 既定の電話アプリ、既定のSMSアプリ | 9から | 再現(5.6.2から) |
+| 最初から入っている電話アプリ(既定でなくても) | 17から | 未対応。コードにはあるが、フラグがオフで動いていないため |
 | 設定の検索(settings intelligence)、パッケージインストーラー | 10から | 再現(5.6.2から、設定アプリのリソースを読む) |
 | 位置情報の追加アプリ(`getExtraLocationControllerPackage()`) | 10から | 読めないため、わかっている名前だけ |
 | eSIMの管理アプリ | 11から | 再現(5.6.2から) |
@@ -94,6 +97,8 @@ Aplinの側は、`CategorizePackageUseCase`と`PackageRepositoryImpl`です。
 | 16 | 58/74 | 58/58 | 225/241 | 241/241 |
 
 残った1件は、Android 14の`com.android.nfc`(NFCのサービス)です。エミュレーターでは最初から無効になっていて、設定アプリでは「有効にする」を押せます。署名がAndroid本体と同じなので、公開されているソースのとおりなら押せないはずで、Googleの設定アプリだけの動きとみています。Aplinでは「無効にできる可能性があるアプリ」に出ません。`KNOWN_DIFFERENCES`に入れています。
+
+Android 17は、GitHub Actionsのエミュレーターが動かないため、ソースだけで確かめました([メモ](notes-11-to-17.md#android-17))。
 
 エミュレーターだけの結果です。メーカーの端末では、設定アプリに手が加わっていたり、入っているアプリが違ったりするため、違いが残ることがあります。
 

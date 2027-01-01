@@ -1,10 +1,46 @@
-# 調査メモ(Android 11〜16)
+# 調査メモ(Android 11〜17)
 
-2026-12-31に、AOSPの設定アプリのコードを読んだときのメモです。形式は[7.0〜10.0のメモ](notes-7.0-to-10.0.md)にそろえました。今の結論とAplinでの対応は[README.md](README.md)にあります。
+2026-12-31(17は2027-01-01)に、AOSPの設定アプリのコードを読んだときのメモです。形式は[7.0〜10.0のメモ](notes-7.0-to-10.0.md)にそろえました。今の結論とAplinでの対応は[README.md](README.md)にあります。
 
-16を先に読み、それより前は一つ上の版との差分だけを書いています。
+16を先に読み、17は16との差分、15より前は一つ上の版との差分だけを書いています。
 
-読んだタグは、各版の最初の公開タグ(`android-<版>.0.0_r1`)です。16だけは`r3`も見ました。
+読んだタグは、各版の最初の公開タグ(`android-<版>.0.0_r1`)です。16は`r3`、17は`r2`と`android17-qpr2-release`ブランチも見ました。GitHubのミラー(aosp-mirror)は16で止まっているため、17は公式の android.googlesource.com で読みました。
+
+## Android 17
+
+### 結論
+
+実際の動きは、ほぼ16と同じ。違いは、メーカーなどのAPEXが、中のアプリのボタンを出すように指定できるようになったこと。
+
+電話アプリの新しい条件もコードに入っているが、フラグがオフなので、まだ動いていない。
+
+### 16との差分
+
+* getKeepEnabledPackages() に、最初から入っている電話アプリ(TelecomManager.getSystemDialerPackage())が加わった。`keepSystemDialerEnabled()`のフラグがオンのときだけで、公開されている設定ではオンになっていない
+https://android.googlesource.com/platform/packages/apps/Settings/+/refs/tags/android-17.0.0_r2/src/com/android/settings/applications/ApplicationFeatureProviderImpl.java
+* ボタンを出すかの判定が、isSystemModule() から hasLimitedAppInfo() に変わった
+https://android.googlesource.com/platform/packages/apps/Settings/+/refs/tags/android-17.0.0_r2/src/com/android/settings/applications/appinfo/AppButtonsPreferenceController.java
+    + 中で呼ぶ AppUtils.isMainlineModule() は、isLimitedAppInfoPackage() になった
+https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-17.0.0_r2/packages/SettingsLib/src/com/android/settingslib/applications/AppUtils.java
+    + `enableLimitedAppInfoMetadataForApex()`のフラグがオフなら、16までと同じ。17の設定(`cp2a`)ではオン
+    + オンなら、APEXのマニフェストに次の記述があるとき、その中のアプリでもボタンが出る。コメントによると、メーカーなどのAPEXのためのもの
+
+```xml
+<meta-data
+    android:name="com.android.settings.limited_app_info"
+    android:value="false" />
+```
+
+* フラグの値は、platform/build/release の`aconfig`で見た。`keep_system_dialer_enabled`は`android-17.0.0_r2`にも`android17-qpr2-release`にも値がなく、既定のオフになる。読んでいるのはAOSPの値なので、Googleやメーカーが別の値にしている可能性はある
+https://android.googlesource.com/platform/build/release/+/refs/tags/android-17.0.0_r2/aconfig/
+* 管理者によるアプリ操作の禁止(`DISALLOW_APPS_CONTROL`)の調べ方が変わった。条件は同じ
+* `r1`と`r2`の差は、`r2`で「システムモジュールの一覧にあるものは、上の記述があってもボタンを出さない」となったこと。`r2`と`android17-qpr2-release`では、読んだファイルに差がない
+
+### Aplinでの対応
+
+変更なし。電話アプリの条件は、フラグがオンになったら再現する。APEXの記述は読んでいないので、その場合は「無効にできる可能性があるアプリ」に出ない。
+
+全件の突き合わせは、17ではできていない。GitHub Actionsのエミュレーター(37.0と37.2)は、画面の表示を担当するsurfaceflingerが落ち続ける。描画の方式を変えたり、ナビゲーションを3ボタンにしたりしても、直らなかった。
 
 ## Android 16
 
