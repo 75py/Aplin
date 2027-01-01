@@ -397,6 +397,19 @@ class AplinDevice : TestWatcher() {
         return found!!
     }
 
+    fun waitForLandscape() {
+        val end = System.currentTimeMillis() + TIMEOUT
+        while (System.currentTimeMillis() < end) {
+            try {
+                if (find(By.pkg(APP).depth(0)).visibleBounds.run { width() > height() }) return
+            } catch (_: StaleObjectException) {
+                // The app is being drawn again for the new orientation.
+            }
+            Thread.sleep(POLL)
+        }
+        throw AssertionError("The app did not turn to landscape")
+    }
+
     fun assertGone(
         message: String,
         selector: BySelector,

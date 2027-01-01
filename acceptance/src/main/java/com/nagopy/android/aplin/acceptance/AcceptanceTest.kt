@@ -454,7 +454,15 @@ class AcceptanceTest {
                         device.setOrientationNatural()
                         fold()
                     },
-                    Triple("japanese", 1) { setLanguage("ja-JP") },
+                    // Wide like the inner display, but not even half as high.
+                    Triple("folded-landscape", 2) {
+                        device.setOrientationLandscape()
+                        waitForLandscape()
+                    },
+                    Triple("japanese", 1) {
+                        device.setOrientationNatural()
+                        setLanguage("ja-JP")
+                    },
                 )
             for ((name, columns, change) in changes) {
                 change()
