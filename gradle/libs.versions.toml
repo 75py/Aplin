@@ -6,9 +6,9 @@ targetSdk = "36"
 javaVersion = "17"
 
 # plugins
-androidGradlePlugin = "8.13.2"
+androidGradlePlugin = "9.5.3"
 kotlinAndroidPlugin = "2.3.21"
-ktlintPlugin = "14.2.0"
+ktlintPlugin = "15.0.1"
 koverPlugin = "0.9.9"
 
 # libraries
