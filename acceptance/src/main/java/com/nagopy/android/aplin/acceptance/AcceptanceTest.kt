@@ -24,6 +24,7 @@ import org.junit.runner.RunWith
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.util.regex.Pattern
 
 /** One test per thing a person can do with the app. Every step leaves a screenshot. */
 @RunWith(AndroidJUnit4::class)
@@ -95,13 +96,20 @@ class AcceptanceTest {
             assertTrue("No app is inside a module", inModules.isNotEmpty())
             val (listedInModules, others) = inModules.partition { it in listed }
             assertTrue("Every app inside a module is listed", others.isNotEmpty())
-            assertEquals("Inside a module", emptyList<String>(), listedInModules.filterNot { canBeDisabled(it) })
+            // Some of them are already disabled, and Android offers to enable them.
+            assertEquals("Inside a module", emptyList<String>(), listedInModules.filterNot { hasButton(it, "Disable|Enable") })
         }
 
-    private fun AplinDevice.canBeDisabled(name: String): Boolean {
+    private fun AplinDevice.canBeDisabled(name: String): Boolean = hasButton(name, "Disable")
+
+    /** Whether Android's page about the app has the button, and it can be tapped. */
+    private fun AplinDevice.hasButton(
+        name: String,
+        text: String,
+    ): Boolean {
         shell("am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$name -f 0x10008000")
         findOnAppInfo("Force stop")
-        return device.findObject(By.pkg(SETTINGS).text("Disable"))?.let { it.isEnabled && it.parent.isEnabled } ?: false
+        return device.findObject(By.pkg(SETTINGS).text(Pattern.compile(text)))?.let { it.isEnabled && it.parent.isEnabled } ?: false
     }
 
     @OldestAndroid

@@ -328,8 +328,8 @@ class AplinDevice : TestWatcher() {
                     // A long list sometimes stops halfway.
                     tries <= 2 -> list.scrollUntil(direction, Until.hasObject(selector))
                     // In half a screen, one step can jump over a row. Look again in small steps, back and forth.
-                    tries % 2 == 1 -> list.scrollInSmallSteps(Direction.reverse(direction), selector)
-                    else -> list.scrollInSmallSteps(direction, selector)
+                    tries % 2 == 1 -> list.scrollInSmallSteps(direction, selector)
+                    else -> list.scrollInSmallSteps(Direction.reverse(direction), selector)
                 }
             } catch (_: StaleObjectException) {
                 device.waitForIdle() // The screen before was still there, and is gone now.
@@ -342,10 +342,24 @@ class AplinDevice : TestWatcher() {
         direction: Direction,
         selector: BySelector,
     ) {
-        while (!device.hasObject(selector) && scroll(direction, 0.3f)) {
+        // What scroll() returns can say "the end" too early, so look whether the list still moves.
+        var unmoved = 0
+        while (!device.hasObject(selector) && unmoved < 3) {
+            val before = textsOfApp()
+            scroll(direction, 0.3f)
             device.waitForIdle()
+            unmoved = if (textsOfApp() == before) unmoved + 1 else 0
         }
     }
+
+    private fun textsOfApp(): List<String> =
+        device.findObjects(By.pkg(APP).text(Pattern.compile(".+", Pattern.DOTALL))).mapNotNull {
+            try {
+                it.text
+            } catch (_: StaleObjectException) {
+                null
+            }
+        }
 
     fun tap(selector: BySelector) = touch(selector) { it.click() }
 
