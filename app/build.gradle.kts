@@ -1,4 +1,6 @@
-import com.android.build.gradle.api.ApplicationVariant
+import com.android.build.api.variant.ApplicationVariant
+import com.android.build.api.variant.BuildConfigField
+import com.android.build.api.variant.ResValue
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -8,7 +10,6 @@ import java.util.Properties
 @Suppress("DSL_SCOPE_VIOLATION")
 plugins {
     alias(libs.plugins.androidApp)
-    alias(libs.plugins.kotlinAndroid)
     alias(libs.plugins.kotlinPluginCompose)
     id("app.cash.licensee")
     alias(libs.plugins.ktlint)
@@ -18,10 +19,15 @@ plugins {
 val allowTestAds = project.providers.gradleProperty("allowTestAds").orNull == "true"
 
 android {
-    compileSdk =
-        libs.versions.compileSdk
-            .get()
-            .toInt()
+    // Compose needs 37.1, not only 37.
+    compileSdk {
+        version =
+            release(
+                libs.versions.compileSdk
+                    .get()
+                    .toInt(),
+            ) { minorApiLevel = 1 }
+    }
     namespace = "com.nagopy.android.aplin"
 
     defaultConfig {
@@ -84,11 +90,20 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+        resValues = true
     }
 }
 
-android.applicationVariants.all {
-    configurePlayAds(this)
+androidComponents {
+    onVariants {
+        configurePlayAds(it)
+        // MockK needs its native libraries unpacked. This is for the test app only.
+        it.androidTest
+            ?.packaging
+            ?.jniLibs
+            ?.useLegacyPackaging
+            ?.set(true)
+    }
 }
 
 // Keep the reviewed release notices in sync with each distribution's actual graph.
@@ -314,7 +329,7 @@ fun configurePlayAds(variant: ApplicationVariant) {
     }
 
     val (appId, unitId) =
-        if (variant.buildType.name in setOf("debug", "acceptance")) {
+        if (variant.buildType in setOf("debug", "acceptance")) {
             "ca-app-pub-3940256099942544~3347511713" to "ca-app-pub-3940256099942544/6300978111"
         } else {
             val adsPropertiesFile = project.rootProject.file("ads.properties")
@@ -326,8 +341,8 @@ fun configurePlayAds(variant: ApplicationVariant) {
             }
         }
 
-    variant.buildConfigField("String", "AD_UNIT_ID", "\"$unitId\"")
-    variant.resValue("string", "ad_app_id", appId)
+    variant.buildConfigFields?.put("AD_UNIT_ID", BuildConfigField("String", "\"$unitId\"", null))
+    variant.resValues.put(variant.makeResValueKey("string", "ad_app_id"), ResValue(appId))
 }
 
 fun Properties.requireValue(name: String): String =

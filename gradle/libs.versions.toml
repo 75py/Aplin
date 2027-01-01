@@ -1,13 +1,12 @@
 [versions]
 # sdk
-compileSdk = "36"
+compileSdk = "37"
 minSdk = "26"
 targetSdk = "36"
 javaVersion = "17"
 
 # plugins
-androidGradlePlugin = "8.13.2"
-kotlinAndroidPlugin = "2.3.21"
+androidGradlePlugin = "9.4.1"
 ktlintPlugin = "14.2.0"
 koverPlugin = "0.9.9"
 
@@ -42,12 +41,12 @@ kotlinxSerializationJson = "1.9.0"
 [plugins]
 androidTest = { id = "com.android.test", version.ref = "androidGradlePlugin" }
 androidApp = { id = "com.android.application", version.ref = "androidGradlePlugin" }
-kotlinAndroid = { id = "org.jetbrains.kotlin.android", version.ref = "kotlinAndroidPlugin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
 kotlinPluginCompose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kover = { id = "org.jetbrains.kotlinx.kover", version.ref = "koverPlugin" }
 
 [libraries]
+kotlinGradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 licenseePlugin = { group = "app.cash.licensee", name = "licensee-gradle-plugin", version.ref = "licenseePlugin" }
 androidxKtx = { group = "androidx.core", name = "core-ktx", version.ref = "ktx" }
 composeUi = { group = "androidx.compose.ui", name = "ui", version.ref = "composeUi" }
