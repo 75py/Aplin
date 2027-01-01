@@ -447,5 +447,5 @@ class AplinDevice : TestWatcher() {
     }
 }
 
-/** The test also runs on the oldest Android that the app supports. The others run on Android 16 only. */
+/** The test also runs on the oldest Android that the app supports. The others run on the newest Android only. */
 annotation class OldestAndroid
