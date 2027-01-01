@@ -52,6 +52,23 @@ class LicenseNoticeChunkerTest {
     }
 
     @Test
+    fun boundaryAtTheLimit_keepsTheChunkWithinMaximumSize() {
+        listOf(
+            "A".repeat(7_998) + "\n\n",
+            "A".repeat(7_999) + "\n\n",
+            "A".repeat(8_000) + "\n\n",
+            "A".repeat(8_000) + "\n",
+        ).forEach { assertEquals(8_000, LicenseNoticeChunker.chunk(it + "B".repeat(9_000)).first().length) }
+    }
+
+    @Test
+    fun lineBoundaryExactlyInTheMiddle_isUsed() {
+        val notice = "A".repeat(4_000) + "\n" + "B".repeat(9_000)
+
+        assertEquals(4_001, LicenseNoticeChunker.chunk(notice).first().length)
+    }
+
+    @Test
     fun doesNotSplitSurrogatePairAtFallbackBoundary() {
         val notice = "A".repeat(7_999) + "😀" + "B".repeat(20)
 

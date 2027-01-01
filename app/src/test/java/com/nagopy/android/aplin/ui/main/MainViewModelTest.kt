@@ -120,6 +120,28 @@ class MainViewModelTest {
     }
 
     @Test
+    fun start_isLoadingUntilTheAppsAreReady() {
+        // The stored sort order has already arrived. Only the load may end the loading.
+        assertTrue(state.isLoading)
+    }
+
+    @Test
+    fun newSortOrder_duringALoad_keepsLoading() {
+        finishLoad(0, atlas, browser)
+        viewModel.updatePackages()
+
+        sortOrder.value = SortOrder.AppPackageName
+
+        assertEquals(createPackagesModel(browser, atlas), state.packagesModel)
+        assertTrue(state.isLoading)
+
+        finishLoad(1, atlas, browser)
+
+        assertEquals(createPackagesModel(browser, atlas), state.packagesModel)
+        assertFalse(state.isLoading)
+    }
+
+    @Test
     fun search_staysAsItIsWhenTheAppsAreLoadedOrSortedAgain() {
         finishLoad(0, atlas)
         viewModel.updateSearchWidgetState(SearchWidgetState.OPENED)
