@@ -62,7 +62,7 @@ jobs:
           module: update
           name: acceptance-results-update
           # The version on Google Play now. Raise it in the first pull request after a release.
-          update-from: '5.6.2'
+          update-from: '5.6.3'
           update-build: ./gradlew :app:assemblePlayAcceptance --console=plain
           update-apk: app/build/outputs/apk/play/acceptance/app-play-acceptance.apk
           build: ./gradlew :app:assemblePlayAcceptance :update:assemblePlayAcceptance --console=plain
