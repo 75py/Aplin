@@ -9,8 +9,6 @@ on:
       breaks:
         description: '"needed" for what the branch changes, "all", or ids with commas between them'
         default: needed
-  push:
-    branches: [claude/project-thread-16tu48]
 
 permissions:
   contents: read
@@ -30,9 +28,9 @@ jobs:
         with:
           persist-credentials: false
       - id: breaks
-        uses: 75py/android-acceptance/breaks@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
+        uses: 75py/android-acceptance/breaks@decbfd77a6c66f9032be6a58e9c9674f0154eddf # main
         with:
-          list: ${{ inputs.breaks || 'system-app-disableable,tap-dead,no-refresh,no-refresh-when-turned,search-label-only,search-case,split-same-half,no-refresh-beside' }}
+          list: ${{ inputs.breaks }}
 
   acceptance:
     needs: list
@@ -70,7 +68,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the acceptance tests
-        uses: 75py/android-acceptance@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
+        uses: 75py/android-acceptance@decbfd77a6c66f9032be6a58e9c9674f0154eddf # main
         with:
           break: ${{ matrix.id }}
           build: |
@@ -117,7 +115,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the update tests
-        uses: 75py/android-acceptance@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
+        uses: 75py/android-acceptance@decbfd77a6c66f9032be6a58e9c9674f0154eddf # main
         with:
           break: ${{ matrix.id }}
           module: update
