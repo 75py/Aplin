@@ -1,0 +1,70 @@
+# Checks that need no judgment: what the published app may do, what it is made of, and known unsafe
+# patterns. README.md lists them and says what to do when one fails.
+name: Guardrails
+
+on:
+  # No path filter, so that the check can be required.
+  pull_request:
+  push:
+    branches: [main]
+  # New vulnerabilities are published for libraries that did not change.
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: guardrails-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  guardrails:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Runs before the first Gradle command, because that command already runs this file.
+      - name: Gradle wrapper
+        id: wrapper
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: GitHub Actions settings
+        uses: zizmorcore/zizmor-action@1e39f8d373aa54ec2f761ee0c382a90848d21b38 # v0.10.0
+        with:
+          # Without this, the findings only go to the Security tab and the job passes.
+          advanced-security: false
+          annotations: true
+
+      - name: Known vulnerabilities in the libraries of the app
+        if: ${{ !cancelled() }}
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
+        with:
+          scan-args: --lockfile=app/gradle.lockfile
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        if: ${{ !cancelled() }}
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Configure test ad IDs
+        if: ${{ !cancelled() }}
+        run: |
+          echo appId=ca-app-pub-3940256099942544~3347511713 > ads.properties
+          echo unitId=ca-app-pub-3940256099942544/6300978111 >> ads.properties
+      # Also fails when a library is not in app/gradle.lockfile.
+      - name: Libraries and release build
+        id: build
+        if: ${{ !cancelled() && steps.wrapper.outcome == 'success' }}
+        run: ./gradlew -PallowTestAds=true :app:assemblePlayRelease :app:assembleFossRelease --console=plain
+      - name: Permissions and exported components
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: scripts/check-release-manifest.sh
+      - name: Unsafe code
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: ./gradlew -PallowTestAds=true :app:lintPlayRelease :app:lintFossRelease --console=plain

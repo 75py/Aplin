@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Only what can be unsafe stops a build. The rest stays a warning. "Security" is the whole category.
+         It has to be here, because `error 'Security'` in build.gradle does nothing. -->
+    <issue id="Security" severity="error" />
+</lint>
