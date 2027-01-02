@@ -32,7 +32,7 @@ jobs:
       - id: breaks
         uses: 75py/android-acceptance/breaks@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
         with:
-          list: ${{ inputs.breaks || 'needed' }}
+          list: ${{ inputs.breaks || 'system-app-disableable,tap-dead,no-refresh,no-refresh-when-turned,search-label-only,search-case,split-same-half,no-refresh-beside' }}
 
   acceptance:
     needs: list
