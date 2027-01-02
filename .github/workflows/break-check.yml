@@ -4,8 +4,6 @@
 name: Break check
 
 on:
-  push:
-    branches: [claude/project-thread-16tu48]
   workflow_dispatch:
     inputs:
       breaks:
@@ -32,7 +30,7 @@ jobs:
       - id: breaks
         uses: 75py/android-acceptance/breaks@decbfd77a6c66f9032be6a58e9c9674f0154eddf # main
         with:
-          list: ${{ inputs.breaks || 'system-app-disableable,tap-dead,no-refresh-when-turned,search-label-only,search-case,split-same-half,no-refresh-beside' }}
+          list: ${{ inputs.breaks }}
 
   acceptance:
     needs: list
