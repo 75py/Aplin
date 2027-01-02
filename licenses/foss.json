@@ -5,24 +5,24 @@
     "androidx.activity:activity-ktx:1.13.0",
     "androidx.activity:activity:1.13.0",
     "androidx.annotation:annotation-experimental:1.4.1",
-    "androidx.annotation:annotation-jvm:1.9.1",
-    "androidx.annotation:annotation:1.9.1",
-    "androidx.appcompat:appcompat-resources:1.7.1",
-    "androidx.appcompat:appcompat:1.7.1",
+    "androidx.annotation:annotation-jvm:1.10.0",
+    "androidx.annotation:annotation:1.10.0",
+    "androidx.appcompat:appcompat-resources:1.8.0",
+    "androidx.appcompat:appcompat:1.8.0",
     "androidx.arch.core:core-common:2.2.0",
     "androidx.arch.core:core-runtime:2.2.0",
     "androidx.autofill:autofill:1.0.0",
     "androidx.collection:collection-jvm:1.5.0",
     "androidx.collection:collection-ktx:1.5.0",
     "androidx.collection:collection:1.5.0",
-    "androidx.compose.animation:animation-android:1.8.2",
-    "androidx.compose.animation:animation-core-android:1.8.2",
-    "androidx.compose.animation:animation-core:1.8.2",
-    "androidx.compose.animation:animation:1.8.2",
-    "androidx.compose.foundation:foundation-android:1.8.2",
-    "androidx.compose.foundation:foundation-layout-android:1.8.2",
-    "androidx.compose.foundation:foundation-layout:1.8.2",
-    "androidx.compose.foundation:foundation:1.8.2",
+    "androidx.compose.animation:animation-android:1.10.5",
+    "androidx.compose.animation:animation-core-android:1.10.5",
+    "androidx.compose.animation:animation-core:1.10.5",
+    "androidx.compose.animation:animation:1.10.5",
+    "androidx.compose.foundation:foundation-android:1.10.5",
+    "androidx.compose.foundation:foundation-layout-android:1.10.5",
+    "androidx.compose.foundation:foundation-layout:1.10.5",
+    "androidx.compose.foundation:foundation:1.10.5",
     "androidx.compose.material:material-android:1.11.4",
     "androidx.compose.material:material-icons-core-android:1.7.8",
     "androidx.compose.material:material-icons-core:1.7.8",
@@ -52,9 +52,9 @@
     "androidx.compose.ui:ui-util:1.11.4",
     "androidx.compose.ui:ui:1.11.4",
     "androidx.concurrent:concurrent-futures:1.1.0",
-    "androidx.core:core-ktx:1.18.0",
+    "androidx.core:core-ktx:1.20.0",
     "androidx.core:core-viewtree:1.0.0",
-    "androidx.core:core:1.18.0",
+    "androidx.core:core:1.20.0",
     "androidx.cursoradapter:cursoradapter:1.0.0",
     "androidx.customview:customview-poolingcontainer:1.0.0",
     "androidx.customview:customview:1.0.0",
@@ -80,45 +80,45 @@
     "androidx.graphics:graphics-path:1.0.1",
     "androidx.interpolator:interpolator:1.0.0",
     "androidx.legacy:legacy-support-core-utils:1.0.0",
-    "androidx.lifecycle:lifecycle-common-jvm:2.10.0",
-    "androidx.lifecycle:lifecycle-common:2.10.0",
-    "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0",
-    "androidx.lifecycle:lifecycle-livedata-core:2.10.0",
-    "androidx.lifecycle:lifecycle-livedata:2.10.0",
-    "androidx.lifecycle:lifecycle-process:2.10.0",
-    "androidx.lifecycle:lifecycle-runtime-android:2.10.0",
-    "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0",
-    "androidx.lifecycle:lifecycle-runtime-compose:2.10.0",
-    "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0",
-    "androidx.lifecycle:lifecycle-runtime-ktx:2.10.0",
-    "androidx.lifecycle:lifecycle-runtime:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0",
-    "androidx.lifecycle:lifecycle-viewmodel:2.10.0",
+    "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+    "androidx.lifecycle:lifecycle-common:2.11.0",
+    "androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0",
+    "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+    "androidx.lifecycle:lifecycle-livedata:2.11.0",
+    "androidx.lifecycle:lifecycle-process:2.11.0",
+    "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
+    "androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0",
+    "androidx.lifecycle:lifecycle-runtime-compose:2.11.0",
+    "androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0",
+    "androidx.lifecycle:lifecycle-runtime-ktx:2.11.0",
+    "androidx.lifecycle:lifecycle-runtime:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel-android:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
+    "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
     "androidx.loader:loader:1.0.0",
     "androidx.localbroadcastmanager:localbroadcastmanager:1.0.0",
-    "androidx.navigation:navigation-common-android:2.9.8",
-    "androidx.navigation:navigation-common:2.9.8",
-    "androidx.navigation:navigation-compose-android:2.9.8",
-    "androidx.navigation:navigation-compose:2.9.8",
-    "androidx.navigation:navigation-runtime-android:2.9.8",
-    "androidx.navigation:navigation-runtime:2.9.8",
-    "androidx.navigationevent:navigationevent-android:1.0.0",
-    "androidx.navigationevent:navigationevent-compose-android:1.0.0",
-    "androidx.navigationevent:navigationevent-compose:1.0.0",
-    "androidx.navigationevent:navigationevent:1.0.0",
+    "androidx.navigation:navigation-common-android:2.10.2",
+    "androidx.navigation:navigation-common:2.10.2",
+    "androidx.navigation:navigation-compose-android:2.10.2",
+    "androidx.navigation:navigation-compose:2.10.2",
+    "androidx.navigation:navigation-runtime-android:2.10.2",
+    "androidx.navigation:navigation-runtime:2.10.2",
+    "androidx.navigationevent:navigationevent-android:1.1.2",
+    "androidx.navigationevent:navigationevent-compose-android:1.1.2",
+    "androidx.navigationevent:navigationevent-compose:1.1.2",
+    "androidx.navigationevent:navigationevent:1.1.2",
     "androidx.print:print:1.0.0",
     "androidx.profileinstaller:profileinstaller:1.4.0",
     "androidx.resourceinspection:resourceinspection-annotation:1.0.1",
-    "androidx.savedstate:savedstate-android:1.4.0",
-    "androidx.savedstate:savedstate-compose-android:1.4.0",
-    "androidx.savedstate:savedstate-compose:1.4.0",
-    "androidx.savedstate:savedstate-ktx:1.4.0",
-    "androidx.savedstate:savedstate:1.4.0",
+    "androidx.savedstate:savedstate-android:1.5.0",
+    "androidx.savedstate:savedstate-compose-android:1.5.0",
+    "androidx.savedstate:savedstate-compose:1.5.0",
+    "androidx.savedstate:savedstate-ktx:1.5.0",
+    "androidx.savedstate:savedstate:1.5.0",
     "androidx.startup:startup-runtime:1.1.1",
     "androidx.tracing:tracing:1.2.0",
     "androidx.transition:transition:1.6.0",
@@ -163,7 +163,7 @@
     "org.jetbrains:annotations:23.0.0",
     "org.jspecify:jspecify:1.0.0"
   ],
-  "noticesSha256": "a717c82b2536a7cc75d01c5b574a7794008973551975a56b46f4833a1ea03e63",
+  "noticesSha256": "25759eccd045d5965435f065fee65cf8220612f16c0e34319d139be42447d63c",
   "artifacts": [
     {
       "coordinate": "androidx.activity:activity:1.13.0",
@@ -186,19 +186,19 @@
       "sha256": "6bd4c7c7476f8260cd3bdbb81183583e93fc9f790c27dea7dc314181cbf87aa0"
     },
     {
-      "coordinate": "androidx.annotation:annotation-jvm:1.9.1",
-      "file": "annotation-jvm-1.9.1.jar",
-      "sha256": "1e343917ebf27ba96fe4dc52b1cad7fd32b738fbc6355bb6cd5b3b305d7212d0"
+      "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+      "file": "annotation-jvm-1.10.0.jar",
+      "sha256": "ddd072ddbb553178e205517ce777b2f05aa9e412982d9ecb4eedc74f1212f697"
     },
     {
-      "coordinate": "androidx.appcompat:appcompat:1.7.1",
-      "file": "appcompat-1.7.1.aar",
-      "sha256": "2ad334a323b28046e89b738c77d184cb3dcca32a551ab048851b2fda23a3ba26"
+      "coordinate": "androidx.appcompat:appcompat:1.8.0",
+      "file": "appcompat-1.8.0.aar",
+      "sha256": "773f79306eb0ca2447af8752e923ce6269e201e7fe6b275cc76e2998ee87e838"
     },
     {
-      "coordinate": "androidx.appcompat:appcompat-resources:1.7.1",
-      "file": "appcompat-resources-1.7.1.aar",
-      "sha256": "8e2db31224ca53b108c784da2b361959062716d416b210cfef3d5a3828306df0"
+      "coordinate": "androidx.appcompat:appcompat-resources:1.8.0",
+      "file": "appcompat-resources-1.8.0.aar",
+      "sha256": "3fe48cc3df409bed03063a4f5f5f9f8c51f1d63ea9e88d41e6489bf58495a5af"
     },
     {
       "coordinate": "androidx.arch.core:core-common:2.2.0",
@@ -226,24 +226,24 @@
       "sha256": "939b4a8697640e77d83e4e8b4c4a9d18f8130198c5961194af8dd9db9dc7c353"
     },
     {
-      "coordinate": "androidx.compose.animation:animation-android:1.8.2",
-      "file": "animation-release.aar",
-      "sha256": "407ab5ea6518c6fef659146bf0a507471ded63c5d6528dc95187220027e1f417"
+      "coordinate": "androidx.compose.animation:animation-android:1.10.5",
+      "file": "animation.aar",
+      "sha256": "07acf0914030402924fcf1f698983e2e3220485ec636da7773421c150f765a7b"
     },
     {
-      "coordinate": "androidx.compose.animation:animation-core-android:1.8.2",
-      "file": "animation-core-release.aar",
-      "sha256": "49af9201eeaf590d889e742bb43dd8e01efa3fbe478cb812f5887f978f400261"
+      "coordinate": "androidx.compose.animation:animation-core-android:1.10.5",
+      "file": "animation-core.aar",
+      "sha256": "a2ad085d080b05dd80c85646a015edfc278c03b9d096cc8c80fa3cc8fd9f8902"
     },
     {
-      "coordinate": "androidx.compose.foundation:foundation-android:1.8.2",
-      "file": "foundation-release.aar",
-      "sha256": "96acc3363c121dfbfddc5cab946f7e45705c1cce98424b50e28edf16d55a3c9e"
+      "coordinate": "androidx.compose.foundation:foundation-android:1.10.5",
+      "file": "foundation.aar",
+      "sha256": "7fd9f592d9b2e37fd7bbd3b07b35fe3869ce0391603f651e6bfc1caf6d13a693"
     },
     {
-      "coordinate": "androidx.compose.foundation:foundation-layout-android:1.8.2",
-      "file": "foundation-layout-release.aar",
-      "sha256": "97d474baf35fe803a086489c32df0eb35154448e091bc6543b34ff17aa529477"
+      "coordinate": "androidx.compose.foundation:foundation-layout-android:1.10.5",
+      "file": "foundation-layout.aar",
+      "sha256": "b11250c899e65f73bb1f68643ebc37d9c6d9ddd014b4b86ce1e17e502a2fca59"
     },
     {
       "coordinate": "androidx.compose.material:material-android:1.11.4",
@@ -321,19 +321,19 @@
       "sha256": "0ce067c514a0d1049d1bebdf709e344ed3266fe9744275682937cdcb13334e9e"
     },
     {
-      "coordinate": "androidx.core:core:1.18.0",
-      "file": "core-1.18.0.aar",
-      "sha256": "311d83ac67d394076ec21d12ed2d10a44b59cb2929b7dce00e5a90a93842e37d"
+      "coordinate": "androidx.core:core:1.20.0",
+      "file": "core-1.20.0.aar",
+      "sha256": "b1444c654bc768db71461ec5a9e7665911cf17e3c6818ca4a225057a497f27a7"
     },
     {
-      "coordinate": "androidx.core:core:1.18.0",
-      "file": "core-1.18.0.aar",
-      "sha256": "311d83ac67d394076ec21d12ed2d10a44b59cb2929b7dce00e5a90a93842e37d"
+      "coordinate": "androidx.core:core:1.20.0",
+      "file": "core-1.20.0.aar",
+      "sha256": "b1444c654bc768db71461ec5a9e7665911cf17e3c6818ca4a225057a497f27a7"
     },
     {
-      "coordinate": "androidx.core:core-ktx:1.18.0",
-      "file": "core-ktx-1.18.0.aar",
-      "sha256": "c7c511e3df838fcbcb61ace36944de6bb7c10eb597be546974f001119939c85d"
+      "coordinate": "androidx.core:core-ktx:1.20.0",
+      "file": "core-ktx-1.20.0.aar",
+      "sha256": "9b37dab1d25a6bf1e300740bde8772ecfda2d45fdfbc72382b1e0317b4b57b8d"
     },
     {
       "coordinate": "androidx.core:core-viewtree:1.0.0",
@@ -441,69 +441,69 @@
       "sha256": "a7edcf01d5b52b3034073027bc4775b78a4764bb6202bb91d61c829add8dd1c7"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.10.0",
-      "file": "lifecycle-common-jvm-2.10.0.jar",
-      "sha256": "15943082d87bcd78830398fa377f2c8b12643de290d0906ed8e49a2d335ddb54"
+      "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+      "file": "lifecycle-common-jvm-2.11.0.jar",
+      "sha256": "e6a66e67b9f63a0fb6344f165c1d872376e5fe6d235bffb138af45122cf452a9"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-livedata:2.10.0",
-      "file": "lifecycle-livedata-2.10.0.aar",
-      "sha256": "3e8c009fc88da1c52e4ed05a81269d5ac9bd405046f300307f5e3a17e201a6df"
+      "coordinate": "androidx.lifecycle:lifecycle-livedata:2.11.0",
+      "file": "lifecycle-livedata-2.11.0.aar",
+      "sha256": "1bc28e40e06ff5e0478b9276ca6287ce6993415b70910745ac916b14dec9b72f"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.10.0",
-      "file": "lifecycle-livedata-core-2.10.0.aar",
-      "sha256": "12dd61a9843ccebb4547d3ebe2f6d030ca8f6988d22f8fad19c0af93b4a97e95"
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+      "file": "lifecycle-livedata-core-2.11.0.aar",
+      "sha256": "39b26ef1e081fc88d7054ff1a63d0a5d71876373c33a711ab789c8228d025ad1"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0",
-      "file": "lifecycle-livedata-core-ktx-2.10.0.aar",
-      "sha256": "5f18429749a183e19178d8665ae42bf7b6310b50358ae9e0e0cc452afd6e0bc3"
+      "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0",
+      "file": "lifecycle-livedata-core-ktx-2.11.0.aar",
+      "sha256": "408fac99b61a7ca9d0620f4f24891f85c14ee007cfd027abc3df759a31b0086a"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-process:2.10.0",
-      "file": "lifecycle-process-2.10.0.aar",
-      "sha256": "10bb5bb12773dca11d8343c014cfd17dfb40967d6ece37e8f15d04d8ceb0775c"
+      "coordinate": "androidx.lifecycle:lifecycle-process:2.11.0",
+      "file": "lifecycle-process-2.11.0.aar",
+      "sha256": "9743f0c7baf27d34497b7e9a1cd497d8260251b03124507963abfaad66c3f552"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.10.0",
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
       "file": "lifecycle-runtime.aar",
-      "sha256": "2193a1573d623f37b20c7d27d1a8f903a72f651cc6f32e5794f85dda744fee75"
+      "sha256": "8711865f8d3603bc05decc03bb42aab2faa8d8bc55b3b12a0a8e516b562b60ca"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0",
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0",
       "file": "lifecycle-runtime-compose.aar",
-      "sha256": "46e996d526829596f6db4626169a967f056fde7103507ff596bcd177b73c3675"
+      "sha256": "7b31489e6e162143c481f14e1ae5a4dc089f8ec58e65976a0502b910c641987f"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0",
+      "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0",
       "file": "lifecycle-runtime-ktx.aar",
-      "sha256": "871883703339f87284d232cb436e317c6f4af5612d92b43f27c6b13b92109fa7"
+      "sha256": "1fead96607f8b4ebd2bc5840c6fcf08b09fc47ceb1665e4b381dce80b19f32a0"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.10.0",
-      "file": "lifecycle-viewmodel-2.10.0.aar",
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
+      "file": "lifecycle-viewmodel-2.11.0.aar",
       "sha256": "4b809cf9eb7323d200504e95921feb777ff080215cadb8237742d5ed0ba5b792"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0",
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.11.0",
       "file": "lifecycle-viewmodel.aar",
-      "sha256": "9303287030027ca0b8cf98a748ddeb121ec1bfa1312c0069428e4765bbabce78"
+      "sha256": "509aa5c0711e61a1571024b4f8431dc9aa20960d23cbadb01f21a33fd864352a"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0",
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0",
       "file": "lifecycle-viewmodel-compose.aar",
-      "sha256": "225904e54ad5154768630471e108b98e143c261df0c08380ff43ea7e832dad7e"
+      "sha256": "2bafd402807bd4af05c06cf58c48cbdad09521e2145273faae90908b7712f689"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0",
-      "file": "lifecycle-viewmodel-ktx-2.10.0.aar",
-      "sha256": "54295ac86b67886dc0613e38f621c531995d0662005fc763e340e19a90994f84"
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0",
+      "file": "lifecycle-viewmodel-ktx-2.11.0.aar",
+      "sha256": "230af6c866076d320d92c22c7c44bb52afca97f6892ddf987e2906ef2919998f"
     },
     {
-      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0",
+      "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0",
       "file": "lifecycle-viewmodel-savedstate.aar",
-      "sha256": "19404239fa584322c2f81e9659e162bc011b746d29dc950a11d260624d83225e"
+      "sha256": "1761707c1ddee002bd97e1a0889a5016f7cd6bd8e0b6b069bcba8b2523d63723"
     },
     {
       "coordinate": "androidx.loader:loader:1.0.0",
@@ -516,29 +516,29 @@
       "sha256": "e71c328ceef5c4a7d76f2d86df1b65d65fe2acf868b1a4efd84a3f34336186d8"
     },
     {
-      "coordinate": "androidx.navigation:navigation-common-android:2.9.8",
-      "file": "navigation-common-release.aar",
-      "sha256": "d43832772012afa0d5c71d03153aef764f1c5f683fe7605f0db77cada8515102"
+      "coordinate": "androidx.navigation:navigation-common-android:2.10.2",
+      "file": "navigation-common.aar",
+      "sha256": "b231c0345d98d62de551ea5ffd94a955910ac2bb3cc61ae94fca4219e7c323f2"
     },
     {
-      "coordinate": "androidx.navigation:navigation-compose-android:2.9.8",
-      "file": "navigation-compose-release.aar",
-      "sha256": "53dccc442276cde3898751f53fcc869f335340fd677fb1ca5c6c0abc0575d180"
+      "coordinate": "androidx.navigation:navigation-compose-android:2.10.2",
+      "file": "navigation-compose.aar",
+      "sha256": "659fd5bb30acf15f52c5a21475cf85618af603aca78660110e514b2df7df3110"
     },
     {
-      "coordinate": "androidx.navigation:navigation-runtime-android:2.9.8",
-      "file": "navigation-runtime-release.aar",
-      "sha256": "7d741a3b0a299a8c8990712009c63bfca8d52d060afe8f5ad9c200619f113237"
+      "coordinate": "androidx.navigation:navigation-runtime-android:2.10.2",
+      "file": "navigation-runtime.aar",
+      "sha256": "91a240425d3ea6702e5d8eabef52d23155e5856f6528ea33f06a5f60e3ef4b4f"
     },
     {
-      "coordinate": "androidx.navigationevent:navigationevent-android:1.0.0",
+      "coordinate": "androidx.navigationevent:navigationevent-android:1.1.2",
       "file": "navigationevent.aar",
-      "sha256": "cda4bb83d1c892a208732e99c2d59e4f247ab5c23a1d2524fc004db2e4e9a780"
+      "sha256": "40a357103ab703762bf434f424a8486be18652b4aa25110f0d635a4cef5dcd63"
     },
     {
-      "coordinate": "androidx.navigationevent:navigationevent-compose-android:1.0.0",
+      "coordinate": "androidx.navigationevent:navigationevent-compose-android:1.1.2",
       "file": "navigationevent-compose.aar",
-      "sha256": "5cee018dbe130b538d2c43cc6f383a109a98f19ba9c8d7a6dda8ca90a2034671"
+      "sha256": "ac9773dc9076d3b035ccf5494316d78a5f9abc18a8fa73fb211f92957286e1aa"
     },
     {
       "coordinate": "androidx.print:print:1.0.0",
@@ -556,19 +556,19 @@
       "sha256": "8cff870ec6fb31db48a52f4a792335b4bf8de07e03bd37823181526433ccd5cb"
     },
     {
-      "coordinate": "androidx.savedstate:savedstate-android:1.4.0",
+      "coordinate": "androidx.savedstate:savedstate-android:1.5.0",
       "file": "savedstate.aar",
-      "sha256": "1656ce62cd233d488bdbbd42e533b80b22435b7a690acae6dbe7302392512c14"
+      "sha256": "c191b2b0d3ed2f765743e634f213c0e8150825547810789fc13487332bfc9cd3"
     },
     {
-      "coordinate": "androidx.savedstate:savedstate-compose-android:1.4.0",
+      "coordinate": "androidx.savedstate:savedstate-compose-android:1.5.0",
       "file": "savedstate-compose.aar",
-      "sha256": "0f0ae3032d6c6eea834ee22179c8976160d09d841d30e47f53f56b1b3438774b"
+      "sha256": "01682c0de6796d31f9c7863bb18e65443e512e4dc95a13cc8c3d0d4931c2c10b"
     },
     {
-      "coordinate": "androidx.savedstate:savedstate-ktx:1.4.0",
-      "file": "savedstate-ktx-1.4.0.aar",
-      "sha256": "23593939446bc5a154a1e35fddd87b82f19e2adf072207f115bf29a8b431c1d3"
+      "coordinate": "androidx.savedstate:savedstate-ktx:1.5.0",
+      "file": "savedstate-ktx-1.5.0.aar",
+      "sha256": "1de99f31e90d55828e1f00f856274410e6e3e997605a40d478e7065c38b3252e"
     },
     {
       "coordinate": "androidx.startup:startup-runtime:1.1.1",
@@ -827,8 +827,16 @@
           "source": "activity-1.13.0.aar!/META-INF/androidx/activity/activity/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.annotation:annotation-jvm:1.9.1",
-          "source": "annotation-jvm-1.9.1.jar!/META-INF/androidx/annotation/annotation/LICENSE.txt"
+          "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
+          "source": "annotation-jvm-1.10.0.jar!/META-INF/androidx/annotation/annotation/LICENSE.txt"
+        },
+        {
+          "coordinate": "androidx.appcompat:appcompat-resources:1.8.0",
+          "source": "appcompat-resources-1.8.0.aar!/META-INF/androidx/appcompat/appcompat-resources/LICENSE.txt"
+        },
+        {
+          "coordinate": "androidx.appcompat:appcompat:1.8.0",
+          "source": "appcompat-1.8.0.aar!/META-INF/androidx/appcompat/appcompat/LICENSE.txt"
         },
         {
           "coordinate": "androidx.collection:collection-jvm:1.5.0",
@@ -839,32 +847,32 @@
           "source": "collection-ktx-1.5.0.jar!/META-INF/androidx/collection/collection-ktx/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-android:1.8.2",
-          "source": "animation-release.aar!/META-INF/androidx/compose/animation/animation/LICENSE.txt"
+          "coordinate": "androidx.compose.animation:animation-android:1.10.5",
+          "source": "animation.aar!/META-INF/androidx/compose/animation/animation/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-android:1.8.2",
-          "source": "animation-release.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-lint/LICENSE.txt"
+          "coordinate": "androidx.compose.animation:animation-android:1.10.5",
+          "source": "animation.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-lint/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-core-android:1.8.2",
-          "source": "animation-core-release.aar!/META-INF/androidx/compose/animation/animation-core/LICENSE.txt"
+          "coordinate": "androidx.compose.animation:animation-core-android:1.10.5",
+          "source": "animation-core.aar!/META-INF/androidx/compose/animation/animation-core/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-core-android:1.8.2",
-          "source": "animation-core-release.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-core-lint/LICENSE.txt"
+          "coordinate": "androidx.compose.animation:animation-core-android:1.10.5",
+          "source": "animation-core.aar!/lint.jar!/META-INF/androidx/compose/animation/animation-core-lint/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation-android:1.8.2",
-          "source": "foundation-release.aar!/META-INF/androidx/compose/foundation/foundation/LICENSE.txt"
+          "coordinate": "androidx.compose.foundation:foundation-android:1.10.5",
+          "source": "foundation.aar!/META-INF/androidx/compose/foundation/foundation/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation-android:1.8.2",
-          "source": "foundation-release.aar!/lint.jar!/META-INF/androidx/compose/foundation/foundation-lint/LICENSE.txt"
+          "coordinate": "androidx.compose.foundation:foundation-android:1.10.5",
+          "source": "foundation.aar!/lint.jar!/META-INF/androidx/compose/foundation/foundation-lint/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation-layout-android:1.8.2",
-          "source": "foundation-layout-release.aar!/META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt"
+          "coordinate": "androidx.compose.foundation:foundation-layout-android:1.10.5",
+          "source": "foundation-layout.aar!/META-INF/androidx/compose/foundation/foundation-layout/LICENSE.txt"
         },
         {
           "coordinate": "androidx.compose.material:material-android:1.11.4",
@@ -947,16 +955,16 @@
           "source": "ui-util.aar!/META-INF/androidx/compose/ui/ui-util/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.core:core-ktx:1.18.0",
-          "source": "core-ktx-1.18.0.aar!/META-INF/androidx/core/core-ktx/LICENSE.txt"
+          "coordinate": "androidx.core:core-ktx:1.20.0",
+          "source": "core-ktx-1.20.0.aar!/META-INF/androidx/core/core-ktx/LICENSE.txt"
         },
         {
           "coordinate": "androidx.core:core-viewtree:1.0.0",
           "source": "core-viewtree-1.0.0.aar!/META-INF/androidx/core/core-viewtree/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.core:core:1.18.0",
-          "source": "core-1.18.0.aar!/META-INF/androidx/core/core/LICENSE.txt"
+          "coordinate": "androidx.core:core:1.20.0",
+          "source": "core-1.20.0.aar!/META-INF/androidx/core/core/LICENSE.txt"
         },
         {
           "coordinate": "androidx.datastore:datastore-android:1.2.1",
@@ -983,75 +991,75 @@
           "source": "datastore-preferences-proto-1.2.1.jar!/META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.10.0",
-          "source": "lifecycle-common-jvm-2.10.0.jar!/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
+          "source": "lifecycle-common-jvm-2.11.0.jar!/META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0",
-          "source": "lifecycle-livedata-core-ktx-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0",
+          "source": "lifecycle-livedata-core-ktx-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core-ktx/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.10.0",
-          "source": "lifecycle-livedata-core-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
+          "source": "lifecycle-livedata-core-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata-core/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-livedata:2.10.0",
-          "source": "lifecycle-livedata-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-livedata:2.11.0",
+          "source": "lifecycle-livedata-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-livedata/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-process:2.10.0",
-          "source": "lifecycle-process-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-process:2.11.0",
+          "source": "lifecycle-process-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-process/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
           "source": "lifecycle-runtime.aar!/META-INF/androidx/lifecycle/lifecycle-runtime/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0",
           "source": "lifecycle-runtime-compose.aar!/META-INF/androidx/lifecycle/lifecycle-runtime-compose/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0",
           "source": "lifecycle-runtime-ktx.aar!/META-INF/androidx/lifecycle/lifecycle-runtime-ktx/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.11.0",
           "source": "lifecycle-viewmodel.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0",
           "source": "lifecycle-viewmodel-compose.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-compose/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0",
-          "source": "lifecycle-viewmodel-ktx-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0",
+          "source": "lifecycle-viewmodel-ktx-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-ktx/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0",
           "source": "lifecycle-viewmodel-savedstate.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel-savedstate/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.10.0",
-          "source": "lifecycle-viewmodel-2.10.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt"
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
+          "source": "lifecycle-viewmodel-2.11.0.aar!/META-INF/androidx/lifecycle/lifecycle-viewmodel/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-common-android:2.9.8",
-          "source": "navigation-common-release.aar!/META-INF/androidx/navigation/navigation-common/LICENSE.txt"
+          "coordinate": "androidx.navigation:navigation-common-android:2.10.2",
+          "source": "navigation-common.aar!/META-INF/androidx/navigation/navigation-common/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-compose-android:2.9.8",
-          "source": "navigation-compose-release.aar!/META-INF/androidx/navigation/navigation-compose/LICENSE.txt"
+          "coordinate": "androidx.navigation:navigation-compose-android:2.10.2",
+          "source": "navigation-compose.aar!/META-INF/androidx/navigation/navigation-compose/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-runtime-android:2.9.8",
-          "source": "navigation-runtime-release.aar!/META-INF/androidx/navigation/navigation-runtime/LICENSE.txt"
+          "coordinate": "androidx.navigation:navigation-runtime-android:2.10.2",
+          "source": "navigation-runtime.aar!/META-INF/androidx/navigation/navigation-runtime/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.navigationevent:navigationevent-android:1.0.0",
+          "coordinate": "androidx.navigationevent:navigationevent-android:1.1.2",
           "source": "navigationevent.aar!/META-INF/androidx/navigationevent/navigationevent/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.navigationevent:navigationevent-compose-android:1.0.0",
+          "coordinate": "androidx.navigationevent:navigationevent-compose-android:1.1.2",
           "source": "navigationevent-compose.aar!/META-INF/androidx/navigationevent/navigationevent-compose/LICENSE.txt"
         },
         {
@@ -1059,16 +1067,16 @@
           "source": "profileinstaller-1.4.0.aar!/META-INF/androidx/profileinstaller/profileinstaller/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-android:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate-android:1.5.0",
           "source": "savedstate.aar!/META-INF/androidx/savedstate/savedstate/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-compose-android:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate-compose-android:1.5.0",
           "source": "savedstate-compose.aar!/META-INF/androidx/savedstate/savedstate-compose/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-ktx:1.4.0",
-          "source": "savedstate-ktx-1.4.0.aar!/META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt"
+          "coordinate": "androidx.savedstate:savedstate-ktx:1.5.0",
+          "source": "savedstate-ktx-1.5.0.aar!/META-INF/androidx/savedstate/savedstate-ktx/LICENSE.txt"
         },
         {
           "coordinate": "androidx.transition:transition:1.6.0",
@@ -1261,19 +1269,19 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.annotation:annotation-jvm:1.9.1",
+          "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.annotation:annotation:1.9.1",
+          "coordinate": "androidx.annotation:annotation:1.10.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.appcompat:appcompat-resources:1.7.1",
+          "coordinate": "androidx.appcompat:appcompat-resources:1.8.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.appcompat:appcompat:1.7.1",
+          "coordinate": "androidx.appcompat:appcompat:1.8.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1301,35 +1309,35 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-android:1.8.2",
+          "coordinate": "androidx.compose.animation:animation-android:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-core-android:1.8.2",
+          "coordinate": "androidx.compose.animation:animation-core-android:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation-core:1.8.2",
+          "coordinate": "androidx.compose.animation:animation-core:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.animation:animation:1.8.2",
+          "coordinate": "androidx.compose.animation:animation:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation-android:1.8.2",
+          "coordinate": "androidx.compose.foundation:foundation-android:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation-layout-android:1.8.2",
+          "coordinate": "androidx.compose.foundation:foundation-layout-android:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation-layout:1.8.2",
+          "coordinate": "androidx.compose.foundation:foundation-layout:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.compose.foundation:foundation:1.8.2",
+          "coordinate": "androidx.compose.foundation:foundation:1.10.5",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1449,7 +1457,7 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.core:core-ktx:1.18.0",
+          "coordinate": "androidx.core:core-ktx:1.20.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1457,7 +1465,7 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.core:core:1.18.0",
+          "coordinate": "androidx.core:core:1.20.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1557,79 +1565,79 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-common:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-common:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-livedata-core-ktx:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-livedata-core:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-livedata:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-livedata:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-process:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-process:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-android:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-compose-android:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-compose:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx-android:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime-ktx:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-runtime:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-runtime:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-android:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose-android:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-ktx:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel-savedstate:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.10.0",
+          "coordinate": "androidx.lifecycle:lifecycle-viewmodel:2.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1641,43 +1649,43 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-common-android:2.9.8",
+          "coordinate": "androidx.navigation:navigation-common-android:2.10.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-common:2.9.8",
+          "coordinate": "androidx.navigation:navigation-common:2.10.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-compose-android:2.9.8",
+          "coordinate": "androidx.navigation:navigation-compose-android:2.10.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-compose:2.9.8",
+          "coordinate": "androidx.navigation:navigation-compose:2.10.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-runtime-android:2.9.8",
+          "coordinate": "androidx.navigation:navigation-runtime-android:2.10.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigation:navigation-runtime:2.9.8",
+          "coordinate": "androidx.navigation:navigation-runtime:2.10.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigationevent:navigationevent-android:1.0.0",
+          "coordinate": "androidx.navigationevent:navigationevent-android:1.1.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigationevent:navigationevent-compose-android:1.0.0",
+          "coordinate": "androidx.navigationevent:navigationevent-compose-android:1.1.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigationevent:navigationevent-compose:1.0.0",
+          "coordinate": "androidx.navigationevent:navigationevent-compose:1.1.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.navigationevent:navigationevent:1.0.0",
+          "coordinate": "androidx.navigationevent:navigationevent:1.1.2",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1693,23 +1701,23 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-android:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate-android:1.5.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-compose-android:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate-compose-android:1.5.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-compose:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate-compose:1.5.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate-ktx:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate-ktx:1.5.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.savedstate:savedstate:1.4.0",
+          "coordinate": "androidx.savedstate:savedstate:1.5.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {

@@ -4,8 +4,8 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 
 ## SDK Configuration
 
-- **Gradle Wrapper**: 8.14.5 - Build automation tool version
-- **Compile SDK**: 36 - Target SDK version for compilation
+- **Gradle Wrapper**: 9.9.4 - Build automation tool version
+- **Compile SDK**: 37 - Target SDK version for compilation
 - **Min SDK**: 26 - Minimum Android API level supported (Android 8.0)
 - **Target SDK**: 36 - Target Android API level (Android 16)
 - **Java Version**: 17 - Java language version used for compilation
@@ -13,13 +13,13 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 ## Build Plugins
 
 ### Core Android Plugins
-- **Android Gradle Plugin** (8.13.2) - Essential plugin for Android app development, handles Android-specific build tasks
-- **Kotlin Android Plugin** (2.3.21) - Enables Kotlin language support in Android projects
+- **Android Gradle Plugin** (9.5.3) - Essential plugin for Android app development, handles Android-specific build tasks
+- **Kotlin Gradle Plugin** (2.3.21) - Sets the version of Kotlin that the Android Gradle Plugin compiles with
 - **Kotlin Compose Plugin** (2.3.21) - Provides Kotlin compiler support for Jetpack Compose
 
 ### Code Quality & Analysis
 - **ktlint** (14.2.0) - Kotlin linter and formatter for consistent code style
-- **Kover** (0.9.9) - Code coverage tool for Kotlin projects
+- **Kover** (0.9.11) - Code coverage tool for Kotlin projects
 
 ### License Management
 - **Cash App Licensee Gradle plugin** (1.14.1) - Validates dependency licenses and bundles a reproducible build-time `artifacts.json` report; no Licensee runtime library is shipped
@@ -27,8 +27,8 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 ## Core Libraries
 
 ### Android Core
-- **AndroidX Core KTX** (1.18.0) - Kotlin extensions for Android core APIs, providing more concise and idiomatic code
-- **AppCompat** (1.7.1) - Backward compatibility library and theme support used by the application
+- **AndroidX Core KTX** (1.20.0) - Kotlin extensions for Android core APIs, providing more concise and idiomatic code
+- **AppCompat** (1.8.0) - Backward compatibility library and theme support used by the application
 
 ### Jetpack Compose UI Framework
 - **Compose UI** (1.11.4) - Core Jetpack Compose library for building native Android UI
@@ -42,7 +42,7 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 - **Activity Compose** (1.13.0) - Integration between Activities and Jetpack Compose
 
 ### Navigation
-- **Navigation Compose** (2.9.8) - Navigation component for Jetpack Compose, handles in-app navigation
+- **Navigation Compose** (2.10.2) - Navigation component for Jetpack Compose, handles in-app navigation
 
 ### Dependency Injection
 - **Koin Android** (4.2.2) - Lightweight dependency injection framework for Android
@@ -55,7 +55,7 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 - **Logcat** (0.4) - Structured logging library for Android
 
 ### Distribution-specific libraries
-- **Play only: Google Mobile Ads SDK** (25.4.0) - AdMob banner ads; isolated to `playImplementation`
+- **Play only: Google Mobile Ads SDK** (25.6.0) - AdMob banner ads; isolated to `playImplementation`
 - **Play only: User Messaging Platform** (4.0.0) - Official consent and privacy-options flow; isolated to `playImplementation`
 - **FOSS only: none** - No Google Play Services, AdMob, UMP, or automatic network runtime dependency; the final APK is checked by `scripts/verify-foss-apk.sh`
 - **Kotlinx Serialization JSON** (1.9.0) - Parses the offline Licensee catalog in the common license screen
@@ -70,12 +70,12 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 ### Android Testing
 - **AndroidX Test JUnit** (1.3.0) - JUnit integration for Android instrumented tests
 - **AndroidX Test Runner** (1.7.0) - Test runner for Android instrumented tests
-- **AndroidX Test UI Automator** (2.4.0) - UI testing framework for cross-app interactions
+- **AndroidX Test UI Automator** (2.4.1) - UI testing framework for cross-app interactions
 
 ### Mocking
-- **MockK** (1.14.11) - Mocking library for Kotlin unit tests
-- **MockK Android** (1.14.11) - Android-specific MockK extensions
-- **MockK Agent** (1.14.11) - JVM agent for MockK advanced features
+- **MockK** (1.14.13) - Mocking library for Kotlin unit tests
+- **MockK Android** (1.14.13) - Android-specific MockK extensions
+- **MockK Agent** (1.14.13) - JVM agent for MockK advanced features
 
 ## Purpose in Aplin
 
@@ -93,6 +93,11 @@ Aplin is an Android application manager that helps users view and manage install
 This dependency structure supports a modern Android app with Material Design UI, proper testing coverage, and compliance with Play Store requirements.
 
 ## Historical Migration Notes
+
+### Android Gradle Plugin 9.4.1, Gradle 9.8.1 and compile SDK 37 Update
+- Newer AndroidX Core, Compose and Navigation need compile SDK 37 and Android Gradle Plugin 9.1 or later
+- The Android Gradle Plugin now compiles Kotlin by itself, so the Kotlin Android plugin is gone
+- The libraries in the app and the target SDK (36) did not change
 
 ### Gradle 8.14.5 Update
 - Updated the Gradle Wrapper from 8.14.2 to 8.14.5 as a patch update for bug fixes
