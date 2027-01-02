@@ -1,1 +1,2 @@
 * Fixed the text in the search field, which was hard to read in the light theme.
+* Fixed the loading indicator, which disappeared too early when you changed the sort order during a reload.
