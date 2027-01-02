@@ -5,6 +5,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Leaves time for others to notice a bad or hijacked release.
+    cooldown:
+      default-days: 7
     groups:
       actions:
         patterns: ["*"]
@@ -14,6 +17,9 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # Leaves time for others to notice a bad or hijacked release.
+    cooldown:
+      default-days: 7
     groups:
       libraries:
         patterns: ["*"]

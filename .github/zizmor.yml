@@ -1,0 +1,7 @@
+rules:
+  # The comment behind a pinned commit has to name the version it belongs to. android-acceptance has no
+  # versions, only main, so every change there would fail these files.
+  ref-version-mismatch:
+    ignore:
+      - acceptance.yml
+      - acceptance-oldest.yml

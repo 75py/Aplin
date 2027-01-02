@@ -1,0 +1,17 @@
+# Exceptions for the Guardrails check. Each one ends, so that somebody looks at it again. Before you extend it, build
+# :app:assemblePlayRelease and look for the affected classes in app/build/outputs/mapping/playRelease/usage.txt.
+
+[[IgnoredVulns]]
+id = "GHSA-xxph-c9ww-hj94" # Guava: CompactHashMap, CompactHashSet, MapMakerInternalMap
+effectiveUntil = 2027-07-01
+reason = "Comes with Google's ads library, in play only. The shrinker removes the affected classes, so the published app does not have them."
+
+[[IgnoredVulns]]
+id = "GHSA-7g45-4rm6-3mm3" # Guava: FileBackedOutputStream
+effectiveUntil = 2027-07-01
+reason = "Comes with Google's ads library, in play only. The shrinker removes the affected classes, so the published app does not have them."
+
+[[IgnoredVulns]]
+id = "GHSA-5mg8-w23w-74h3" # Guava: Files.createTempDir
+effectiveUntil = 2027-07-01
+reason = "Comes with Google's ads library, in play only. The shrinker removes the affected classes, so the published app does not have them."

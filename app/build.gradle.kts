@@ -18,7 +18,17 @@ plugins {
 
 val allowTestAds = project.providers.gradleProperty("allowTestAds").orNull == "true"
 
+// Records every library that reaches the published app, also the ones that other libraries bring in.
+// A build with a library or a version that is not in gradle.lockfile fails. README.md says how to update it.
+configurations.matching { it.name in setOf("playReleaseRuntimeClasspath", "fossReleaseRuntimeClasspath") }.configureEach {
+    resolutionStrategy.activateDependencyLocking()
+}
+
 android {
+    lint {
+        // The severity of security problems.
+        lintConfig = file("lint.xml")
+    }
     // Compose needs 37.1, not only 37.
     compileSdk {
         version =
@@ -321,6 +331,9 @@ dependencies {
 
     implementation(libs.datastorePreferences)
     implementation(libs.kotlinxSerializationJson)
+
+    // More security checks for Android lint, by Google. Nothing of it reaches the app.
+    lintChecks("com.android.security.lint:lint:1.0.4")
 }
 
 fun configurePlayAds(variant: ApplicationVariant) {
