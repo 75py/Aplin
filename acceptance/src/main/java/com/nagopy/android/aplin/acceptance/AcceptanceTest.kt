@@ -128,9 +128,11 @@ class AcceptanceTest {
             tap(By.pkg(APP).text(YOUTUBE))
             findOnAppInfo("YouTube")
             screenshot("app-info")
-            tap(By.pkg(SETTINGS).text(ignoringCase("Disable")))
-            tap(By.pkg(SETTINGS).text(ignoringCase("Disable app")))
-            find(By.pkg(SETTINGS).text(ignoringCase("Enable")))
+            changeAndWaitUntilAppsAreTold(YOUTUBE) {
+                tap(By.pkg(SETTINGS).text(ignoringCase("Disable")))
+                tap(By.pkg(SETTINGS).text(ignoringCase("Disable app")))
+                find(By.pkg(SETTINGS).text(ignoringCase("Enable")))
+            }
             device.pressBack()
             find(By.pkg(APP).text(DISABLEABLE_APPS))
             device.pressBack()
@@ -151,7 +153,7 @@ class AcceptanceTest {
             tap(By.pkg(APP).text(YOUTUBE))
             findOnAppInfo("YouTube")
             device.setOrientationLandscape()
-            disable(YOUTUBE)
+            changeAndWaitUntilAppsAreTold(YOUTUBE) { disable(YOUTUBE) }
             device.pressBack()
             find(By.pkg(APP).text(DISABLEABLE_APPS))
             device.setOrientationNatural()

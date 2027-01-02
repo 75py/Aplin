@@ -54,7 +54,7 @@ jobs:
       - name: Build the app and the test
         run: ./gradlew :app:assembleFossDebug :app:assembleFossDebugAndroidTest --console=plain
       - name: Compare
-        uses: 75py/android-acceptance/emulator@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        uses: 75py/android-acceptance/emulator@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
         with:
           run: |
             scripts/wait-for-first-start.sh

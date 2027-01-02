@@ -30,7 +30,7 @@ jobs:
         with:
           persist-credentials: false
       - id: breaks
-        uses: 75py/android-acceptance/breaks@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        uses: 75py/android-acceptance/breaks@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
         with:
           list: ${{ inputs.breaks || 'needed' }}
 
@@ -70,7 +70,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the acceptance tests
-        uses: 75py/android-acceptance@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        uses: 75py/android-acceptance@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
         with:
           break: ${{ matrix.id }}
           build: |
@@ -117,7 +117,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the update tests
-        uses: 75py/android-acceptance@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        uses: 75py/android-acceptance@439dbbfddea6411f579f6b6d2b90cc973b75b1ad # main
         with:
           break: ${{ matrix.id }}
           module: update
