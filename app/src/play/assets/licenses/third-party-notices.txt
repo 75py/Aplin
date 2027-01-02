@@ -158,12 +158,11 @@ com.google.android.gms:play-services-measurement-sdk-api:20.1.2
 com.google.android.gms:play-services-tasks:18.2.0
 com.google.android.play:hsdp:2.2.0
 com.google.android.ump:user-messaging-platform:4.0.0
-com.google.code.findbugs:jsr305:3.0.2
-com.google.errorprone:error_prone_annotations:2.11.0
-com.google.guava:failureaccess:1.0.1
-com.google.guava:guava:31.1-android
+com.google.errorprone:error_prone_annotations:2.52.0
+com.google.guava:failureaccess:1.0.3
+com.google.guava:guava:33.8.0-android
 com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava
-com.google.j2objc:j2objc-annotations:1.3
+com.google.j2objc:j2objc-annotations:3.1
 com.squareup.logcat:logcat:0.4
 com.squareup.logcat:logcat-android:0.4
 com.squareup.okio:okio:3.9.1
@@ -173,7 +172,6 @@ io.insert-koin:koin-core:4.2.2
 io.insert-koin:koin-core-jvm:4.2.2
 io.insert-koin:koin-core-viewmodel:4.2.2
 io.insert-koin:koin-core-viewmodel-android:4.2.2
-org.checkerframework:checker-qual:3.12.0
 org.jetbrains:annotations:23.0.0
 org.jetbrains.androidx.lifecycle:lifecycle-viewmodel:2.9.6
 org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.6
@@ -190,7 +188,7 @@ org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0
 org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0
 org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0
 org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0
-org.jspecify:jspecify:1.0.0
+org.jspecify:jspecify:1.0.1
 
 ========================================================================
 
@@ -45556,13 +45554,14 @@ co.touchlab:stately-concurrent-collections-jvm:2.1.0 — https://www.apache.org/
 co.touchlab:stately-concurrent-collections:2.1.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 co.touchlab:stately-strict-jvm:2.1.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 co.touchlab:stately-strict:2.1.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-com.google.code.findbugs:jsr305:3.0.2 — https://www.apache.org/licenses/LICENSE-2.0.txt
-com.google.errorprone:error_prone_annotations:2.11.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-com.google.guava:failureaccess:1.0.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
-com.google.guava:guava:31.1-android — https://raw.githubusercontent.com/google/guava/v31.1/COPYING
-com.google.guava:guava:31.1-android — https://www.apache.org/licenses/LICENSE-2.0.txt
+com.google.errorprone:error_prone_annotations:2.52.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+com.google.guava:failureaccess:1.0.3 — failureaccess-1.0.3.jar!/META-INF/LICENSE
+com.google.guava:failureaccess:1.0.3 — https://www.apache.org/licenses/LICENSE-2.0.txt
+com.google.guava:guava:33.8.0-android — guava-33.8.0-android.jar!/META-INF/LICENSE
+com.google.guava:guava:33.8.0-android — https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar!/META-INF/LICENSE
+com.google.guava:guava:33.8.0-android — https://www.apache.org/licenses/LICENSE-2.0.txt
 com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava — https://www.apache.org/licenses/LICENSE-2.0.txt
-com.google.j2objc:j2objc-annotations:1.3 — https://www.apache.org/licenses/LICENSE-2.0.txt
+com.google.j2objc:j2objc-annotations:3.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
 com.squareup.logcat:logcat-android:0.4 — https://www.apache.org/licenses/LICENSE-2.0.txt
 com.squareup.logcat:logcat:0.4 — https://www.apache.org/licenses/LICENSE-2.0.txt
 com.squareup.okio:okio-jvm:3.9.1 — https://raw.githubusercontent.com/square/okio/3.9.1/LICENSE.txt
@@ -45599,7 +45598,7 @@ org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0 — https://www.apache.or
 org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
 org.jetbrains:annotations:23.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
-org.jspecify:jspecify:1.0.0 — https://www.apache.org/licenses/LICENSE-2.0.txt
+org.jspecify:jspecify:1.0.1 — https://www.apache.org/licenses/LICENSE-2.0.txt
 
 
                                  Apache License
@@ -70166,36 +70165,6 @@ Creative Commons Notice
     this trademark restriction does not form part of this License.
 
     Creative Commons may be contacted at https://creativecommons.org/.
-
-
-========================================================================
-
-Document SHA-256: e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5
-org.checkerframework:checker-qual:3.12.0 — checker-qual-3.12.0.jar!/META-INF/LICENSE.txt
-org.checkerframework:checker-qual:3.12.0 — https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.12.0/checker-qual-3.12.0.jar!/META-INF/LICENSE.txt
-
-Checker Framework qualifiers
-Copyright 2004-present by the Checker Framework developers
-
-MIT License:
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
 
 
 ========================================================================
