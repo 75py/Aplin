@@ -1,0 +1,137 @@
+# Breaks the app on purpose and looks whether the tests notice. Green means that they did, but read in the logs (the
+# BREAK-RESULT lines) why each test failed. Start it by hand on a branch that changes the tests or a breaks.json:
+# acceptance.yml fails there until the breaks that this needs were tried.
+name: Break check
+
+on:
+  workflow_dispatch:
+    inputs:
+      breaks:
+        description: '"needed" for what the branch changes, "all", or ids with commas between them'
+        default: needed
+  push:
+    branches: [claude/project-thread-16tu48]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: break-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    outputs:
+      acceptance: ${{ steps.breaks.outputs.acceptance }}
+      update: ${{ steps.breaks.outputs.update }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: breaks
+        uses: 75py/android-acceptance/breaks@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        with:
+          list: ${{ inputs.breaks || 'needed' }}
+
+  acceptance:
+    needs: list
+    if: needs.list.outputs.acceptance != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        id: ${{ fromJSON(needs.list.outputs.acceptance) }}
+    # The check in acceptance.yml looks for this name.
+    name: acceptance/${{ matrix.id }}
+    env:
+      FLAVOR: ${{ matrix.id == 'foss-network' && 'foss' || 'play' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      # Maven Central often refuses the build machines (429). Google's official copy has the same files.
+      - name: Get libraries from Google's copy of Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-copy.gradle <<'EOF'
+          def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories { google(); maven { url = copy }; gradlePluginPortal() }
+            settings.dependencyResolutionManagement.repositories { google(); maven { url = copy } }
+          }
+          allprojects { buildscript.repositories { google(); maven { url = copy } } }
+          EOF
+      - name: Run the acceptance tests
+        uses: 75py/android-acceptance@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        with:
+          break: ${{ matrix.id }}
+          build: |
+            name=${FLAVOR^}Acceptance
+            ./gradlew ":app:assemble$name" ":acceptance:assemble$name" --console=plain
+          test: |
+            scripts/wait-for-first-start.sh
+            ./gradlew ":acceptance:connected${FLAVOR^}AcceptanceAndroidTest" --console=plain
+          # On a slow machine a tap can take long enough to count as a long press.
+          long-press-timeout: '5000'
+          flavor: ${{ env.FLAVOR }}
+
+  update:
+    needs: list
+    if: needs.list.outputs.update != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        id: ${{ fromJSON(needs.list.outputs.update) }}
+    # The check in acceptance.yml looks for this name.
+    name: update/${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      # Maven Central often refuses the build machines (429). Google's official copy has the same files.
+      - name: Get libraries from Google's copy of Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-copy.gradle <<'EOF'
+          def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories { google(); maven { url = copy }; gradlePluginPortal() }
+            settings.dependencyResolutionManagement.repositories { google(); maven { url = copy } }
+          }
+          allprojects { buildscript.repositories { google(); maven { url = copy } } }
+          EOF
+      - name: Run the update tests
+        uses: 75py/android-acceptance@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
+        with:
+          break: ${{ matrix.id }}
+          module: update
+          name: acceptance-results-update
+          # The version on Google Play now. Raise it in the first pull request after a release.
+          update-from: '5.6.2'
+          update-build: ./gradlew :app:assemblePlayAcceptance --console=plain
+          update-apk: app/build/outputs/apk/play/acceptance/app-play-acceptance.apk
+          build: ./gradlew :app:assemblePlayAcceptance :update:assemblePlayAcceptance --console=plain
+          apk: app/build/outputs/apk/play/acceptance/app-play-acceptance.apk
+          # The Google Play version shows ads, so it may use the network.
+          forbidden-permissions: ''
+          test: |
+            scripts/wait-for-first-start.sh
+            ./gradlew :update:connectedPlayAcceptanceAndroidTest --console=plain
+          # On a slow machine a tap can take long enough to count as a long press.
+          long-press-timeout: '5000'

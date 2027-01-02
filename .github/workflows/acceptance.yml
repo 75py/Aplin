@@ -30,7 +30,7 @@ jobs:
       docs_only: ${{ steps.files.outputs.docs-only }}
     steps:
       - id: files
-        uses: 75py/android-acceptance/docs-only@4618cdf2ade71761b01786a123dccfcd76d9153a # main
+        uses: 75py/android-acceptance/docs-only@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
 
   test:
     needs: changes
@@ -43,11 +43,16 @@ jobs:
     env:
       FLAVOR: ${{ matrix.flavor }}
     runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      contents: read
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Check that the tests were tried on a broken app when they changed
+        uses: 75py/android-acceptance/breaks@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
@@ -66,7 +71,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the acceptance tests
-        uses: 75py/android-acceptance@4618cdf2ade71761b01786a123dccfcd76d9153a # main
+        uses: 75py/android-acceptance@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
         with:
           build: |
             name=${FLAVOR^}Acceptance
@@ -104,7 +109,7 @@ jobs:
     concurrency:
       group: acceptance-results
     steps:
-      - uses: 75py/android-acceptance/publish@4618cdf2ade71761b01786a123dccfcd76d9153a # main
+      - uses: 75py/android-acceptance/publish@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
         with:
           # Only a success on main replaces the screenshots that the next runs compare theirs with.
           result: ${{ needs.test.result }}

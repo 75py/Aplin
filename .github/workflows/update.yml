@@ -27,7 +27,7 @@ jobs:
       docs_only: ${{ steps.files.outputs.docs-only }}
     steps:
       - id: files
-        uses: 75py/android-acceptance/docs-only@f621ca46c089534f7bb0ee3481c0a38de3a6968e # main
+        uses: 75py/android-acceptance/docs-only@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
 
   update:
     needs: changes
@@ -57,7 +57,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the update tests
-        uses: 75py/android-acceptance@f621ca46c089534f7bb0ee3481c0a38de3a6968e # main
+        uses: 75py/android-acceptance@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
         with:
           module: update
           name: acceptance-results-update
@@ -87,6 +87,6 @@ jobs:
     concurrency:
       group: acceptance-results-update
     steps:
-      - uses: 75py/android-acceptance/publish@f621ca46c089534f7bb0ee3481c0a38de3a6968e # main
+      - uses: 75py/android-acceptance/publish@267b3992786b7d0c1f32f0fa74dc32186246fa7d # main
         with:
           name: acceptance-results-update

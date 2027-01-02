@@ -24,7 +24,6 @@ import org.junit.runner.RunWith
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.regex.Pattern
 
 /** One test per thing a person can do with the app. Every step leaves a screenshot. */
 @RunWith(AndroidJUnit4::class)
@@ -96,8 +95,13 @@ class AcceptanceTest {
             assertTrue("No app is inside a module", inModules.isNotEmpty())
             val (listedInModules, others) = inModules.partition { it in listed }
             assertTrue("Every app inside a module is listed", others.isNotEmpty())
-            // Some of them are already disabled, and Android offers to enable them.
-            assertEquals("Inside a module", emptyList<String>(), listedInModules.filterNot { hasButton(it, "Disable|Enable") })
+            // Some of them are already disabled. Only for these, Android offers to enable them.
+            val disabled = packages("-d")
+            assertEquals(
+                "Inside a module",
+                emptyList<String>(),
+                listedInModules.filterNot { hasButton(it, if (it in disabled) "Enable" else "Disable") },
+            )
         }
 
     private fun AplinDevice.canBeDisabled(name: String): Boolean = hasButton(name, "Disable")
@@ -109,7 +113,7 @@ class AcceptanceTest {
     ): Boolean {
         shell("am start -W -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:$name -f 0x10008000")
         findOnAppInfo("Force stop")
-        return device.findObject(By.pkg(SETTINGS).text(Pattern.compile(text)))?.let { it.isEnabled && it.parent.isEnabled } ?: false
+        return device.findObject(By.pkg(SETTINGS).text(text))?.let { it.isEnabled && it.parent.isEnabled } ?: false
     }
 
     @OldestAndroid
@@ -215,16 +219,17 @@ class AcceptanceTest {
         with(aplin) {
             openApp()
             val all = countOnHome(ALL_APPS)
-            search("youtube") // Upper and lower case do not matter, as in most searches.
+            // Upper and lower case do not matter, as in most searches. These words are in the name only, not in com.android.vending.
+            search("play store")
             screenshot("by-name")
             assertEquals(USER_APPS, 0, countOnHome(USER_APPS))
             openList(ALL_APPS)
-            find(By.pkg(APP).text(YOUTUBE))
+            find(By.pkg(APP).text("Google Play Store"))
             screenshot("list")
 
             search("com.google.android.Apps.Maps")
             find(By.pkg(APP).text("Maps"))
-            assertGone("YouTube is still listed", By.pkg(APP).text(YOUTUBE))
+            assertGone("The Play Store is still listed", By.pkg(APP).text("Google Play Store"))
             screenshot("by-package")
             search("no such app")
             assertGone("Maps is still listed", By.pkg(APP).text("Maps"))

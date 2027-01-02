@@ -380,8 +380,17 @@ class AplinDevice : TestWatcher() {
         action(find(selector))
     }
 
-    /** Android's own app info page. In a rare run it stayed empty for more than 30 seconds, while Aplin was as fast as ever. */
-    fun findOnAppInfo(text: String) = find(By.pkg(SETTINGS).text(text), APP_INFO_TIMEOUT)
+    /**
+     * Android's own app info page. In a rare run it stayed empty for more than 30 seconds, while Aplin was as fast as ever.
+     * The page with the results says so when that happens again.
+     */
+    fun findOnAppInfo(text: String): UiObject2 {
+        val start = System.currentTimeMillis()
+        val found = find(By.pkg(SETTINGS).text(text), APP_INFO_TIMEOUT)
+        val seconds = (System.currentTimeMillis() - start) / 1_000
+        if (seconds > TIMEOUT / 1_000) output("retries.txt").appendText("Android's app info page showed \"$text\" after $seconds seconds\n")
+        return found
+    }
 
     fun find(
         selector: BySelector,
