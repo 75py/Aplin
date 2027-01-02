@@ -6,6 +6,7 @@ An Android app that lists the installed apps, for example those that can be disa
 
 - **`foss` has no network permission, no ads and nothing proprietary.** F-Droid builds it from this source and compares the result with the released APK, so its build must also stay reproducible. Ads and their permissions belong in `app/src/play/` and `play` dependencies only.
 - **A change to a screen or a feature includes its acceptance test and its row in `acceptance/CHECKLIST.md`** (in Japanese). CI checks that both name the same tests. Both flavors have to pass.
+- **A change to the acceptance or update tests is tried on a broken app before the pull request.** Push the branch, start `break-check.yml` on it and read why each test failed. CI fails until then. A new test gets a break of its own in `breaks.json`.
 - **A change to what the app keeps (settings, records, permissions, widgets, tiles) includes its test in `update/` and its row in `update/CHECKLIST.md`** (in Japanese).
 - **A change to logic includes a unit test** that fails without the change. There is no coverage target, so do not add tests that only repeat the code.
 - **The rules for "Maybe Disableable Apps" copy Android's own settings app.** Take a change from the source of Android, for each version, and record it in `docs/disable-button/`. Do not guess from one device. CI then compares every system app with the real button.

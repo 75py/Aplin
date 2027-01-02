@@ -123,7 +123,9 @@ class DisableButtonTest {
         const val TAG = "DisableButtonTest"
         const val PAGE_TIMEOUT = 5_000L
         const val SETTLE = 300L
-        const val BUTTON_TIMEOUT = 1_000L
+
+        /** Android can draw the buttons more than a second after the rest of the page. Only a page without one takes this long. */
+        const val BUTTON_TIMEOUT = 5_000L
         const val MIN_BUTTONS = 10
         const val SETTINGS = "com.android.settings"
         val BUTTON = By.pkg(SETTINGS).text(Pattern.compile("(?i)disable|enable"))

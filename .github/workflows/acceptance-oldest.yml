@@ -49,7 +49,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the acceptance tests
-        uses: 75py/android-acceptance@4618cdf2ade71761b01786a123dccfcd76d9153a # main
+        uses: 75py/android-acceptance@decbfd77a6c66f9032be6a58e9c9674f0154eddf # main
         with:
           build: |
             name=${FLAVOR^}Acceptance
@@ -86,7 +86,9 @@ jobs:
       contents: write
     concurrency:
       group: acceptance-results-oldest
+      # Without this, a newer run cancels the one that waits, and its whole run counts as cancelled.
+      queue: max
     steps:
-      - uses: 75py/android-acceptance/publish@4618cdf2ade71761b01786a123dccfcd76d9153a # main
+      - uses: 75py/android-acceptance/publish@decbfd77a6c66f9032be6a58e9c9674f0154eddf # main
         with:
           name: acceptance-results-oldest

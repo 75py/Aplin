@@ -1,8 +1,11 @@
 package com.nagopy.android.aplin.acceptance
 
 import android.app.KeyguardManager
+import android.content.BroadcastReceiver
 import android.content.ComponentName
+import android.content.Context
 import android.content.Intent
+import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -10,6 +13,7 @@ import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Build
 import android.os.LocaleList
+import android.os.SystemClock
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.BySelector
@@ -26,6 +30,8 @@ import org.junit.rules.TestWatcher
 import org.junit.runner.Description
 import java.io.File
 import java.net.Socket
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicLong
 import java.util.regex.Pattern
 
 /** What the tests of both variants need: a fresh app and device, and the hands and eyes of a person. */
@@ -200,6 +206,40 @@ class AplinDevice : TestWatcher() {
 
     fun enableAfterTest(name: String) {
         disabled += name
+    }
+
+    /**
+     * Changes an app and waits until Android has told the other apps, which takes some seconds. Aplin listens to this while
+     * it is on the screen. A person who returns to it later gets no such help, so Aplin has to look again by itself.
+     */
+    fun changeAndWaitUntilAppsAreTold(
+        name: String,
+        change: () -> Unit,
+    ) {
+        val told = AtomicBoolean()
+        val last = AtomicLong()
+        val receiver =
+            object : BroadcastReceiver() {
+                override fun onReceive(
+                    context: Context,
+                    intent: Intent,
+                ) {
+                    last.set(SystemClock.uptimeMillis())
+                    if (intent.data?.schemeSpecificPart == name) told.set(true)
+                }
+            }
+        val changes = IntentFilter(Intent.ACTION_PACKAGE_CHANGED).apply { addDataScheme("package") }
+        instrumentation.context.registerReceiver(receiver, changes)
+        try {
+            change()
+            val end = SystemClock.uptimeMillis() + TOLD_TIMEOUT
+            while (!told.get() || SystemClock.uptimeMillis() < last.get() + QUIET) {
+                assertTrue("Android still tells the apps about changes", SystemClock.uptimeMillis() < end)
+                Thread.sleep(POLL)
+            }
+        } finally {
+            instrumentation.context.unregisterReceiver(receiver)
+        }
     }
 
     /** Leaves only the search app of the tests, or none. */
@@ -380,8 +420,17 @@ class AplinDevice : TestWatcher() {
         action(find(selector))
     }
 
-    /** Android's own app info page. In a rare run it stayed empty for more than 30 seconds, while Aplin was as fast as ever. */
-    fun findOnAppInfo(text: String) = find(By.pkg(SETTINGS).text(text), APP_INFO_TIMEOUT)
+    /**
+     * Android's own app info page. In a rare run it stayed empty for more than 30 seconds, while Aplin was as fast as ever.
+     * The page with the results says so when that happens again.
+     */
+    fun findOnAppInfo(text: String): UiObject2 {
+        val start = System.currentTimeMillis()
+        val found = find(By.pkg(SETTINGS).text(text), APP_INFO_TIMEOUT)
+        val seconds = (System.currentTimeMillis() - start) / 1_000
+        if (seconds > TIMEOUT / 1_000) output("retries.txt").appendText("Android's app info page showed \"$text\" after $seconds seconds\n")
+        return found
+    }
 
     fun find(
         selector: BySelector,
@@ -487,6 +536,8 @@ class AplinDevice : TestWatcher() {
         const val SHORT = 3_000L
         const val TIMEOUT = 20_000L
         const val APP_INFO_TIMEOUT = 60_000L
+        const val TOLD_TIMEOUT = 90_000L
+        const val QUIET = 5_000L
     }
 }
 
