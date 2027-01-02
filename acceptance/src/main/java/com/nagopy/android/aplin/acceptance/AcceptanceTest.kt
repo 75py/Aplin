@@ -221,17 +221,17 @@ class AcceptanceTest {
         with(aplin) {
             openApp()
             val all = countOnHome(ALL_APPS)
-            // Upper and lower case do not matter, as in most searches. These words are in the name only, not in com.android.vending.
-            search("play store")
+            // Upper and lower case do not matter, as in most searches. These words are in the name only, not in com.google.android.gms.
+            search("play services")
             screenshot("by-name")
             assertEquals(USER_APPS, 0, countOnHome(USER_APPS))
             openList(ALL_APPS)
-            find(By.pkg(APP).text("Google Play Store"))
+            find(By.pkg(APP).text("Google Play services"))
             screenshot("list")
 
             search("com.google.android.Apps.Maps")
             find(By.pkg(APP).text("Maps"))
-            assertGone("The Play Store is still listed", By.pkg(APP).text("Google Play Store"))
+            assertGone("Google Play services are still listed", By.pkg(APP).text("Google Play services"))
             screenshot("by-package")
             search("no such app")
             assertGone("Maps is still listed", By.pkg(APP).text("Maps"))
