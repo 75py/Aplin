@@ -8,8 +8,8 @@ The existing Licensee catalog remains available for dependency coordinates.
 ## Reviewed inputs
 
 The initial inventory covers the release graphs in `play.json` and `foss.json`:
-188 / 161 Licensee coordinates, including metadata-only multiplatform modules,
-and 141 / 108 resolved AAR/JAR files, respectively. Debug builds show these release
+197 / 161 Licensee coordinates, including metadata-only multiplatform modules,
+and 148 / 108 resolved AAR/JAR files, respectively. Debug builds show these release
 notices; development-only tooling is outside the distributed release inventory.
 
 The manifests record the exact dependency versions, archive SHA-256 values,
@@ -21,7 +21,7 @@ The inventory includes:
 
 - `LICENSE`, `NOTICE`, `COPYRIGHT` and `COPYING` files in resolved JARs/AARs,
   including nested JARs.
-- Complete `third_party_licenses.txt` bundles from the 11 Google SDK AARs in
+- Complete `third_party_licenses.txt` bundles from the Google SDK and Cronet AARs in
   Play. The proprietary SDKs retain their own terms reference and are not
   relabeled as open source. Google Ads 25.4.0 contains a license index range
   extending beyond its text file; preserving the complete text avoids losing

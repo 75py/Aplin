@@ -16,9 +16,6 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             tools:node="remove" />
-        <meta-data
-            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
-            tools:node="remove" />
     </application>
 
 </manifest>

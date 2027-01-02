@@ -1,8 +1,12 @@
 package com.nagopy.android.aplin.update
 
+import android.content.pm.PackageInfo
+import android.content.pm.PackageManager
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.uiautomator.By
+import androidx.test.uiautomator.BySelector
 import androidx.test.uiautomator.Until
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -20,7 +24,7 @@ class UpdateTest : UpdateDevice() {
         installPublished()
         // Without a network, the app shows no ad. An ad looks different each time.
         shell("cmd connectivity set-chain3-enabled true")
-        shell("cmd connectivity set-package-networking-enabled false $APP")
+        letAppUseNetwork(false)
     }
 
     @Test
@@ -59,6 +63,35 @@ class UpdateTest : UpdateDevice() {
         find(By.pkg(APP).text("First install time"))
     }
 
+    /** The ads library keeps its own data and jobs on the device, and the new version can have another one. */
+    @Test
+    fun adIsShownAfterTheUpdate() {
+        letAppUseNetwork(true)
+        openAppUntilTheAdIsShown()
+        screenshot("before")
+
+        goHome()
+        update()
+        openAppUntilTheAdIsShown()
+        screenshot("after")
+        // Nobody is asked for these permissions, so an update has to bring them, too.
+        val app = instrumentation.context.packageManager.getPackageInfo(APP, PackageManager.GET_PERMISSIONS)
+        val missing =
+            app.requestedPermissions!!.filterIndexed { i, _ ->
+                app.requestedPermissionsFlags!![i] and PackageInfo.REQUESTED_PERMISSION_GRANTED == 0
+            }
+        assertEquals("Permissions that the update did not bring", emptyList<String>(), missing)
+    }
+
+    /** The ad server does not always have an answer, so open the app once more. */
+    private fun openAppUntilTheAdIsShown() {
+        openApp()
+        if (!device.wait(Until.hasObject(AD), TIMEOUT)) openApp()
+        find(AD)
+    }
+
+    private fun letAppUseNetwork(allowed: Boolean) = shell("cmd connectivity set-package-networking-enabled $allowed $APP")
+
     private fun openUserApps() {
         val title = By.pkg(APP).textStartsWith("Non-system Apps (")
         find(title)
@@ -79,6 +112,7 @@ class UpdateTest : UpdateDevice() {
     }
 
     private companion object {
+        val AD: BySelector = By.pkg(APP).clazz("android.webkit.WebView")
         val VERSION_LINE = By.pkg(APP).textStartsWith("Version: ")
         const val CHOSEN_ITEMS = "First install time, Version name"
         const val CHOSEN_ORDER = "Package name"

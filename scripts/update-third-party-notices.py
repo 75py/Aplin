@@ -86,8 +86,11 @@ def generate(flavor):
             raise ValueError("No license metadata: " + coordinate)
         if identifiers - {"Apache-2.0", "BSD-3-Clause", "MIT"}:
             raise ValueError("Review new license before generating notices: " + coordinate)
-        if urls - {"https://developer.android.com/studio/terms.html"}:
-            raise ValueError("Review new proprietary terms: " + coordinate)
+        if urls - {
+            "https://developer.android.com/studio/terms.html",
+            "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/LICENSE",
+        }:
+            raise ValueError("Review new license terms: " + coordinate)
         paths = sorted(Path(a["file"]) for a in resolved if a["coordinate"] == coordinate)
         covered = set()
         for path in paths:

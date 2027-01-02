@@ -26,5 +26,19 @@
     "stringPreferencesKey(\"order\")"
    ]
   ]
+ },
+ {
+  "id": "ad-missing-after-update",
+  "what": "更新すると広告が出なくなる",
+  "expect": [
+   "adIsShownAfterTheUpdate"
+  ],
+  "edits": [
+   [
+    "app/src/play/java/com/nagopy/android/aplin/ui/ads/compose/AdBanner.kt",
+    "                loadAd(BannerAdRequest.Builder(BuildConfig.AD_UNIT_ID, size).build(), LogFailure)\n",
+    ""
+   ]
+  ]
  }
 ]

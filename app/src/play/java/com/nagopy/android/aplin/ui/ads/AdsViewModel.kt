@@ -2,13 +2,19 @@ package com.nagopy.android.aplin.ui.ads
 
 import android.app.Activity
 import androidx.lifecycle.ViewModel
-import com.google.android.gms.ads.MobileAds
+import androidx.lifecycle.viewModelScope
+import com.google.android.libraries.ads.mobile.sdk.MobileAds
+import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.UserMessagingPlatform
+import com.nagopy.android.aplin.R
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import logcat.logcat
 import java.lang.ref.WeakReference
 
@@ -124,7 +130,10 @@ class AdsViewModel : ViewModel() {
         }
         val context = latestActivity?.get()?.applicationContext ?: return
         mobileAdsInitializationState = MobileAdsInitializationState.InProgress
-        MobileAds.initialize(context) {
+        val config = InitializationConfig.Builder(context.getString(R.string.ad_app_id)).build()
+        viewModelScope.launch {
+            // This blocks until ads can be loaded.
+            withContext(Dispatchers.IO) { MobileAds.initialize(context, config) }
             mobileAdsInitializationState = MobileAdsInitializationState.Initialized
             consentInformation?.let { information ->
                 reconcileAdsState(information)

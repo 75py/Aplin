@@ -13,13 +13,9 @@
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission
+        android:name="android.permission.READ_BASIC_PHONE_STATE" />
+    <uses-permission
         android:name="com.google.android.gms.permission.AD_ID" />
-    <uses-permission
-        android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
-    <uses-permission
-        android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
-    <uses-permission
-        android:name="android.permission.ACCESS_ADSERVICES_TOPICS" />
     <queries>
         <intent>
             <action
@@ -76,9 +72,6 @@
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@ref" />
-        <meta-data
-            android:name="com.google.android.gms.ads.DELAY_APP_MEASUREMENT_INIT"
-            android:value="true" />
         <activity
             android:theme="@ref"
             android:name="com.nagopy.android.aplin.ui.main.MainActivity"
@@ -96,36 +89,9 @@
             android:exported="false" />
         <activity
             android:theme="@ref"
-            android:name="com.google.android.gms.ads.AdActivity"
-            android:exported="false"
-            android:configChanges="0xfb0"
-            android:enableOnBackInvokedCallback="false" />
-        <provider
-            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
-            android:exported="false"
-            android:authorities="com.nagopy.android.aplin.ci.mobileadsinitprovider"
-            android:initOrder="100" />
-        <service
-            android:name="com.google.android.gms.ads.AdService"
-            android:enabled="true"
-            android:exported="false" />
-        <activity
-            android:name="com.google.android.gms.ads.OutOfContextTestingActivity"
+            android:name="com.google.android.libraries.ads.mobile.sdk.common.AdActivity"
             android:exported="false"
             android:configChanges="0xfb0" />
-        <activity
-            android:theme="@ref"
-            android:name="com.google.android.gms.ads.NotificationHandlerActivity"
-            android:exported="false"
-            android:taskAffinity=""
-            android:excludeFromRecents="true"
-            android:launchMode="2" />
-        <meta-data
-            android:name="com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING"
-            android:value="true" />
-        <meta-data
-            android:name="com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION"
-            android:value="true" />
         <activity
             android:theme="@ref"
             android:name="com.google.android.play.core.hsdp.service.HsdpShimActivity"
@@ -157,12 +123,6 @@
                 android:name="androidx.profileinstaller.ProfileInstallerInitializer"
                 android:value="androidx.startup" />
         </provider>
-        <uses-library
-            android:name="androidx.window.extensions"
-            android:required="false" />
-        <uses-library
-            android:name="androidx.window.sidecar"
-            android:required="false" />
         <service
             android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
             android:enabled="@ref"
@@ -266,7 +226,10 @@
             </intent-filter>
         </receiver>
         <uses-library
-            android:name="android.ext.adservices"
+            android:name="androidx.window.extensions"
+            android:required="false" />
+        <uses-library
+            android:name="androidx.window.sidecar"
             android:required="false" />
         <receiver
             android:name="androidx.profileinstaller.ProfileInstallReceiver"

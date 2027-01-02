@@ -30,6 +30,15 @@ class PlayAcceptanceTest {
             openList(ALL_APPS)
             find(AD)
             screenshot("list")
+            // Turning the device draws a new ad, and a new start of the app in the same process asks for ads again.
+            device.setOrientationLandscape()
+            waitForLandscape()
+            find(AD)
+            screenshot("landscape")
+            device.setOrientationNatural()
+            openApp()
+            find(AD)
+            screenshot("opened-again")
         }
 
     private companion object {

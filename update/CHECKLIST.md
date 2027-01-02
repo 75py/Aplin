@@ -12,3 +12,4 @@
 | 3 | 更新したあとで「Display items」を変える | 変えたとおりになる | 自動 | `displayItemsAndSortOrderStay` |
 | 4 | F-Droid版を更新する | 1から3と同じ(設定を保存するコードはPlay版と同じ) | 実機 | なし |
 | 5 | 製品版を、Google Playから更新する | 1から3と同じ | 実機 | なし |
+| 6 | 広告が表示されるPlay版を更新する | 更新したあとも広告が表示され、アプリに必要な権限がそろっている(試験ではGoogleのテスト用の広告を使う) | 自動 | `adIsShownAfterTheUpdate` 01 02 |

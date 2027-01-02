@@ -7,7 +7,7 @@ EXPECTED_VERSION_CODE='51'
 EXPECTED_VERSION_NAME='5.6.3'
 EXPECTED_TARGET_SDK='36'
 DEFAULT_APK='app/build/outputs/apk/foss/release/app-foss-release-unsigned.apk'
-FORBIDDEN='com\.google\.android\.gms\.ads|com/google/android/gms/ads|com\.google\.android\.ump|com/google/android/ump|com\.google\.android\.gms\.oss\.licenses|com/google/android/gms/oss/licenses|com\.google\.android\.gms\.ads\.APPLICATION_ID|ad_app_id|google_mobile_ads|user-messaging-platform|oss_licenses|oss-licenses|Lcom/google/android/gms/|Lcom/google/android/ump/'
+FORBIDDEN='com\.google\.android\.libraries\.ads|com/google/android/libraries/ads|com\.google\.android\.gms\.ads|com/google/android/gms/ads|com\.google\.android\.ump|com/google/android/ump|com\.google\.android\.gms\.oss\.licenses|com/google/android/gms/oss/licenses|com\.google\.android\.gms\.ads\.APPLICATION_ID|ad_app_id|google_mobile_ads|user-messaging-platform|oss_licenses|oss-licenses|Lcom/google/android/gms/|Lcom/google/android/ump/'
 
 fail() {
     echo "FOSS APK smoke check failed: $*" >&2
@@ -172,6 +172,7 @@ unzip -p "$apk_path" "$licensee_member" > "$licensee_json" || fail "could not ex
 [ -s "$licensee_json" ] || fail "Licensee catalog is empty"
 reject_licensee_group 'com\.google\.android\.gms' "$licensee_json" "forbidden Licensee groupId com.google.android.gms found"
 reject_licensee_group 'com\.google\.android\.ump' "$licensee_json" "forbidden Licensee groupId com.google.android.ump found"
+reject_licensee_group 'com\.google\.android\.libraries\.ads\.mobile\.sdk' "$licensee_json" "forbidden Licensee groupId com.google.android.libraries.ads.mobile.sdk found"
 
 awk '$0 ~ /(^|\/)classes[^\/]*\.dex$/ { print }' "$members" > "$dex_names" || fail "DEX member scan failed"
 [ -s "$dex_names" ] || fail "APK contains no DEX members"
