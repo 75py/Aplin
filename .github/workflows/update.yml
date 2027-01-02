@@ -1,0 +1,92 @@
+# Installs the new version over the one that is on Google Play now and looks whether the settings
+# stay. The fresh install is in acceptance.yml. Both versions are signed with a key for tests. The results are in
+# the acceptance-results-update branch.
+name: Update tests
+
+on:
+  pull_request:
+  # Always runs on main, even for documents: see acceptance.yml.
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: update-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    permissions:
+      pull-requests: read
+    outputs:
+      docs_only: ${{ steps.files.outputs.docs-only }}
+    steps:
+      - id: files
+        uses: 75py/android-acceptance/docs-only@f621ca46c089534f7bb0ee3481c0a38de3a6968e # main
+
+  update:
+    needs: changes
+    # Runs unless the job above is sure that nothing but documents changed.
+    if: ${{ !cancelled() && needs.changes.outputs.docs_only != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      # Maven Central often refuses the build machines (429). Google's official copy has the same files.
+      - name: Get libraries from Google's copy of Maven Central
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/maven-central-copy.gradle <<'EOF'
+          def copy = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          beforeSettings { settings ->
+            settings.pluginManagement.repositories { google(); maven { url = copy }; gradlePluginPortal() }
+            settings.dependencyResolutionManagement.repositories { google(); maven { url = copy } }
+          }
+          allprojects { buildscript.repositories { google(); maven { url = copy } } }
+          EOF
+      - name: Run the update tests
+        uses: 75py/android-acceptance@f621ca46c089534f7bb0ee3481c0a38de3a6968e # main
+        with:
+          module: update
+          name: acceptance-results-update
+          # The version on Google Play now. Raise it in the first pull request after a release.
+          update-from: '5.6.2'
+          update-build: ./gradlew :app:assemblePlayAcceptance --console=plain
+          update-apk: app/build/outputs/apk/play/acceptance/app-play-acceptance.apk
+          build: ./gradlew :app:assemblePlayAcceptance :update:assemblePlayAcceptance --console=plain
+          apk: app/build/outputs/apk/play/acceptance/app-play-acceptance.apk
+          # The Google Play version shows ads, so it may use the network.
+          forbidden-permissions: ''
+          test: |
+            scripts/wait-for-first-start.sh
+            ./gradlew :update:connectedPlayAcceptanceAndroidTest --console=plain
+          # On a slow machine a tap can take long enough to count as a long press.
+          long-press-timeout: '5000'
+
+  # A separate job, because only this one may write to the repository.
+  publish:
+    needs: update
+    if: >-
+      !cancelled() && needs.update.result != 'skipped' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: acceptance-results-update
+    steps:
+      - uses: 75py/android-acceptance/publish@f621ca46c089534f7bb0ee3481c0a38de3a6968e # main
+        with:
+          name: acceptance-results-update

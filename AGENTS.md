@@ -6,6 +6,7 @@ An Android app that lists the installed apps, for example those that can be disa
 
 - **`foss` has no network permission, no ads and nothing proprietary.** F-Droid builds it from this source and compares the result with the released APK, so its build must also stay reproducible. Ads and their permissions belong in `app/src/play/` and `play` dependencies only.
 - **A change to a screen or a feature includes its acceptance test and its row in `acceptance/CHECKLIST.md`** (in Japanese). CI checks that both name the same tests. Both flavors have to pass.
+- **A change to what the app keeps (settings, records, permissions, widgets, tiles) includes its test in `update/` and its row in `update/CHECKLIST.md`** (in Japanese).
 - **A change to logic includes a unit test** that fails without the change. There is no coverage target, so do not add tests that only repeat the code.
 - **The rules for "Maybe Disableable Apps" copy Android's own settings app.** Take a change from the source of Android, for each version, and record it in `docs/disable-button/`. Do not guess from one device. CI then compares every system app with the real button.
 - **Raising `versionCode` includes release notes** in `metadata/ja-JP/changelogs/<versionCode>.txt` and `metadata/en-US/changelogs/<versionCode>.txt`, up to 500 characters each. List only what users notice, compared with the version now on Google Play, as plain `*` bullets. F-Droid shows the same text, so it has to be true for both flavors. In Japanese, call the list by its name in the app, 「無効にできる可能性があるアプリ」.
@@ -43,4 +44,4 @@ Run what fits the change. A change to documents alone needs no Gradle run. The a
 
 - **`foss` stays free.** Flag a change that can bring a network permission, ads, Google Play services or another proprietary library into `foss`, or that makes its build depend on the time or the machine. The same things in `play` are fine.
 - **Wrong "Maybe Disableable Apps".** Flag a change to these rules that does not name the Android source it follows, or that applies a rule to versions of Android that do not have it. The known differences in `DisableButtonTest` are accepted.
-- **Tests that stop testing.** Flag a changed behavior without a change in `acceptance/`, and an assertion or a wait that was loosened so that a broken app would pass. Changes that users cannot notice need no new acceptance test.
+- **Tests that stop testing.** Flag a changed behavior without a change in `acceptance/` or `update/`, and an assertion or a wait that was loosened so that a broken app would pass. Changes that users cannot notice need no new acceptance test.

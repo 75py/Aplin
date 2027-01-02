@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- To fold the emulator through its console.
+         Only this test app has the permission. The app itself must not have it. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- To find the launcher icon and the version of the app under test. -->
+    <queries>
+        <package android:name="com.nagopy.android.aplin" />
+    </queries>
+</manifest>
