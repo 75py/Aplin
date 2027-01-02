@@ -32,8 +32,7 @@ The inventory includes:
 - Kotlin's runtime third-party license texts (GWT, Guava, ThreeTenBP, Boost and
   protobuf). Kotlin's upstream root NOTICE is retained verbatim, including its
   original reference to the compiler distribution.
-- The full Checker Qual MIT license from its actual JAR, and protobuf v28.2's
-  BSD license including the copyright line absent from the relocated DataStore
+- Protobuf v28.2's BSD license including the copyright line absent from the relocated DataStore
   protobuf license file. DataStore 1.2.1's embedded `RuntimeVersion` identifies
   protobuf 4.28.2.
 - The copyright headers of graphics-path 1.0.1 native/Filament-derived sources
