@@ -16,9 +16,11 @@ for flavor in play foss; do
 
     # Leaves out the version numbers of the app and the SDK it was built with, and the numbers of
     # resources, which change with every new text or icon.
+    # Some versions of apkanalyzer print an empty text as its position, such as @string/0x21.
     "$ANDROID_HOME/cmdline-tools/latest/bin/apkanalyzer" manifest print "$apk" |
         sed -E -e '/android:version(Code|Name)=|android:compileSdkVersion(Codename)?=/d' \
             -e 's/ ?platformBuildVersion(Code|Name)="[^"]*"//' -e 's/@ref\/0x[0-9a-f]+/@ref/' \
+            -e 's/="@string\/0x[0-9a-f]+"/=""/' \
             -e '/^[[:space:]]*$/d' > "$current"
 
     # An empty or broken answer must not pass, nor become the record.
