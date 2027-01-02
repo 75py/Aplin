@@ -6,4 +6,5 @@ rules:
       - acceptance.yml
       - acceptance-oldest.yml
       - update.yml
+      - break-check.yml
       - disable-button.yml
