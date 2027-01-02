@@ -5,4 +5,5 @@ rules:
     ignore:
       - acceptance.yml
       - acceptance-oldest.yml
+      - update.yml
       - disable-button.yml

@@ -78,6 +78,14 @@ It runs once a week as well, because vulnerabilities are also found in libraries
 Commit the updated file with the change that needs it, and say in the pull request why it changed.
 The checks do not look at the tools that build the app, such as Gradle plugins.
 
+## Tests of an update
+
+`update/` checks what a fresh install cannot show: that nothing is lost when someone who uses the published version updates the app. It installs the published version, sets it up the way a person does, installs the new version over it, and looks at the information shown for each app and the sort order. Only the Play variant is tested. [GitHub Actions](.github/workflows/update.yml) runs it for every pull request and for `main`. The results are in the [acceptance-results-update](https://github.com/75py/Aplin/tree/acceptance-results-update) branch, and [CHECKLIST.md](update/CHECKLIST.md) (in Japanese) lists what should stay.
+
+Both versions are built from source and signed with **the same test key**. The files that Google Play delivers, and an update with the real key, are not tested here.
+
+After a new version is published, raise `update-from` in the workflow to its tag. If you save something new, add it to these tests and to CHECKLIST.md in the same pull request.
+
 ## License
 
 Aplin's source code is licensed under the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0).

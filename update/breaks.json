@@ -1,0 +1,30 @@
+[
+ {
+  "id": "settings-lost",
+  "what": "設定のファイル名が変わり、更新すると表示項目と並び順が元に戻る",
+  "expect": [
+   "displayItemsAndSortOrderStay"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/UserDataStore.kt",
+    "preferencesDataStore(name = \"settings\")",
+    "preferencesDataStore(name = \"user_settings\")"
+   ]
+  ]
+ },
+ {
+  "id": "sort-order-lost",
+  "what": "並び順だけ保存の名前が変わり、更新するとアプリ名の順に戻る",
+  "expect": [
+   "displayItemsAndSortOrderStay"
+  ],
+  "edits": [
+   [
+    "app/src/main/java/com/nagopy/android/aplin/ui/prefs/UserDataStore.kt",
+    "stringPreferencesKey(SortOrder.KEY)",
+    "stringPreferencesKey(\"order\")"
+   ]
+  ]
+ }
+]
