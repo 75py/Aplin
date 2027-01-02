@@ -68,3 +68,9 @@ jobs:
       - name: Unsafe code
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: ./gradlew -PallowTestAds=true :app:lintPlayRelease :app:lintFossRelease --console=plain
+      # The app is broken on purpose on these branches, to see whether the tests notice.
+      - name: Not a branch for breaking the app
+        if: ${{ !cancelled() && startsWith(github.head_ref, 'claude/break-check-') }}
+        run: |
+          echo "::error::The app is broken on purpose on branches that start with claude/break-check-. Never merge them."
+          exit 1
