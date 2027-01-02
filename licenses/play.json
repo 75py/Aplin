@@ -4,7 +4,7 @@
     "androidx.activity:activity-compose:1.13.0",
     "androidx.activity:activity-ktx:1.13.0",
     "androidx.activity:activity:1.13.0",
-    "androidx.annotation:annotation-experimental:1.4.1",
+    "androidx.annotation:annotation-experimental:1.5.1",
     "androidx.annotation:annotation-jvm:1.10.0",
     "androidx.annotation:annotation:1.10.0",
     "androidx.appcompat:appcompat-resources:1.8.0",
@@ -80,6 +80,7 @@
     "androidx.fragment:fragment:1.8.9",
     "androidx.graphics:graphics-path:1.0.1",
     "androidx.interpolator:interpolator:1.0.0",
+    "androidx.javascriptengine:javascriptengine:1.1.1",
     "androidx.legacy:legacy-support-core-utils:1.0.0",
     "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
     "androidx.lifecycle:lifecycle-common:2.11.0",
@@ -114,8 +115,6 @@
     "androidx.navigationevent:navigationevent-compose:1.1.2",
     "androidx.navigationevent:navigationevent:1.1.2",
     "androidx.print:print:1.0.0",
-    "androidx.privacysandbox.ads:ads-adservices-java:1.0.0-beta05",
-    "androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05",
     "androidx.profileinstaller:profileinstaller:1.4.0",
     "androidx.resourceinspection:resourceinspection-annotation:1.0.1",
     "androidx.room:room-common:2.2.5",
@@ -134,7 +133,7 @@
     "androidx.vectordrawable:vectordrawable:1.1.0",
     "androidx.versionedparcelable:versionedparcelable:1.1.1",
     "androidx.viewpager:viewpager:1.0.0",
-    "androidx.webkit:webkit:1.12.1",
+    "androidx.webkit:webkit:1.17.1",
     "androidx.window:window-core-android:1.5.0",
     "androidx.window:window-core:1.5.0",
     "androidx.window:window:1.5.0",
@@ -145,17 +144,19 @@
     "co.touchlab:stately-concurrent-collections:2.1.0",
     "co.touchlab:stately-strict-jvm:2.1.0",
     "co.touchlab:stately-strict:2.1.0",
-    "com.google.android.gms:play-services-ads-api:25.6.0",
     "com.google.android.gms:play-services-ads-identifier:18.0.0",
-    "com.google.android.gms:play-services-ads:25.6.0",
     "com.google.android.gms:play-services-appset:16.0.1",
-    "com.google.android.gms:play-services-base:18.0.0",
+    "com.google.android.gms:play-services-base:18.5.0",
     "com.google.android.gms:play-services-basement:18.9.0",
-    "com.google.android.gms:play-services-measurement-base:20.1.2",
-    "com.google.android.gms:play-services-measurement-sdk-api:20.1.2",
+    "com.google.android.gms:play-services-cronet:18.0.1",
+    "com.google.android.gms:play-services-location:21.3.0",
     "com.google.android.gms:play-services-tasks:18.2.0",
+    "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
     "com.google.android.play:hsdp:2.2.0",
     "com.google.android.ump:user-messaging-platform:4.0.0",
+    "com.google.code.findbugs:jsr305:3.0.2",
+    "com.google.code.gson:gson:2.13.2",
+    "com.google.crypto.tink:tink-android:1.24.0",
     "com.google.errorprone:error_prone_annotations:2.52.0",
     "com.google.guava:failureaccess:1.0.3",
     "com.google.guava:guava:33.8.0-android",
@@ -163,6 +164,7 @@
     "com.google.j2objc:j2objc-annotations:3.1",
     "com.squareup.logcat:logcat-android:0.4",
     "com.squareup.logcat:logcat:0.4",
+    "com.squareup.okhttp3:okhttp:4.11.0",
     "com.squareup.okio:okio-jvm:3.9.1",
     "com.squareup.okio:okio:3.9.1",
     "io.insert-koin:koin-android:4.2.2",
@@ -170,17 +172,26 @@
     "io.insert-koin:koin-core-viewmodel-android:4.2.2",
     "io.insert-koin:koin-core-viewmodel:4.2.2",
     "io.insert-koin:koin-core:4.2.2",
+    "org.chromium.net:cronet-api:500.1.0",
+    "org.chromium.net:cronet-common:500.1.0",
+    "org.chromium.net:cronet-fallback:500.1.0",
+    "org.chromium.net:cronet-shared:500.1.0",
+    "org.chromium.net:cronet:500.1.0",
+    "org.chromium.net:httpengine-native-provider:500.1.0",
     "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.6",
     "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel:2.9.6",
     "org.jetbrains.androidx.savedstate:savedstate:1.3.6",
     "org.jetbrains.kotlin:kotlin-reflect:2.3.21",
     "org.jetbrains.kotlin:kotlin-stdlib-common:2.3.21",
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0",
     "org.jetbrains.kotlin:kotlin-stdlib:2.3.21",
     "org.jetbrains.kotlinx:atomicfu-jvm:0.29.0",
     "org.jetbrains.kotlinx:atomicfu:0.29.0",
     "org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0",
     "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
     "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+    "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0",
     "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
     "org.jetbrains.kotlinx:kotlinx-serialization-core:1.9.0",
     "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0",
@@ -188,7 +199,7 @@
     "org.jetbrains:annotations:23.0.0",
     "org.jspecify:jspecify:1.0.1"
   ],
-  "noticesSha256": "a401057f36ad1fcd757b843d8ff7c46a7d9671680cc2b4d7dc9c4de0db018903",
+  "noticesSha256": "1367e7027526c4b2833bd7db0b87af045475220416d560531c22fbd0444d7377",
   "artifacts": [
     {
       "coordinate": "androidx.activity:activity:1.13.0",
@@ -206,9 +217,9 @@
       "sha256": "b5541dc5f74e35389f1e9fdca8b5770c49d2c1360de16f398ce5c1e07a003244"
     },
     {
-      "coordinate": "androidx.annotation:annotation-experimental:1.4.1",
-      "file": "annotation-experimental-1.4.1.aar",
-      "sha256": "6bd4c7c7476f8260cd3bdbb81183583e93fc9f790c27dea7dc314181cbf87aa0"
+      "coordinate": "androidx.annotation:annotation-experimental:1.5.1",
+      "file": "annotation-experimental-1.5.1.aar",
+      "sha256": "323a119b32e91d44e932fb97ed28eb568ca2a9d3ba57ec09392074b5c5e24ad4"
     },
     {
       "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
@@ -396,11 +407,6 @@
       "sha256": "3584102fc49bf399c56e3b7be4bfe12000c46112320cd8cf85cc0a8f93f3e752"
     },
     {
-      "coordinate": "androidx.datastore:datastore:1.2.1",
-      "file": "datastore-1.2.1.aar",
-      "sha256": "4324cad1a1511fe22231e87e7dc79aff311067a5b747d6f43fe44a438d026450"
-    },
-    {
       "coordinate": "androidx.datastore:datastore-android:1.2.1",
       "file": "datastore.aar",
       "sha256": "c4cc022986cce743a70ef6d0b6f8904c8fcab48ed3a5ff784202788400e0f679"
@@ -484,6 +490,11 @@
       "coordinate": "androidx.interpolator:interpolator:1.0.0",
       "file": "interpolator-1.0.0.aar",
       "sha256": "33193135a64fe21fa2c35eec6688f1a76e512606c0fc83dc1b689e37add7732a"
+    },
+    {
+      "coordinate": "androidx.javascriptengine:javascriptengine:1.1.1",
+      "file": "javascriptengine-1.1.1.aar",
+      "sha256": "cd941752c295975f1d405e07b3ca935d4c3b1b7e63c8f1cea1e64375facf31a9"
     },
     {
       "coordinate": "androidx.legacy:legacy-support-core-utils:1.0.0",
@@ -606,21 +617,6 @@
       "sha256": "1d5c7f3135a1bba661fc373fd72e11eb0a4adbb3396787826dd8e4190d5d9edd"
     },
     {
-      "coordinate": "androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05",
-      "file": "ads-adservices-1.0.0-beta05.aar",
-      "sha256": "0127578cdcedad7c8ece174814c6f4e302788e8f7bd14e833d919c1b7659d97d"
-    },
-    {
-      "coordinate": "androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05",
-      "file": "ads-adservices-1.0.0-beta05.aar",
-      "sha256": "0127578cdcedad7c8ece174814c6f4e302788e8f7bd14e833d919c1b7659d97d"
-    },
-    {
-      "coordinate": "androidx.privacysandbox.ads:ads-adservices-java:1.0.0-beta05",
-      "file": "ads-adservices-java-1.0.0-beta05.aar",
-      "sha256": "97ea532b46bc83f5ace407e242a7accdd82b84a03775d96eaf5ce160cebdbb9c"
-    },
-    {
       "coordinate": "androidx.profileinstaller:profileinstaller:1.4.0",
       "file": "profileinstaller-1.4.0.aar",
       "sha256": "d502141fcce902430f62b674c32aecd0f75262e7ee2cd15c74adb617cd13130a"
@@ -701,9 +697,9 @@
       "sha256": "147af4e14a1984010d8f155e5e19d781f03c1d70dfed02a8e0d18428b8fc8682"
     },
     {
-      "coordinate": "androidx.webkit:webkit:1.12.1",
-      "file": "webkit-1.12.1.aar",
-      "sha256": "18a0a51ad129e0c8563f031d46c8a7e61169f56ae84e562a0d75686941262111"
+      "coordinate": "androidx.webkit:webkit:1.17.1",
+      "file": "webkit-1.17.1.aar",
+      "sha256": "29dc7a9a32614828c97cf85951eb43c9e455157ab411e5e77d2ca4e72da28a36"
     },
     {
       "coordinate": "androidx.window:window:1.5.0",
@@ -736,16 +732,6 @@
       "sha256": "581070db2802cbad81f6e6e2d9d2494835443153b314458d53aa43c68260c9fa"
     },
     {
-      "coordinate": "com.google.android.gms:play-services-ads:25.6.0",
-      "file": "play-services-ads-25.6.0.aar",
-      "sha256": "03d99f46aff2d947143073c9bc2fd3630e17e8701105941920a2c8ace9c448c2"
-    },
-    {
-      "coordinate": "com.google.android.gms:play-services-ads-api:25.6.0",
-      "file": "play-services-ads-api-25.6.0.aar",
-      "sha256": "06d4f0c365ae97321ba40eeaa2c346cea26cd58930bca7bf2e91ef18daa114dc"
-    },
-    {
       "coordinate": "com.google.android.gms:play-services-ads-identifier:18.0.0",
       "file": "play-services-ads-identifier-18.0.0.aar",
       "sha256": "730c9b67e4f85dbb3849f4f3e42a5047cee1f59c2326469d01d96d0fbd21181a"
@@ -756,9 +742,9 @@
       "sha256": "e04ecd4f75cf45ca2c37bb53fb20945a9c5a322c15e16c2419706d672fb0100e"
     },
     {
-      "coordinate": "com.google.android.gms:play-services-base:18.0.0",
-      "file": "play-services-base-18.0.0.aar",
-      "sha256": "3f30895041fcea46dc5ac151a37c0de8a3a169b520007a53d097819df385df60"
+      "coordinate": "com.google.android.gms:play-services-base:18.5.0",
+      "file": "play-services-base-18.5.0.aar",
+      "sha256": "59a5c0c2da12311d75d965ce1f419498536b1a167fb28ff7dfc2dfd9cefa4157"
     },
     {
       "coordinate": "com.google.android.gms:play-services-basement:18.9.0",
@@ -766,19 +752,24 @@
       "sha256": "c6ed7236b1b3ce0296b508a5c0a09108fd52d83559d35cad2639505cd04ab255"
     },
     {
-      "coordinate": "com.google.android.gms:play-services-measurement-base:20.1.2",
-      "file": "play-services-measurement-base-20.1.2.aar",
-      "sha256": "ee947d7a0fe22c5a32ef6c9b6f7a107aea6ad0704475874ed6697308431c7bbe"
+      "coordinate": "com.google.android.gms:play-services-cronet:18.0.1",
+      "file": "play-services-cronet-18.0.1.aar",
+      "sha256": "b5e4c54a3ccb0200c7bf28d769c382c153954135a54096843f54160f89a7ddd0"
     },
     {
-      "coordinate": "com.google.android.gms:play-services-measurement-sdk-api:20.1.2",
-      "file": "play-services-measurement-sdk-api-20.1.2.aar",
-      "sha256": "cd910d45be7ebe3b70c9a4c16c9bee65e8748115ed40123643984f35e91b5f38"
+      "coordinate": "com.google.android.gms:play-services-location:21.3.0",
+      "file": "play-services-location-21.3.0.aar",
+      "sha256": "d5024384d5bf66c75edf353d95eb8e7b5bf64483138474c6e2e93e2c2394f842"
     },
     {
       "coordinate": "com.google.android.gms:play-services-tasks:18.2.0",
       "file": "play-services-tasks-18.2.0.aar",
       "sha256": "7f2aaa8f502068eaf54356ca92aec04271d6e7c416c52c45c0d23440fcbd1654"
+    },
+    {
+      "coordinate": "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
+      "file": "ads-mobile-sdk-1.7.0.aar",
+      "sha256": "d8ada197a79796104ed82ac8deb8de462032843399882f0f53faa219a8b70719"
     },
     {
       "coordinate": "com.google.android.play:hsdp:2.2.0",
@@ -789,6 +780,21 @@
       "coordinate": "com.google.android.ump:user-messaging-platform:4.0.0",
       "file": "user-messaging-platform-4.0.0.aar",
       "sha256": "429889c7108caf88207d5d078e8fa7655a0ec6aca718399f27455bebe5978621"
+    },
+    {
+      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+      "file": "jsr305-3.0.2.jar",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    {
+      "coordinate": "com.google.code.gson:gson:2.13.2",
+      "file": "gson-2.13.2.jar",
+      "sha256": "dd0ce1b55a3ed2080cb70f9c655850cda86c206862310009dcb5e5c95265a5e0"
+    },
+    {
+      "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+      "file": "tink-android-1.24.0.jar",
+      "sha256": "86ff5d879d4ac5e827ae3974c90fce1a25e7c2698538af833ed824efbfe4c06e"
     },
     {
       "coordinate": "com.google.errorprone:error_prone_annotations:2.52.0",
@@ -821,6 +827,11 @@
       "sha256": "0b1d5857f49016406e71b964907673ee875c96ed1f1686bd8628f3b041c8cfa8"
     },
     {
+      "coordinate": "com.squareup.okhttp3:okhttp:4.11.0",
+      "file": "okhttp-4.11.0.jar",
+      "sha256": "ee8f6bd6cd1257013d748330f4ca147638a9fbcb52fb388d5ac93cf53408745d"
+    },
+    {
       "coordinate": "com.squareup.okio:okio-jvm:3.9.1",
       "file": "okio-jvm-3.9.1.jar",
       "sha256": "fe6fe91378f9bfa7b08c3864828ce418005cf28acca12e8847eb65c565c37500"
@@ -841,6 +852,36 @@
       "sha256": "126da233b9ea956f85b371993d9e45e3ebca8f3f75f6d2c9d4b0a527313466d2"
     },
     {
+      "coordinate": "org.chromium.net:cronet:500.1.0",
+      "file": "cronet-500.1.0.aar",
+      "sha256": "d0cbb75a3e558166a1e21747d75b788b2650ddf8bec321b727b0878f01addcf8"
+    },
+    {
+      "coordinate": "org.chromium.net:cronet-api:500.1.0",
+      "file": "cronet-api-500.1.0.aar",
+      "sha256": "892c395ff83c4f86f20108af0572b403b24d733b847a1d4990b638993279ea09"
+    },
+    {
+      "coordinate": "org.chromium.net:cronet-common:500.1.0",
+      "file": "cronet-common-500.1.0.aar",
+      "sha256": "5007851d11e36c59f43f9084df3927273ef0ea92c5fe3f61eb7072871e9b25f2"
+    },
+    {
+      "coordinate": "org.chromium.net:cronet-fallback:500.1.0",
+      "file": "cronet-fallback-500.1.0.aar",
+      "sha256": "afb8b1b48f939eb874e121778f989e7e73f3cf1d4ba987e5bd47c0d058c5ebf0"
+    },
+    {
+      "coordinate": "org.chromium.net:cronet-shared:500.1.0",
+      "file": "cronet-shared-500.1.0.aar",
+      "sha256": "efa79bef6eeb58e5b09de376cb0c48c0c11d3ceed25a5f1e8426c18cddcc821d"
+    },
+    {
+      "coordinate": "org.chromium.net:httpengine-native-provider:500.1.0",
+      "file": "httpengine-native-provider-500.1.0.aar",
+      "sha256": "c001dc067c6de2232a51a2ec538bcceb664a5c4c58bc41bc84a38a2233838f72"
+    },
+    {
       "coordinate": "org.jetbrains:annotations:23.0.0",
       "file": "annotations-23.0.0.jar",
       "sha256": "7b0f19724082cbfcbc66e5abea2b9bc92cf08a1ea11e191933ed43801eb3cd05"
@@ -856,6 +897,16 @@
       "sha256": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a"
     },
     {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+      "file": "kotlin-stdlib-jdk7-1.8.0.jar",
+      "sha256": "4c889d1d9803f5f2eb6c1592a6b7e62369ac7660c9eee15aba16fec059163666"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0",
+      "file": "kotlin-stdlib-jdk8-1.8.0.jar",
+      "sha256": "05b62804441b0c9a1920b6b7d5cf7329a4e24b6258478e32b1f046ca01900946"
+    },
+    {
       "coordinate": "org.jetbrains.kotlinx:atomicfu-jvm:0.29.0",
       "file": "atomicfu-jvm-0.29.0.jar",
       "sha256": "97cd462f8e8ab92571ab8805070e4450c52cb1ad63c224208f71a10943a01e46"
@@ -869,6 +920,11 @@
       "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.9.0",
       "file": "kotlinx-coroutines-core-jvm-1.9.0.jar",
       "sha256": "ad89c2892235e670f222d819cb3d81188143cb19a05b59df9889ae4269f5c70a"
+    },
+    {
+      "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0",
+      "file": "kotlinx-coroutines-guava-1.9.0.jar",
+      "sha256": "ca68323328a85a2df3c03429d5e7b124bc784f07fbace958399a5bba4118d7a0"
     },
     {
       "coordinate": "org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.9.0",
@@ -962,6 +1018,24 @@
       ]
     },
     {
+      "sha256": "368cca1106be99d39ecd32a38d8305585d802a475effb66380b91ffc9bcf709b",
+      "sources": [
+        {
+          "coordinate": "org.chromium.net:cronet:500.1.0",
+          "source": "https://dl.google.com/dl/android/maven2/org/chromium/net/cronet/500.1.0/cronet-500.1.0.aar!/third_party_licenses.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "3e9f5d2480ca7a49431da8bcfb35b375e2fec325c00ba3620ed0011029a3e8aa",
+      "sources": [
+        {
+          "coordinate": "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
+          "source": "ads-mobile-sdk-1.7.0.aar!/third_party_licenses.txt"
+        }
+      ]
+    },
+    {
       "sha256": "421d45acbd92670b4131621a28fcbb41ba0b747d3a336cb13fca38c0685426c4",
       "sources": [
         {
@@ -975,6 +1049,10 @@
         {
           "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
           "source": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.9.0/license/NOTICE.txt"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0",
+          "source": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.9.0/license/NOTICE.txt"
         }
       ]
     },
@@ -982,15 +1060,7 @@
       "sha256": "53bdb71525b39e3527b962e009325c8509e7c7dbb763797b4c6078bf7c0fe76d",
       "sources": [
         {
-          "coordinate": "com.google.android.gms:play-services-ads-api:25.6.0",
-          "source": "https://developer.android.com/studio/terms.html"
-        },
-        {
           "coordinate": "com.google.android.gms:play-services-ads-identifier:18.0.0",
-          "source": "https://developer.android.com/studio/terms.html"
-        },
-        {
-          "coordinate": "com.google.android.gms:play-services-ads:25.6.0",
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
@@ -998,7 +1068,7 @@
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
-          "coordinate": "com.google.android.gms:play-services-base:18.0.0",
+          "coordinate": "com.google.android.gms:play-services-base:18.5.0",
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
@@ -1006,15 +1076,19 @@
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
-          "coordinate": "com.google.android.gms:play-services-measurement-base:20.1.2",
+          "coordinate": "com.google.android.gms:play-services-cronet:18.0.1",
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
-          "coordinate": "com.google.android.gms:play-services-measurement-sdk-api:20.1.2",
+          "coordinate": "com.google.android.gms:play-services-location:21.3.0",
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
           "coordinate": "com.google.android.gms:play-services-tasks:18.2.0",
+          "source": "https://developer.android.com/studio/terms.html"
+        },
+        {
+          "coordinate": "com.google.android.libraries.ads.mobile.sdk:ads-mobile-sdk:1.7.0",
           "source": "https://developer.android.com/studio/terms.html"
         },
         {
@@ -1024,12 +1098,45 @@
         {
           "coordinate": "com.google.android.ump:user-messaging-platform:4.0.0",
           "source": "https://developer.android.com/studio/terms.html"
+        },
+        {
+          "coordinate": "org.chromium.net:cronet-api:500.1.0",
+          "source": "https://developer.android.com/studio/terms.html"
+        },
+        {
+          "coordinate": "org.chromium.net:cronet-common:500.1.0",
+          "source": "https://developer.android.com/studio/terms.html"
+        },
+        {
+          "coordinate": "org.chromium.net:cronet-fallback:500.1.0",
+          "source": "https://developer.android.com/studio/terms.html"
+        },
+        {
+          "coordinate": "org.chromium.net:cronet-shared:500.1.0",
+          "source": "https://developer.android.com/studio/terms.html"
+        },
+        {
+          "coordinate": "org.chromium.net:httpengine-native-provider:500.1.0",
+          "source": "https://developer.android.com/studio/terms.html"
+        }
+      ]
+    },
+    {
+      "sha256": "62a2aab3a3b288d8b5ae9cd5b4b8a517036622429a2a5747899dbe3d86f1ab27",
+      "sources": [
+        {
+          "coordinate": "com.google.android.gms:play-services-cronet:18.0.1",
+          "source": "play-services-cronet-18.0.1.aar!/third_party_licenses.txt"
         }
       ]
     },
     {
       "sha256": "653d2e7a2bb02c79b897e826df9c3b2d8e8b1a3b2cef5e29585124fa455ddaf5",
       "sources": [
+        {
+          "coordinate": "com.google.android.gms:play-services-base:18.5.0",
+          "source": "play-services-base-18.5.0.aar!/third_party_licenses.txt"
+        },
         {
           "coordinate": "com.google.android.gms:play-services-tasks:18.2.0",
           "source": "play-services-tasks-18.2.0.aar!/third_party_licenses.txt"
@@ -1072,6 +1179,10 @@
         {
           "coordinate": "androidx.activity:activity:1.13.0",
           "source": "activity-1.13.0.aar!/META-INF/androidx/activity/activity/LICENSE.txt"
+        },
+        {
+          "coordinate": "androidx.annotation:annotation-experimental:1.5.1",
+          "source": "annotation-experimental-1.5.1.aar!/META-INF/androidx/annotation/annotation-experimental/LICENSE.txt"
         },
         {
           "coordinate": "androidx.annotation:annotation-jvm:1.10.0",
@@ -1238,8 +1349,8 @@
           "source": "datastore-preferences-proto-1.2.1.jar!/META-INF/androidx/datastore/datastore-preferences-proto/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.datastore:datastore:1.2.1",
-          "source": "datastore-1.2.1.aar!/META-INF/androidx/datastore/datastore/LICENSE.txt"
+          "coordinate": "androidx.javascriptengine:javascriptengine:1.1.1",
+          "source": "javascriptengine-1.1.1.aar!/META-INF/androidx/javascriptengine/javascriptengine/LICENSE.txt"
         },
         {
           "coordinate": "androidx.lifecycle:lifecycle-common-jvm:2.11.0",
@@ -1338,8 +1449,8 @@
           "source": "transition-1.6.0.aar!/META-INF/androidx/transition/transition/LICENSE.txt"
         },
         {
-          "coordinate": "androidx.webkit:webkit:1.12.1",
-          "source": "webkit-1.12.1.aar!/META-INF/androidx/webkit/webkit/LICENSE.txt"
+          "coordinate": "androidx.webkit:webkit:1.17.1",
+          "source": "webkit-1.17.1.aar!/META-INF/androidx/webkit/webkit/LICENSE.txt"
         },
         {
           "coordinate": "androidx.window:window-core-android:1.5.0",
@@ -1348,6 +1459,15 @@
         {
           "coordinate": "androidx.window:window:1.5.0",
           "source": "window-1.5.0.aar!/META-INF/androidx/window/window/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "8a9c58fbded5ea3474315e4a9824ca8b1486098a1a03e897e0b19419d5e1876a",
+      "sources": [
+        {
+          "coordinate": "com.squareup.okhttp3:okhttp:4.11.0",
+          "source": "okhttp-4.11.0.jar!/okhttp3/internal/publicsuffix/NOTICE"
         }
       ]
     },
@@ -1438,15 +1558,6 @@
       ]
     },
     {
-      "sha256": "a0d069f1b808c2d2e971d3dc57f4ea9f136978f1837f0279645bb87f1cef67aa",
-      "sources": [
-        {
-          "coordinate": "com.google.android.gms:play-services-ads:25.6.0",
-          "source": "play-services-ads-25.6.0.aar!/third_party_licenses.txt"
-        }
-      ]
-    },
-    {
       "sha256": "b1febe6399dffb10d19d35e7663ab16300c93cb0476a94115df1cc0097a8ffd8",
       "sources": [
         {
@@ -1459,6 +1570,10 @@
         },
         {
           "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+          "source": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.9.0/LICENSE.txt"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0",
           "source": "https://raw.githubusercontent.com/Kotlin/kotlinx.coroutines/1.9.0/LICENSE.txt"
         }
       ]
@@ -1527,15 +1642,6 @@
       ]
     },
     {
-      "sha256": "ce6d0e3c9d99cf457741b5be372a8d0cbd26acec4a5b8a2c6ac3bb5f7b0b8cb9",
-      "sources": [
-        {
-          "coordinate": "com.google.android.gms:play-services-ads-api:25.6.0",
-          "source": "play-services-ads-api-25.6.0.aar!/third_party_licenses.txt"
-        }
-      ]
-    },
-    {
       "sha256": "ce8b3284215b312d3aaeb2ca73228b1b52557ca5151bd8725b47e11a707ccf77",
       "sources": [
         {
@@ -1560,7 +1666,7 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.annotation:annotation-experimental:1.4.1",
+          "coordinate": "androidx.annotation:annotation-experimental:1.5.1",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -1860,6 +1966,10 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
+          "coordinate": "androidx.javascriptengine:javascriptengine:1.1.1",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
           "coordinate": "androidx.legacy:legacy-support-core-utils:1.0.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
@@ -1996,14 +2106,6 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.privacysandbox.ads:ads-adservices-java:1.0.0-beta05",
-          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
-        },
-        {
-          "coordinate": "androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05",
-          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
-        },
-        {
           "coordinate": "androidx.profileinstaller:profileinstaller:1.4.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
@@ -2076,7 +2178,7 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "androidx.webkit:webkit:1.12.1",
+          "coordinate": "androidx.webkit:webkit:1.17.1",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -2120,6 +2222,18 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
+          "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
+          "coordinate": "com.google.code.gson:gson:2.13.2",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
+          "coordinate": "com.google.crypto.tink:tink-android:1.24.0",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
           "coordinate": "com.google.errorprone:error_prone_annotations:2.52.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
@@ -2157,6 +2271,10 @@
         },
         {
           "coordinate": "com.squareup.logcat:logcat:0.4",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
+          "coordinate": "com.squareup.okhttp3:okhttp:4.11.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -2240,6 +2358,14 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.0",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
           "coordinate": "org.jetbrains.kotlin:kotlin-stdlib:2.3.21",
           "source": "https://raw.githubusercontent.com/JetBrains/kotlin/v2.3.21/license/LICENSE.txt"
         },
@@ -2273,6 +2399,10 @@
         },
         {
           "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.9.0",
+          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+        },
+        {
+          "coordinate": "org.jetbrains.kotlinx:kotlinx-coroutines-guava:1.9.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -2362,11 +2492,11 @@
       ]
     },
     {
-      "sha256": "e084a1749d79bc2ca2c5a7f15c496dfb720b3cf66132d0c131924f79756dd362",
+      "sha256": "df9654cc9b0879e04fbe5ad8e0e12fc8c1932384bab15c89af6080a86c48a5c3",
       "sources": [
         {
-          "coordinate": "com.google.android.gms:play-services-base:18.0.0",
-          "source": "play-services-base-18.0.0.aar!/third_party_licenses.txt"
+          "coordinate": "org.chromium.net:cronet:500.1.0",
+          "source": "cronet-500.1.0.aar!/third_party_licenses.txt"
         }
       ]
     },
@@ -2410,6 +2540,15 @@
       ]
     },
     {
+      "sha256": "f452362efd095bdfafe7f0056aedfcc284146bf172f9c983f375b8b9012ee6a1",
+      "sources": [
+        {
+          "coordinate": "com.google.android.gms:play-services-location:21.3.0",
+          "source": "play-services-location-21.3.0.aar!/third_party_licenses.txt"
+        }
+      ]
+    },
+    {
       "sha256": "f4def61b03500df363b99b1781d37b345d335129d33e28d7193de2e6bdb33e96",
       "sources": [
         {
@@ -2428,19 +2567,6 @@
         {
           "coordinate": "androidx.graphics:graphics-path:1.0.1",
           "source": "https://android.googlesource.com/platform/frameworks/support/+/8a05a22af450d589ef911d772a001a49dcb05b71/graphics/graphics-path/src/main/cpp/math/TVecHelpers.h?format=TEXT"
-        }
-      ]
-    },
-    {
-      "sha256": "fbde608429b624bd4d82a93b8bd90b3d3139d3042df41b6816373fb8a885e458",
-      "sources": [
-        {
-          "coordinate": "com.google.android.gms:play-services-measurement-base:20.1.2",
-          "source": "play-services-measurement-base-20.1.2.aar!/third_party_licenses.txt"
-        },
-        {
-          "coordinate": "com.google.android.gms:play-services-measurement-sdk-api:20.1.2",
-          "source": "play-services-measurement-sdk-api-20.1.2.aar!/third_party_licenses.txt"
         }
       ]
     }

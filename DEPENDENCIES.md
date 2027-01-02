@@ -55,7 +55,7 @@ This document provides an overview of all Gradle dependencies used in the Aplin 
 - **Logcat** (0.4) - Structured logging library for Android
 
 ### Distribution-specific libraries
-- **Play only: Google Mobile Ads SDK** (25.6.0) - AdMob banner ads; isolated to `playImplementation`
+- **Play only: GMA Next-Gen SDK** (1.7.0) - AdMob banner ads; isolated to `playImplementation`
 - **Play only: User Messaging Platform** (4.0.0) - Official consent and privacy-options flow; isolated to `playImplementation`
 - **FOSS only: none** - No Google Play Services, AdMob, UMP, or automatic network runtime dependency; the final APK is checked by `scripts/verify-foss-apk.sh`
 - **Kotlinx Serialization JSON** (1.9.0) - Parses the offline Licensee catalog in the common license screen
@@ -93,6 +93,11 @@ Aplin is an Android application manager that helps users view and manage install
 This dependency structure supports a modern Android app with Material Design UI, proper testing coverage, and compliance with Play Store requirements.
 
 ## Historical Migration Notes
+
+### GMA Next-Gen SDK 1.7.0
+- Replaces the Google Mobile Ads SDK (25.6.0), which Google stops supporting on 2027-06-30
+- Its initialization blocks, and its callbacks run on a background thread
+- It still asks for a Guava with a known vulnerability, so the newer version under `constraints` stays
 
 ### Android Gradle Plugin 9.4.1, Gradle 9.8.1 and compile SDK 37 Update
 - Newer AndroidX Core, Compose and Navigation need compile SDK 37 and Android Gradle Plugin 9.1 or later

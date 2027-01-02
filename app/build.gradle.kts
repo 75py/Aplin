@@ -256,6 +256,8 @@ licensee {
     allow("MIT")
     allow("ISC")
     allowUrl("https://developer.android.com/studio/terms.html")
+    // Cronet, which the ads library uses. Its full license texts are inside its archive.
+    allowUrl("https://chromium.googlesource.com/chromium/src/+/refs/heads/main/LICENSE")
     bundleAndroidAsset = true
 }
 
@@ -321,10 +323,11 @@ dependencies {
 
     implementation(libs.appcompat)
 
-    add("playImplementation", libs.playServicesAds)
+    add("playImplementation", libs.adsMobileSdk)
     add("playImplementation", libs.ump)
     constraints {
-        // The ads library brings an old Guava with known vulnerabilities.
+        // The ads library 1.7.0 brings a Guava with a known vulnerability, CVE-2026-102554. This can go when the
+        // ads library itself asks for 33.7.2 or later.
         add("playImplementation", libs.guava)
     }
 

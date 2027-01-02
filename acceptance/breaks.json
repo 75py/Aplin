@@ -419,7 +419,7 @@
   "edits": [
    [
     "app/src/play/java/com/nagopy/android/aplin/ui/ads/compose/AdBanner.kt",
-    "                loadAd(AdRequest.Builder().build())\n",
+    "                loadAd(BannerAdRequest.Builder(BuildConfig.AD_UNIT_ID, size).build(), LogFailure)\n",
     ""
    ]
   ]
