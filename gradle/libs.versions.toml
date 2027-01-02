@@ -7,7 +7,7 @@ javaVersion = "17"
 
 # plugins
 androidGradlePlugin = "9.5.3"
-ktlintPlugin = "14.2.0"
+ktlintPlugin = "15.0.1"
 koverPlugin = "0.9.11"
 
 # libraries
