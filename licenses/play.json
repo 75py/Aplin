@@ -156,12 +156,11 @@
     "com.google.android.gms:play-services-tasks:18.2.0",
     "com.google.android.play:hsdp:2.2.0",
     "com.google.android.ump:user-messaging-platform:4.0.0",
-    "com.google.code.findbugs:jsr305:3.0.2",
-    "com.google.errorprone:error_prone_annotations:2.11.0",
-    "com.google.guava:failureaccess:1.0.1",
-    "com.google.guava:guava:31.1-android",
+    "com.google.errorprone:error_prone_annotations:2.52.0",
+    "com.google.guava:failureaccess:1.0.3",
+    "com.google.guava:guava:33.8.0-android",
     "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
-    "com.google.j2objc:j2objc-annotations:1.3",
+    "com.google.j2objc:j2objc-annotations:3.1",
     "com.squareup.logcat:logcat-android:0.4",
     "com.squareup.logcat:logcat:0.4",
     "com.squareup.okio:okio-jvm:3.9.1",
@@ -171,7 +170,6 @@
     "io.insert-koin:koin-core-viewmodel-android:4.2.2",
     "io.insert-koin:koin-core-viewmodel:4.2.2",
     "io.insert-koin:koin-core:4.2.2",
-    "org.checkerframework:checker-qual:3.12.0",
     "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.6",
     "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel:2.9.6",
     "org.jetbrains.androidx.savedstate:savedstate:1.3.6",
@@ -188,9 +186,9 @@
     "org.jetbrains.kotlinx:kotlinx-serialization-json-jvm:1.9.0",
     "org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0",
     "org.jetbrains:annotations:23.0.0",
-    "org.jspecify:jspecify:1.0.0"
+    "org.jspecify:jspecify:1.0.1"
   ],
-  "noticesSha256": "202a88c2f751675cfb33f1811861b85b5af459eca803bc233edd515589ee0a2e",
+  "noticesSha256": "a401057f36ad1fcd757b843d8ff7c46a7d9671680cc2b4d7dc9c4de0db018903",
   "artifacts": [
     {
       "coordinate": "androidx.activity:activity:1.13.0",
@@ -793,24 +791,19 @@
       "sha256": "429889c7108caf88207d5d078e8fa7655a0ec6aca718399f27455bebe5978621"
     },
     {
-      "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
-      "file": "jsr305-3.0.2.jar",
-      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+      "coordinate": "com.google.errorprone:error_prone_annotations:2.52.0",
+      "file": "error_prone_annotations-2.52.0.jar",
+      "sha256": "24822b246a2da324006fc5a1c940b1d2cf9cd716e530155c39fea695d5ab01c4"
     },
     {
-      "coordinate": "com.google.errorprone:error_prone_annotations:2.11.0",
-      "file": "error_prone_annotations-2.11.0.jar",
-      "sha256": "721cb91842b46fa056847d104d5225c8b8e1e8b62263b993051e1e5a0137b7ec"
+      "coordinate": "com.google.guava:failureaccess:1.0.3",
+      "file": "failureaccess-1.0.3.jar",
+      "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
     },
     {
-      "coordinate": "com.google.guava:failureaccess:1.0.1",
-      "file": "failureaccess-1.0.1.jar",
-      "sha256": "a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26"
-    },
-    {
-      "coordinate": "com.google.guava:guava:31.1-android",
-      "file": "guava-31.1-android.jar",
-      "sha256": "32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309"
+      "coordinate": "com.google.guava:guava:33.8.0-android",
+      "file": "guava-33.8.0-android.jar",
+      "sha256": "c88b3bd93382316b00a387b629d2cc2620119e16c46554b07fa14e9aa07f990e"
     },
     {
       "coordinate": "com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava",
@@ -818,9 +811,9 @@
       "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
     },
     {
-      "coordinate": "com.google.j2objc:j2objc-annotations:1.3",
-      "file": "j2objc-annotations-1.3.jar",
-      "sha256": "21af30c92267bd6122c0e0b4d20cccb6641a37eaf956c6540ec471d584e64a7b"
+      "coordinate": "com.google.j2objc:j2objc-annotations:3.1",
+      "file": "j2objc-annotations-3.1.jar",
+      "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
     },
     {
       "coordinate": "com.squareup.logcat:logcat-android:0.4",
@@ -846,11 +839,6 @@
       "coordinate": "io.insert-koin:koin-core-viewmodel-android:4.2.2",
       "file": "koin-core-viewmodel-release.aar",
       "sha256": "126da233b9ea956f85b371993d9e45e3ebca8f3f75f6d2c9d4b0a527313466d2"
-    },
-    {
-      "coordinate": "org.checkerframework:checker-qual:3.12.0",
-      "file": "checker-qual-3.12.0.jar",
-      "sha256": "ff10785ac2a357ec5de9c293cb982a2cbb605c0309ea4cc1cb9b9bc6dbe7f3cb"
     },
     {
       "coordinate": "org.jetbrains:annotations:23.0.0",
@@ -893,9 +881,9 @@
       "sha256": "d94cc34cae39246a1af74fda63f9c4812ce12216ef641d5fa3bbbb539a6922d8"
     },
     {
-      "coordinate": "org.jspecify:jspecify:1.0.0",
-      "file": "jspecify-1.0.0.jar",
-      "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+      "coordinate": "org.jspecify:jspecify:1.0.1",
+      "file": "jspecify-1.0.1.jar",
+      "sha256": "070d75f261fe4c5b8202508366715f7f2d4660f88c8ef7e6d3575e48c9683b66"
     }
   ],
   "documents": [
@@ -2132,23 +2120,27 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "com.google.code.findbugs:jsr305:3.0.2",
+          "coordinate": "com.google.errorprone:error_prone_annotations:2.52.0",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "com.google.errorprone:error_prone_annotations:2.11.0",
+          "coordinate": "com.google.guava:failureaccess:1.0.3",
+          "source": "failureaccess-1.0.3.jar!/META-INF/LICENSE"
+        },
+        {
+          "coordinate": "com.google.guava:failureaccess:1.0.3",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "com.google.guava:failureaccess:1.0.1",
-          "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
+          "coordinate": "com.google.guava:guava:33.8.0-android",
+          "source": "guava-33.8.0-android.jar!/META-INF/LICENSE"
         },
         {
-          "coordinate": "com.google.guava:guava:31.1-android",
-          "source": "https://raw.githubusercontent.com/google/guava/v31.1/COPYING"
+          "coordinate": "com.google.guava:guava:33.8.0-android",
+          "source": "https://repo.maven.apache.org/maven2/com/google/guava/guava/33.8.0-android/guava-33.8.0-android.jar!/META-INF/LICENSE"
         },
         {
-          "coordinate": "com.google.guava:guava:31.1-android",
+          "coordinate": "com.google.guava:guava:33.8.0-android",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -2156,7 +2148,7 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "com.google.j2objc:j2objc-annotations:1.3",
+          "coordinate": "com.google.j2objc:j2objc-annotations:3.1",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
@@ -2304,7 +2296,7 @@
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         },
         {
-          "coordinate": "org.jspecify:jspecify:1.0.0",
+          "coordinate": "org.jspecify:jspecify:1.0.1",
           "source": "https://www.apache.org/licenses/LICENSE-2.0.txt"
         }
       ]
@@ -2393,19 +2385,6 @@
         {
           "coordinate": "Android robot artwork",
           "source": "https://creativecommons.org/licenses/by/3.0/legalcode.txt"
-        }
-      ]
-    },
-    {
-      "sha256": "e90eaa08dea089df10f2bf7f9dba63a5f6237c01562c4741e2e86773e78582d5",
-      "sources": [
-        {
-          "coordinate": "org.checkerframework:checker-qual:3.12.0",
-          "source": "checker-qual-3.12.0.jar!/META-INF/LICENSE.txt"
-        },
-        {
-          "coordinate": "org.checkerframework:checker-qual:3.12.0",
-          "source": "https://repo.maven.apache.org/maven2/org/checkerframework/checker-qual/3.12.0/checker-qual-3.12.0.jar!/META-INF/LICENSE.txt"
         }
       ]
     },

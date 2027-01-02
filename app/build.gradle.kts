@@ -323,6 +323,10 @@ dependencies {
 
     add("playImplementation", libs.playServicesAds)
     add("playImplementation", libs.ump)
+    constraints {
+        // The ads library brings an old Guava with known vulnerabilities.
+        add("playImplementation", libs.guava)
+    }
 
     testImplementation(libs.mockk)
     testImplementation(libs.kotlinxCoroutinesTest)

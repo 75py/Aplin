@@ -70,7 +70,7 @@ It runs once a week as well, because vulnerabilities are also found in libraries
 | --- | --- |
 | The permissions, or the screens and services of a release build, differ from [play-release-manifest.xml](app/play-release-manifest.xml) or [foss-release-manifest.xml](app/foss-release-manifest.xml) | If that is intended, put the test ad IDs from [the workflow](.github/workflows/guardrails.yml) in `ads.properties`, build with `./gradlew -PallowTestAds=true :app:assemblePlayRelease :app:assembleFossRelease`, then run `scripts/check-release-manifest.sh --update` |
 | The app contains a library or a version that is not in [gradle.lockfile](app/gradle.lockfile) | If that is intended, run `./gradlew :app:dependencies --configuration playReleaseRuntimeClasspath --write-locks`, and the same with `fossReleaseRuntimeClasspath` |
-| A library of the app has a [known vulnerability](https://osv.dev) | Update the library. If the app does not contain the affected code, add an exception with an end date to [osv-scanner.toml](app/osv-scanner.toml) |
+| A library of the app has a [known vulnerability](https://osv.dev) | Update the library. If another library brings it, set a newer version under `constraints` in [build.gradle.kts](app/build.gradle.kts) |
 | Android lint finds a security problem in the code | Fix the code |
 | Gradle itself, or the file that starts it, is not the one that Gradle published | Update Gradle with `./gradlew wrapper --gradle-version <version> --gradle-distribution-sha256-sum <checksum>`, and take the checksum from [the list by Gradle](https://gradle.org/release-checksums/) |
 | [zizmor](https://docs.zizmor.sh/audits/) finds a risky setting in GitHub Actions or Dependabot | Fix the setting |
