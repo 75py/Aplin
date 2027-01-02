@@ -69,7 +69,7 @@ Google Playで配る「Play版」と、F-Droidで配る「F-Droid版」があり
 | 番号 | 操作 | こうなるべき | 確認 | 試験と画面 |
 | --- | --- | --- | --- | --- |
 | 26 | 日本語の設定でアプリを開く | 日本語で表示される | 自動 | `japaneseIsShown` 01 02 03 04 |
-| 27 | 検索の途中で、端末を開閉したり、画面の向きを変えたりする | 見ていた一覧と検索の言葉は変わらず、広い画面では2列に並ぶ | 自動 | `screenStaysWhenTheDeviceChanges` 01 02 03 |
-| 28 | 検索の途中で、端末の言語を日本語に変える | 見ていた一覧と検索の言葉は変わらない | 自動 | `screenStaysWhenTheDeviceChanges` 04 |
+| 27 | 検索の途中で、端末を開閉したり、画面の向きを変えたりする | 見ていた一覧と検索の言葉は変わらず、広い画面では2列に並ぶ(閉じた端末を横向きにしたときも) | 自動 | `screenStaysWhenTheDeviceChanges` 01 02 03 04 |
+| 28 | 検索の途中で、端末の言語を日本語に変える | 見ていた一覧と検索の言葉は変わらない | 自動 | `screenStaysWhenTheDeviceChanges` 05 |
 | 29 | 端末をダークテーマに変える | 暗い背景に変わる | 自動 | `appFollowsTheDarkTheme` 01 02 03 |
 | 30 | 一覧を開いたままほかのアプリを使い、裏でAndroidに終了されたあとに戻る | 見ていた一覧に戻る | 自動 | `screenComesBackAfterAndroidClosedTheApp` 01 02 |

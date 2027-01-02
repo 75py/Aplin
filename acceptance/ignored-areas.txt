@@ -18,4 +18,5 @@ listsAreSortedAsChosen-0[34] 0 150 9999 9999
 searchNarrowsEveryList-0[1234] 0 800 9999 9999
 japaneseIsShown-04 0 750 9999 9999
 screenStaysWhenTheDeviceChanges-0[12] 0 650 9999 9999
-screenStaysWhenTheDeviceChanges-0[34] 0 800 9999 9999
+screenStaysWhenTheDeviceChanges-0[35] 0 800 9999 9999
+screenStaysWhenTheDeviceChanges-04 0 210 9999 9999
