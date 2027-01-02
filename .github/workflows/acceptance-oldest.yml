@@ -49,7 +49,7 @@ jobs:
           allprojects { buildscript.repositories { google(); maven { url = copy } } }
           EOF
       - name: Run the acceptance tests
-        uses: 75py/android-acceptance@555eeddd4edc5c89118e59bbeee010271087f58e # main
+        uses: 75py/android-acceptance@9a04b26ff9caba15a3685a884b92b105b30b5ad2 # main
         with:
           build: |
             name=${FLAVOR^}Acceptance
@@ -87,6 +87,6 @@ jobs:
     concurrency:
       group: acceptance-results-oldest
     steps:
-      - uses: 75py/android-acceptance/publish@555eeddd4edc5c89118e59bbeee010271087f58e # main
+      - uses: 75py/android-acceptance/publish@9a04b26ff9caba15a3685a884b92b105b30b5ad2 # main
         with:
           name: acceptance-results-oldest
